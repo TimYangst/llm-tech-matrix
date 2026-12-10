@@ -14,7 +14,8 @@ Evidence snapshot: December 9, 2026 Pacific / December 10 UTC. Branch:
 - [x] Formatting and local-link checks pass.
 - [x] Complete independent repair checks and one native read-only Codex final review; all findings resolved (fixed heads below).
 
-**Publication unavailable:** draft publication needs repository write access. Available GitHub login `coderspeare` has `READ` on `TimYangst/llm-tech-matrix`; the documented repository-scoped `git gh` alias and owner login are absent on this checkout. The local branch is the delivery artifact; no fork or remote write was made.
+**Publication:** [PR #24](https://github.com/TimYangst/llm-tech-matrix/pull/24)
+targets `main` from `refresh/open-models-2026-12` and is awaiting review.
 
 ## Scope and authorization
 
@@ -105,7 +106,7 @@ Validation before final publication:
 - Independent targeted schema/source/hash check: 0.022 seconds, no GPU or broad tests.
 - Formatting: all applicable changed-file pre-commit hooks pass; 1750 local links checked with no missing targets (0.039 seconds).
 - CPU regression suite: all 16 tests PASS, 0.090 seconds. The native reviewer could not create temporary files in its read-only sandbox; the normal workspace run resolves those sandbox-only errors.
-- Independent repair checks and native Codex review: completed; outcomes below. Publication remains unavailable with the login permissions above.
+- Independent repair checks and native Codex review: completed; outcomes below. Publication is tracked in the current state above.
 
 The repaired-data review resolved the original eight findings and caught one
 remaining canonical-string issue: the medium-effort suffix stored literal
