@@ -167,7 +167,7 @@ _Shared modules:_ Recursively shared MTP head; rollout depth is configurable, no
 | Level | Numeric value | Default | Rendering | Notes |
 |---|---|---|---|---|
 | `regular` | — | ✓ | none | — |
-| `medium-effort` | — |  | \n\n{reasoning effort: efficient} | Backslash-n notation denotes two actual leading newline characters in the template suffix. |
+| `medium-effort` | — |  | <br><br>{reasoning effort: efficient} | — |
 | `reasoning-off` | — |  | <think></think> | — |
 
 **Applies when:** Efficient suffix appended to the last user message when medium_effort is true. enable_thinking separately selects whether the generation prompt opens thinking.

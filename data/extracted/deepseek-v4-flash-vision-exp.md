@@ -217,16 +217,8 @@ Only inference topology is documented here; current-checkpoint training parallel
 | Level | Numeric value | Default | Rendering | Notes |
 |---|---|---|---|---|
 | `low` | — | ✓ | none | — |
-| `high` | — |  | Reasoning Effort: Absolute maximum with no shortcuts permitted.
-You MUST be very thorough in your thinking and comprehensively decompose the problem to resolve the root cause, rigorously stress-testing your logic against all potential paths, edge cases, and adversarial scenarios.
-Explicitly write out your entire deliberation process, documenting every intermediate step, considered alternative, and rejected hypothesis to ensure absolutely no assumption is left unchecked.
-
- | — |
-| `max` | — |  | Reasoning Effort: Beyond maximum — exhaustive, relentless, and uncompromising.
-You MUST reason with the utmost depth and rigor, leaving absolutely nothing to chance: exhaustively decompose the problem into its most fundamental components, trace every causal chain to its root, and resolve the underlying cause rather than any surface symptom.
-Do not stop reasoning until you have independently verified the solution from multiple angles and are certain that no assumption remains unchecked and no error remains undiscovered.
-
- | — |
+| `high` | — |  | Reasoning Effort: Absolute maximum with no shortcuts permitted.<br>You MUST be very thorough in your thinking and comprehensively decompose the problem to resolve the root cause, rigorously stress-testing your logic against all potential paths, edge cases, and adversarial scenarios.<br>Explicitly write out your entire deliberation process, documenting every intermediate step, considered alternative, and rejected hypothesis to ensure absolutely no assumption is left unchecked.<br><br> | — |
+| `max` | — |  | Reasoning Effort: Beyond maximum — exhaustive, relentless, and uncompromising.<br>You MUST reason with the utmost depth and rigor, leaving absolutely nothing to chance: exhaustively decompose the problem into its most fundamental components, trace every causal chain to its root, and resolve the underlying cause rather than any surface symptom.<br>Do not stop reasoning until you have independently verified the solution from multiple angles and are certain that no assumption remains unchecked and no error remains undiscovered.<br><br> | — |
 
 **Applies when:** thinking_mode=thinking at conversation index 0; prefix before system text. No effect in chat mode.
 

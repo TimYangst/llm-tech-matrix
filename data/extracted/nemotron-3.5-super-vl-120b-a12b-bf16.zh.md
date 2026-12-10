@@ -169,7 +169,7 @@ _共享模块：_ Recursively shared MTP head; rollout depth is configurable, no
 | 档位 | 数值 | 默认 | 注入内容 | 说明 |
 |---|---|---|---|---|
 | `regular` | — | ✓ | none | — |
-| `medium-effort` | — |  | \n\n{reasoning effort: efficient} | Backslash-n notation denotes two actual leading newline characters in the template suffix. |
+| `medium-effort` | — |  | <br><br>{reasoning effort: efficient} | — |
 | `reasoning-off` | — |  | <think></think> | — |
 
 **生效条件：** Efficient suffix appended to the last user message when medium_effort is true. enable_thinking separately selects whether the generation prompt opens thinking.

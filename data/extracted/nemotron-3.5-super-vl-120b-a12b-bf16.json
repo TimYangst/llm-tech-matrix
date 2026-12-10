@@ -182,9 +182,9 @@
           {
             "name": "medium-effort",
             "numeric_value": null,
-            "rendering": "\\n\\n{reasoning effort: efficient}",
+            "rendering": "\n\n{reasoning effort: efficient}",
             "is_default": false,
-            "notes": "Backslash-n notation denotes two actual leading newline characters in the template suffix."
+            "notes": ""
           },
           {
             "name": "reasoning-off",

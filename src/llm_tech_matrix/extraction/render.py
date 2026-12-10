@@ -1059,7 +1059,8 @@ def render(model: ExtractedModel, lang: str = "en", slug: str | None = None) -> 
             for lv in re_.levels:
                 numeric = lv.numeric_value if lv.numeric_value is not None else "—"
                 default = "✓" if lv.is_default else ""
-                rendering = _escape_table_pipes(lv.rendering) or "—"
+                # Preserve exact prompt bytes in JSON; keep multiline text in one table row.
+                rendering = _escape_table_pipes(lv.rendering).replace("\n", "<br>") or "—"
                 notes = _escape_table_pipes(lv.notes) or "—"
                 parts.append(f"| `{lv.name}` | {numeric} | {default} | {rendering} | {notes} |")
             parts.append("")

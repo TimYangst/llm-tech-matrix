@@ -21,8 +21,9 @@ User request: “最近又有不少新的开源模型release 出来，我们更�
 This authorizes the model/source/glossary refresh. It does not authorize merging,
 downloading model weights, running inference, or updating live services.
 
-The schemas, renderers, runtime code, engine snapshots and hardware records are
-unchanged. New records remain `extracted`, not `reviewed`: the roadmap's latter
+The schemas, engine snapshots and hardware records are unchanged. One scoped
+renderer correction displays actual newlines as HTML line breaks inside effort
+table cells; canonical prompt strings retain the exact source text. New records remain `extracted`, not `reviewed`: the roadmap's latter
 state means human review. Older phase records retain their historical meaning.
 
 ## Delivered records
@@ -104,5 +105,11 @@ Validation before final publication:
 - Formatting: all applicable changed-file pre-commit hooks pass; 1750 local links checked with no missing targets (0.039 seconds).
 - Repaired-data and read-only Codex review: record fixed-head outcomes in the delivery summary; publication is blocked by the login permissions above.
 
-No executable behavior changed, so no device runs or runtime test suite is needed.
-No quality, latency or throughput result is claimed as independently reproduced.
+The repaired-data review resolved the original eight findings and caught one
+remaining canonical-string issue: the medium-effort suffix stored literal
+backslash-n characters instead of two actual LF characters. The fix preserves
+source bytes in JSON and handles display in the renderer, including existing
+DeepSeek/Kimi multiline effort rows. A focused bilingual rendering regression
+test passes (one test, 0.001 seconds). No device runs or broad runtime suite is
+needed. No quality, latency or throughput result is claimed as independently
+reproduced.

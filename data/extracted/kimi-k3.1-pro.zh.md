@@ -170,12 +170,9 @@ _说明：_ Checkpoint exposes attn_res_block_size=12. Detailed K3 pretraining r
 
 | 档位 | 数值 | 默认 | 注入内容 | 说明 |
 |---|---|---|---|---|
-| `low` | — |  | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.
-Now the system is invoked with `thinking_effort=low`. | — |
-| `high` | — |  | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.
-Now the system is invoked with `thinking_effort=high`. | — |
-| `max` | — | ✓ | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.
-Now the system is invoked with `thinking_effort=max`. | — |
+| `low` | — |  | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.<br>Now the system is invoked with `thinking_effort=low`. | — |
+| `high` | — |  | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.<br>Now the system is invoked with `thinking_effort=high`. | — |
+| `max` | — | ✓ | `thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.<br>Now the system is invoked with `thinking_effort=max`. | — |
 
 **非法取值的处理：** Official encoder asserts membership in {low, high, max} when thinking is enabled.
 
