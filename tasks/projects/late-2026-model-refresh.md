@@ -12,8 +12,9 @@ Evidence snapshot: December 9, 2026 Pacific / December 10 UTC. Branch:
 - [x] Run extraction and registry gates: 43 LLM/VL, 4 media, 6 engines, 10 hardware; 198 typed edges.
 - [x] Independent source review; source-verified repairs prepared.
 - [x] Formatting and local-link checks pass.
-- [ ] Finish repaired-data and final read-only Codex review; fixed-head outcomes are recorded in the delivery summary.
-- [ ] **Blocked:** draft publication needs repository write access. Available GitHub login `coderspeare` has `READ` on `TimYangst/llm-tech-matrix`; the documented repository-scoped `git gh` alias and owner login are absent on this checkout. The local branch is the delivery artifact; no fork or remote write was made.
+- [x] Complete independent repair checks and one native read-only Codex final review; all findings resolved (fixed heads below).
+
+**Publication unavailable:** draft publication needs repository write access. Available GitHub login `coderspeare` has `READ` on `TimYangst/llm-tech-matrix`; the documented repository-scoped `git gh` alias and owner login are absent on this checkout. The local branch is the delivery artifact; no fork or remote write was made.
 
 ## Scope and authorization
 
@@ -23,8 +24,8 @@ downloading model weights, running inference, or updating live services.
 
 The schemas, engine snapshots and hardware records are unchanged. One scoped
 renderer correction displays actual newlines as HTML line breaks inside effort
-table cells; canonical prompt strings retain the exact source text. New records remain `extracted`, not `reviewed`: the roadmap's latter
-state means human review. Older phase records retain their historical meaning.
+table cells; canonical prompt strings retain the exact source text. New records
+remain `extracted`, not `reviewed`: the roadmap's latter state means human review. Older phase records retain their historical meaning.
 
 ## Delivered records
 
@@ -103,13 +104,39 @@ Validation before final publication:
 - Registry/freshness gate: PASS, 0.629 seconds; 28 typed techniques, 198 edges, no vocabulary drift.
 - Independent targeted schema/source/hash check: 0.022 seconds, no GPU or broad tests.
 - Formatting: all applicable changed-file pre-commit hooks pass; 1750 local links checked with no missing targets (0.039 seconds).
-- Repaired-data and read-only Codex review: record fixed-head outcomes in the delivery summary; publication is blocked by the login permissions above.
+- CPU regression suite: all 16 tests PASS, 0.090 seconds. The native reviewer could not create temporary files in its read-only sandbox; the normal workspace run resolves those sandbox-only errors.
+- Independent repair checks and native Codex review: completed; outcomes below. Publication remains unavailable with the login permissions above.
 
 The repaired-data review resolved the original eight findings and caught one
 remaining canonical-string issue: the medium-effort suffix stored literal
 backslash-n characters instead of two actual LF characters. The fix preserves
 source bytes in JSON and handles display in the renderer, including existing
 DeepSeek/Kimi multiline effort rows. A focused bilingual rendering regression
-test passes (one test, 0.001 seconds). No device runs or broad runtime suite is
-needed. No quality, latency or throughput result is claimed as independently
+test passes (one test, 0.001 seconds). The normal workspace CPU suite also passes.
+No device runs are needed. No quality, latency or throughput result is claimed as independently
 reproduced.
+
+### Fixed-head review record
+
+- Independent canonical-source review at `3f25de4`, followed by the scoped newline
+  repair check at `064e940`: all initial findings resolved.
+- One native final review: `gpt-6.1-sol`, high reasoning, confirmed `read-only`
+  sandbox; base `origin/main` / `b2fb59064bc70412fcb7aff00208106c75d0aeeb`,
+  reviewed head `064e940244a1d248107d48cb5d2410073ce044e8`.
+- The native review found two additional omissions: Super's disclosed SFT Adam
+  optimizer/warm-up schedule and MiniMax's structured vision compression sizes.
+  Both were fixed at `b3ccdd1305d494b6e7726b65ee0f564b2d17dc82` and independently
+  checked against the cached report/config. No blocking findings remain; targeted
+  schema/config/count checks passed in 0.0007 seconds.
+- No second full native review was run. Changes after `b3ccdd1` record completion
+  evidence only. Local review logs and repair reports are preserved under the
+  ignored `.claude/drafts/review/2026-12-10-model-refresh/` directory. The native
+  CLI log does not emit token/cost totals.
+
+Native review command:
+
+```bash
+codex --sandbox read-only review --base origin/main \
+  -c review_model='gpt-6.1-sol' -c model='gpt-6.1-sol' \
+  -c model_reasoning_effort='high'
+```
