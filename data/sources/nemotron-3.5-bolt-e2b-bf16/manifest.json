@@ -1,0 +1,60 @@
+{
+  "slug": "nemotron-3.5-bolt-e2b-bf16",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/resolve/a72c56a64fbff24246ca8ffb44e7e445c1d08631/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 config.json; pinned revision a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+      "sha256": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+      "size_bytes": 4954,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/resolve/a72c56a64fbff24246ca8ffb44e7e445c1d08631/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 README.md; pinned revision a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+      "sha256": "89b47147434101d4257032b259c22f334d36afc6ee51aa08dcfde606b9e7773a",
+      "size_bytes": 64067,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/resolve/a72c56a64fbff24246ca8ffb44e7e445c1d08631/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 chat_template.jinja; pinned revision a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+      "sha256": "eb6e372b1e1dbdb3782d3c264a292afb446df162d3afaed6a8d7052c570fb571",
+      "size_bytes": 20555,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "9777ad658279f2f432500e9e7859971be0809cfee2b47661d5891c0268587b5f",
+      "size_bytes": 44898,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "gemma4-implementation",
+      "kind": "repo_file",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/4e572ec9c9b543a15b5cacdb775037f6d43ea845/src/transformers/models/gemma4/modeling_gemma4.py",
+      "archive_url": null,
+      "filename": "modeling_gemma4.py",
+      "description": "Pinned official implementation or technical report referenced by the model card.",
+      "sha256": "9485fcd93164ece7ec077e39c608459ad7cd02227922459f4c0516dca426f53f",
+      "size_bytes": 130634,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

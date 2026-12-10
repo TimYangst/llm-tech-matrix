@@ -1,0 +1,200 @@
+{
+  "media_schema_version": 1,
+  "metadata": {
+    "evidence": {
+      "name": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "family": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "organization": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "release_date": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/LICENSE",
+        "https://www.minimax.io/blog/minimax-h3-image"
+      ],
+      "openness": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "license": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/LICENSE"
+      ],
+      "variant_policy": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ]
+    },
+    "name": "MiniMax-H3-Image",
+    "family": "MiniMax",
+    "organization": "MiniMax",
+    "release_date": "2026-11",
+    "openness": "open_weights",
+    "license": "MiniMax-H3-Image Community License Agreement; territory restrictions apply (see pinned LICENSE).",
+    "sources": [
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/LICENSE",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/model_index.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/transformer/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/vae/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/scheduler/scheduler_config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/text_encoder/config.json",
+      "https://huggingface.co/api/models/MiniMaxAI/MiniMax-H3-Image",
+      "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/pdd_config.json",
+      "https://www.minimax.io/blog/minimax-h3-image"
+    ],
+    "variant_policy": "One open checkpoint supports text-to-image generation and reference-image editing. Optional H3-Image-PE is a separate prompt-expander checkpoint. Hosted Context-IR and Highspeed service claims are outside the base checkpoint scope."
+  },
+  "generation": {
+    "evidence": {
+      "input_modalities": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "output_modalities": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "tasks": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "objective": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "scheduler": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/scheduler/scheduler_config.json",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/pdd_config.json"
+      ],
+      "sampling": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/pdd_config.json"
+      ]
+    },
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "image"
+    ],
+    "tasks": [
+      "text-to-image",
+      "reference-conditioned-image-generation",
+      "image-editing"
+    ],
+    "objective": "Distilled diffusion image generation; exact original training objective is undisclosed.",
+    "scheduler": "MiniMaxH3Scheduler, Euler velocity update; pdd_config supplies seven sigma endpoints for six steps.",
+    "sampling": "6 NFEs; guidance_scale=1 (no classifier-free guidance); unsupported step counts and negative prompts are rejected in the documented server recipe."
+  },
+  "architecture": {
+    "evidence": {
+      "backbone": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/transformer/config.json"
+      ],
+      "parameters": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "attention": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/transformer/config.json"
+      ],
+      "conditioning": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "vae": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/vae/config.json"
+      ],
+      "multimodal_coupling": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "implementation": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/model_index.json"
+      ]
+    },
+    "backbone": "Dense single-stream H3 diffusion transformer with the audio branch removed: 50 layers, hidden 5376, FFN 14336.",
+    "parameters": "33.1B diffusion transformer; this is not the complete text-encoder/VAE pipeline total.",
+    "attention": "56 attention heads and 3D multimodal RoPE in the DiT.",
+    "conditioning": "Unchanged H3 Qwen3-VL text encoder; DiT consumes hidden states from its 50th layer. Reference images also enter through the image VAE; supports up to 16 references.",
+    "vae": "CNN encoder and 24-layer 2D ViT decoder; 16x spatial downsampling, 24 latent channels. A 2x2 latent patch corresponds to 32x32 image pixels.",
+    "audio_codec": "[Unknown/Not Disclosed]",
+    "multimodal_coupling": "Text and image-condition tokens packed into one stream to predict the target image latent; no audio branch in this checkpoint.",
+    "implementation": "MiniMaxH3ImagePipeline; component configs, per-step fused heads and sampling schedule are released. Native model_index loads the text encoder from the separate MiniMax-H3 repository."
+  },
+  "output": {
+    "evidence": {
+      "resolution": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "formats": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ]
+    },
+    "resolution": "About 4-20 MP working range, usually around 16 MP; examples include 4096x4096 and 6272x2688. Native generation without an upscaler.",
+    "frame_rate": "[Unknown/Not Disclosed]",
+    "duration": "[Unknown/Not Disclosed]",
+    "sample_rate": "[Unknown/Not Disclosed]",
+    "channels": "[Unknown/Not Disclosed]",
+    "formats": [
+      "PNG"
+    ]
+  },
+  "training": {
+    "evidence": {
+      "post_training": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://www.minimax.io/blog/minimax-h3-image"
+      ]
+    },
+    "data": "[Unknown/Not Disclosed]",
+    "pretraining": "[Unknown/Not Disclosed]",
+    "post_training": "Vendor describes improvements to data, reinforcement learning, sampling-step reduction and prompt enhancement; checkpoint distilled to six steps. Exact data and optimizer are undisclosed."
+  },
+  "precision": {
+    "evidence": {
+      "weights": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "quantization": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ]
+    },
+    "weights": "DiT BF16 except embedding/timestep/output layers FP32; image VAE FP32.",
+    "compute": "[Unknown/Not Disclosed]",
+    "quantization": "Optional separate H3-Image-PE prompt expander is NVFP4; that does not establish quantization of the base DiT."
+  },
+  "release": {
+    "evidence": {
+      "artifacts": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/model_index.json"
+      ],
+      "hosted_scope": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md"
+      ],
+      "limitations": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/LICENSE",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+        "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/model_index.json"
+      ]
+    },
+    "artifacts": [
+      "Image DiT and VAE",
+      "pdd_fused_heads and pdd_config sampling schedule",
+      "Processor/tokenizer",
+      "Separate MiniMax-H3 text encoder dependency",
+      "Optional separate H3-Image-PE prompt expander"
+    ],
+    "hosted_scope": "MiniMax API applies H3-Image-Context-IR to expand short multilingual prompts into detailed English descriptions; local H3-Image-PE is offered separately. Hosted Highspeed latency is not a measurement of these base weights.",
+    "limitations": [
+      "Community license has territorial restrictions; open_weights does not assert an unrestricted open-source license.",
+      "Released model_index references an unpinned external MiniMax-H3 text encoder; reproducing the whole pipeline requires pinning that dependency separately.",
+      "No latency/quality benchmark was run by this project."
+    ]
+  },
+  "open_questions": [
+    "LICENSE states November 10 release; the vendor blog is dated November 11. Month precision avoids silently choosing one day.",
+    "Total full-pipeline parameter count and detailed training data/optimizer/objective remain undisclosed.",
+    "The text_encoder/config.json present in this repository does not make its text-encoder weights self-contained: model_index explicitly points to MiniMax-H3."
+  ]
+}

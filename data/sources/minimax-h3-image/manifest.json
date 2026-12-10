@@ -1,0 +1,115 @@
+{
+  "slug": "minimax-h3-image",
+  "assets": [
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image README.md; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "511c02298d7115694e0d5ad3b3be87b36bdbde30fcf37eebfa7573b197d66990",
+      "size_bytes": 23492,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-LICENSE",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image LICENSE; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "0ec3bb5e6d9e885fa2aaf15e84689e50fd51f42b53fa24d3a64ed9d8c76d423b",
+      "size_bytes": 18208,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-model_index-json",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/model_index.json",
+      "archive_url": null,
+      "filename": "model_index.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image model_index.json; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "b3d478fb7d5fcb432d377cae77fd125b876eb4cbc9834c86e6fb8f5d2613af68",
+      "size_bytes": 891,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-transformer-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/transformer/config.json",
+      "archive_url": null,
+      "filename": "transformer-config.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image transformer/config.json; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "67ceb1d7752942ee984405c26c1187ff58c073b698839ea0ca289e34b8dc61a9",
+      "size_bytes": 630,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-vae-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/vae/config.json",
+      "archive_url": null,
+      "filename": "vae-config.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image vae/config.json; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "7fcc21bec549804ff0a04d8246e7f90e679d4f8d4b0a27a252bbd18c30e3e4bb",
+      "size_bytes": 1826,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-scheduler-scheduler_config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/scheduler/scheduler_config.json",
+      "archive_url": null,
+      "filename": "scheduler-scheduler_config.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image scheduler/scheduler_config.json; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "ce1792ea34cef021fec782abf9f45125f6bf0438f7c424e567ce28b246ad0a08",
+      "size_bytes": 149,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-text_encoder-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/text_encoder/config.json",
+      "archive_url": null,
+      "filename": "text_encoder-config.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image text_encoder/config.json; pinned revision 8ced60068623def5b74b4d10558117cb61d6482d",
+      "sha256": "d2dd0c60d01b9e195d9447c52da61c7302d28828524914c044d9c6e1b81d0427",
+      "size_bytes": 1474,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-H3-Image",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official MiniMaxAI/MiniMax-H3-Image @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "33164836049d16ac08c1b6b6cf489b7f3f064018ac06688227413acc6daa3d3b",
+      "size_bytes": 9193,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "sampling",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/resolve/8ced60068623def5b74b4d10558117cb61d6482d/pdd_config.json",
+      "archive_url": null,
+      "filename": "pdd_config.json",
+      "description": "Pinned official implementation or technical report referenced by the model card.",
+      "sha256": "cbc0cf1fbb7a7f9525987db453c1bf8218b95ebc686c9c5b74cbb5bbc4852e0b",
+      "size_bytes": 174,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "launch",
+      "kind": "blog_html",
+      "url": "https://www.minimax.io/blog/minimax-h3-image",
+      "archive_url": null,
+      "filename": "launch.html",
+      "description": "Official dated launch or model documentation; mutable public page snapshot.",
+      "sha256": "771a3c7f94c44fc61c316f95c1155c7c2caa024e0429487f35915a5a9bda8e96",
+      "size_bytes": 99500,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

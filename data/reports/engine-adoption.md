@@ -25,8 +25,16 @@ snapshot's release month minus the model's release month.
 
 | Model | Released | `sglang-v0.5.19` | `vllm-v0.29.0` | `megatron-bridge-v0.6.0` | `megatron-lm-core_v0.19.0` | `veomni-v0.1.12` | `verl-v0.9.0` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`molmo3-8b`](../extracted/molmo3-8b.md) | 2026-12 | — | — | — | — | — | — |
+| [`nemotron-3.5-bolt-e2b-bf16`](../extracted/nemotron-3.5-bolt-e2b-bf16.md) | 2026-12 | — | — | — | — | — | — |
+| [`qwen4-35b-a3b`](../extracted/qwen4-35b-a3b.md) | 2026-12 | — | — | — | — | — | — |
+| [`kimi-k3.1-pro`](../extracted/kimi-k3.1-pro.md) | 2026-11 | — | — | — | — | — | — |
 | [`deepseek-v4.1-flash-1017`](../extracted/deepseek-v4.1-flash-1017.md) | 2026-10 | — | — | — | — | — | — |
+| [`minimax-m3.1-flash`](../extracted/minimax-m3.1-flash.md) | 2026-10 | — | — | — | — | — | — |
+| [`mistral-large-4-1t-a52b`](../extracted/mistral-large-4-1t-a52b.md) | 2026-10 | — | — | — | — | — | — |
+| [`nemotron-3.5-super-vl-120b-a12b-bf16`](../extracted/nemotron-3.5-super-vl-120b-a12b-bf16.md) | 2026-10 | — | — | — | — | — | — |
 | [`deepseek-v4.1-flash`](../extracted/deepseek-v4.1-flash.md) | 2026-09 | · same month | · same month | · model newer | ↪ `megatron-bridge-v0.6.0` | · same month | · model newer |
+| [`mimo-v2.6-flash-mopd`](../extracted/mimo-v2.6-flash-mopd.md) | 2026-09 | — | — | — | — | — | — |
 | [`deepseek-v4-flash-vision-exp`](../extracted/deepseek-v4-flash-vision-exp.md) | 2026-08 | — | — | — | — | — | — |
 | [`deepseek-v4-pro-0813`](../extracted/deepseek-v4-pro-0813.md) | 2026-08 | — | — | — | — | — | — |
 | [`glm-5.3-flash`](../extracted/glm-5.3-flash.md) | 2026-08 | ✗ missing at +1 mo | ✗ missing at +1 mo | · same month | ↪ `megatron-bridge-v0.6.0` | ✗ missing at +1 mo | · same month |

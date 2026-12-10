@@ -1,0 +1,82 @@
+{
+  "slug": "nemotron-3.5-super-vl-120b-a12b-bf16",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 config.json; pinned revision fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "sha256": "be121eafe4c174c8bc7204da2cd063baa0392c0adfd41dd82fc9e0bba5b0f9a0",
+      "size_bytes": 5723,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 README.md; pinned revision fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "sha256": "5314d0e464ebb95a4e84a29736b0297a32a0c9eea814a65d8f1791e4cb3f91fb",
+      "size_bytes": 92182,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 chat_template.jinja; pinned revision fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "sha256": "1369e90b19976f99ce2070eb21ade8fcb4af640f008e14e82af5c5e89a9cc816",
+      "size_bytes": 12927,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-configuration_nemotron_h_omni-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/configuration_nemotron_h_omni.py",
+      "archive_url": null,
+      "filename": "configuration_nemotron_h_omni.py",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 configuration_nemotron_h_omni.py; pinned revision fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "sha256": "83f0c11fd9fb4da4a3de434759e1a18958b69f9fce672bafed4346a616ec20d4",
+      "size_bytes": 7140,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-modeling_nemotron_h_omni-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/modeling_nemotron_h_omni.py",
+      "archive_url": null,
+      "filename": "modeling_nemotron_h_omni.py",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 modeling_nemotron_h_omni.py; pinned revision fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe",
+      "sha256": "5c2ebc4f9326ccd52d4981e2a78df554c54f95291abdab0eeb5bf7b5952fbfbb",
+      "size_bytes": 23787,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "08bd9850250ac69687aa30ff7eff4919839b2d94c55a3aef3eb3614d3a31d25c",
+      "size_bytes": 19570,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "report",
+      "kind": "tech_report",
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+      "archive_url": null,
+      "filename": "report.pdf",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "6ce6f95fb154935eed1a2f6149715cde6849b1459d32bab185085eb9bd4ea045",
+      "size_bytes": 4345265,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

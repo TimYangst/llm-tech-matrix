@@ -6,11 +6,11 @@
 
 ## 当前状态
 
-**M1 进行中，新增公开加速器资料分支。** 已有 **35 个 LLM/VL 记录，覆盖 5 家厂商**（DeepSeek、Qwen、Kimi、智谱、MiniMax），使用 LLM schema v8；另有 **3 个媒体生成记录**（H3、Music3、Speech 2.8），使用独立 media schema v1。6 个引擎快照保持独立。技术索引、覆盖报告和引擎支持矩阵已生成；解释性的趋势报告仍待完成。
+**M1 进行中。** 已有 **43 条 LLM/VL 记录，覆盖 9 家厂商**，使用 LLM schema v8；另有 **4 条媒体生成记录**，使用独立 media schema v1。6 个引擎快照和 10 条硬件记录保持独立。入口见 [LLM 索引](data/extracted/README.md)、[媒体索引](data/extracted/media/README.zh.md)、[技术矩阵](data/reports/technique-index.md)与[模型技术比较](data/reports/model-trends.zh.md)。
 
-最新补录 DeepSeek-V4.1-Flash-1017、V4-Pro-0813、Flash-Vision-Exp，以及 MiniMax 从 Text-01/VL-01、M1 到 M3 的主线。音视频记录明确区分开放权重和托管服务；M3.1 Flash 尚未发布权重，不计入已抽取记录。
+本轮补入 Qwen4-35B-A3B、Kimi-K3.1-Pro、MiniMax-M3.1-Flash、Mistral Large 4、两个 NVIDIA Nemotron 3.5 代表架构、MiMo-V2.6-Flash-MOPD、Molmo3-8B 和 H3-Image。MiniMax M3.1 Flash 已有权重；GLM-5.4、MiniMax M4、Nemotron 4 尚待核实权重发布，不能计入已抽取的开放模型。Amazon Ergo 单列官方 checkpoint 核验待办。
 
-浏览 [LLM 模型索引](data/extracted/README.md)、[媒体生成索引](data/extracted/media/README.zh.md)与[媒体 schema](docs/media/schema.md)。本轮任务、review 和交接见[协调状态](tasks/projects/deepseek-minimax-refresh.md)；完整排期见 [tasks/ROADMAP.md](tasks/ROADMAP.md)。
+来源、review 范围和待跟进发布见[本轮记录](tasks/projects/late-2026-model-refresh.md)；完整模型清单见 [tasks/ROADMAP.md](tasks/ROADMAP.md)。
 
 [硬件目录](data/extracted/hardware/README.zh.md)新增 **10 个代表性加速器**，覆盖 NVIDIA、AMD、Google、AWS、Intel，使用独立 hardware schema v1。配置、架构与峰值参数保留公开来源、具体型号、单位和性能口径；不收录内部实测。入口见[硬件流程](docs/hardware/overview.md)和[当前协调状态](tasks/projects/public-hardware-catalog.md)。
 

@@ -1,0 +1,191 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "MiMo-V2.6-Flash-MOPD",
+    "family": "MiMo",
+    "release_date": "2026-09",
+    "openness": "open_weights",
+    "params_total": "309B (card; hub tensor accounting may differ)",
+    "params_active": "15B",
+    "sources": [
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/config.json",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/README.md",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/chat_template.jinja",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/configuration_mimo_v2.py",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/modeling_mimo_v2.py",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/dflash/config.json",
+      "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/MiMo_V2_6_technical_report.pdf",
+      "https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition"
+    ],
+    "variant_policy": "MIT-licensed MOPD successor to MiMo-V2.6-Flash-RL. Pro/Flash and RL/MOPD are separate checkpoints, not runtime effort modes. The selected record is the Flash MOPD release; Pro dimensions and token budget must not be substituted. Dated official September 27 repetition-analysis blog announces the MOPD checkpoints; HF repository creation is not used as a launch-date proxy."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 48,
+      "hidden_dim": 4096,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 64,
+      "num_kv_heads": 4,
+      "head_dim": 192,
+      "rope": {
+        "type": "standard",
+        "base": 10000000,
+        "scaling": {
+          "partial_rotary_factor": 0.334,
+          "rope_theta": 10000000.0,
+          "rope_type": "default",
+          "type": "default"
+        }
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "sliding_window_attention",
+          "family": "sliding_window",
+          "num_query_heads": 64,
+          "num_kv_heads": 8,
+          "head_dim": 192,
+          "rope": "SWA theta 10000.",
+          "notes": "39 SWA layers, 128-token window; V head width 128; sink bias enabled."
+        },
+        {
+          "name": "gqa",
+          "family": "gqa",
+          "num_query_heads": 64,
+          "num_kv_heads": 4,
+          "head_dim": 192,
+          "rope": "Global theta 10000000; partial_rotary_factor=0.334.",
+          "notes": "9 global layers; V head width 128."
+        }
+      ],
+      "layer_pattern": "48 layers: hybrid_layer_pattern 0=global (9), 1=SWA (39); first layer global and dense FFN.",
+      "sparse_attention": null,
+      "cross_layer_sharing": [],
+      "notes": "Head_dim records Q/K width 192; V width is separately 128. SWA is content-blind and is not recorded as DSA/QSA sparse attention."
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 16384,
+      "moe": {
+        "num_experts": 256,
+        "num_active_experts": 8,
+        "shared_experts": 0,
+        "expert_intermediate_size": 2048,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Sigmoid noaux_tc top-k routing with normalized selected scores; no shared expert."
+      },
+      "layer_partition": "First layer dense, remaining 47 sparse MoE."
+    },
+    "components": {
+      "activation": "SiLU/SwiGLU.",
+      "normalization": "layernorm_epsilon=1e-6.",
+      "embedding_notes": "Vocabulary 152576; untied embeddings."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "DFlash-style MTP drafter",
+        "purpose": "speculative_decoding",
+        "architecture": "Separate dflash/ five-layer non-causal SWA draft, window 1024, block_size=8; predicts seven subsequent tokens for verification.",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "The shipped five-layer DFlash drafter and its block_size=8 are distinct from the historical MTP-3 rollout configuration inherited from SFT. Report section 6 describes default block-6 for RL rollouts; deployment draft block size is a separate setting."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "AdamW in pretraining; switch hidden matrices to Muown (Muon with row-norm control) in mid-training/RL, retaining AdamW for embeddings, LM head and router (report section 3.2).",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "48T Flash pretraining: 26T text-only + 22T omni-modal (not Pro's 30T).",
+    "data_mix": {},
+    "data_mix_notes": "Text corpus includes web, books, academic papers, code and STEM; vision covers captions/OCR/grounding/GUI/video; audio includes speech-text interleaving, ASR and captioning. Mid-training extends 256K to 1M; domain percentages undisclosed.",
+    "objectives": {
+      "multi_token_prediction": {
+        "depth": "[Unknown/Not Disclosed]",
+        "loss_weight_schedule": "[Unknown/Not Disclosed]",
+        "shared_modules": "Report section 2.1 explicitly uses SWA+dense-FFN MTP during pretraining. Section 6 describes MTP-3 inherited from SFT, then replaced by DFlash in RL rollouts."
+      },
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "Large-scale agentic demonstrations; SFT-prefix histories also enter MOPD2.",
+      "rl_method": "Mixed-task GRPO followed by MOPD2 multi-teacher on-policy distillation.",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [
+        {
+          "name": "Mixed-task RL",
+          "method": "rl",
+          "description": "Code/general/visual agents and cyber tasks; GRPO with multi-harness training and frozen router."
+        },
+        {
+          "name": "MOPD2",
+          "method": "distillation",
+          "description": "Combine autonomous student rollouts, teacher-prefix single-turn rollouts and SFT-prefix single-turn rollouts. Specialized teachers also mitigate repeated tool calls."
+        }
+      ],
+      "inference_modes": [],
+      "reasoning_effort": null,
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": {
+      "weight_format": "mxfp4",
+      "activation_format": "FP8 E4M3 dynamic (config fmt=e4m3; no MXFP8 inference is made)",
+      "method": "qat",
+      "scope": "[Unknown/Not Disclosed]",
+      "granularity": "mxfp4_block_size=32; weight_block_size=[128,128] also serialized for the FP8 path.",
+      "stage": "MXFP4 QAT introduced in mid-training (report section 3.2).",
+      "notes": "Store dtype mxfp4 differs from the top-level bfloat16 dtype. Exact module scope remains undisclosed here."
+    },
+    "stability_notes": "Report section 5.4 freezes the MoE router during RL after diagnosing load collapse; MOPD checkpoint specifically targets tool-call repetition."
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video",
+      "audio"
+    ],
+    "fusion": "other",
+    "fusion_notes": "Text-only backbone pretraining followed by joint omni-modal training with in-house vision/audio encoders; media inputs feed the language decoder.",
+    "vision_encoder": {
+      "architecture": "MiMo ViT, 681M",
+      "depth": 28,
+      "hidden_size": 1280,
+      "intermediate_size": 4608,
+      "num_heads": 32,
+      "patch_size": 16,
+      "in_channels": "[Unknown/Not Disclosed]",
+      "output_dim": 4096,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": 151655,
+      "video_token_id": 151656,
+      "vision_start_token_id": 151652,
+      "vision_end_token_id": 151653
+    },
+    "audio_encoder": "308M AudioTokenizer plus 127M, six-layer audio patch encoder.",
+    "audio_notes": "Four 25-Hz code frames per patch become 6.25-Hz audio patches; input understanding does not assert audio waveform generation."
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The full pretraining LR schedule and quantized-module exclusion scope remain undisclosed in this extraction.",
+    "The historical MTP-3 rollout setting, pretraining MTP objective and shipped five-layer DFlash module describe different stages; objective prediction depth/loss are not inferred from a draft configuration.",
+    "Card reports 309B total; exact combined tensor accounting is not reconciled here."
+  ]
+}

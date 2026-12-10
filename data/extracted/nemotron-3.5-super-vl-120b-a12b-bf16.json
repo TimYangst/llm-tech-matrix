@@ -1,0 +1,255 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "NVIDIA Nemotron 3.5 Super VL 120B-A12B (BF16)",
+    "family": "Nemotron",
+    "release_date": "2026-10",
+    "openness": "open_weights",
+    "params_total": "120B (vendor rounded figure)",
+    "params_active": "12B",
+    "sources": [
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/config.json",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/chat_template.jinja",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/configuration_nemotron_h_omni.py",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/resolve/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/modeling_nemotron_h_omni.py",
+      "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf"
+    ],
+    "variant_policy": "BF16 full-precision post-trained vision-language reference, released October 15 under OpenMDW-1.1. Base and NVFP4 siblings are separate artifacts. Super combines Mamba-2, attention and MoE; Gemma-derived Bolt is a different architecture, despite sharing the Nemotron 3.5 brand."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": "[Unknown/Not Disclosed]",
+      "hidden_dim": 4096,
+      "context_window": 1048576,
+      "context_window_notes": "Config has 1,048,576 maximum positions. num_hidden_layers=88 counts heterogeneous blocks, not 88 attention-plus-FFN transformer layers.",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 32,
+      "num_kv_heads": 2,
+      "head_dim": 128,
+      "rope": {
+        "type": "[Unknown/Not Disclosed]",
+        "base": "[Unknown/Not Disclosed]",
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "mamba2",
+          "family": "state_space",
+          "num_query_heads": 128,
+          "num_kv_heads": "[Unknown/Not Disclosed]",
+          "head_dim": 64,
+          "rope": "",
+          "notes": "40 Mamba-2 blocks; state size 128, 8 groups, convolution width 4, float32 recurrent cache."
+        },
+        {
+          "name": "gqa",
+          "family": "gqa",
+          "num_query_heads": 32,
+          "num_kv_heads": 2,
+          "head_dim": 128,
+          "rope": "",
+          "notes": "8 attention blocks in the 88-block stack."
+        }
+      ],
+      "layer_pattern": "Config layers_block_type: 40 mamba + 40 moe + 8 attention blocks. Exact sequence retained in the source config.",
+      "sparse_attention": null,
+      "cross_layer_sharing": [],
+      "notes": "No RoPE configuration is exposed; its absence alone is not used to assert a positional-encoding mechanism."
+    },
+    "ffn": {
+      "ffn_type": "moe",
+      "dense_intermediate_size": null,
+      "moe": {
+        "num_experts": 512,
+        "num_active_experts": 22,
+        "shared_experts": 1,
+        "expert_intermediate_size": 2688,
+        "latent_dim": 1024,
+        "routing": "Top-22 routed experts, probabilities normalized; routed_scaling_factor=5.0; shared expert intermediate width 5376."
+      },
+      "layer_partition": "40 standalone latent-MoE blocks interleaved with 40 Mamba-2 and 8 attention blocks."
+    },
+    "components": {
+      "activation": "ReLU-squared MoE FFN (mlp_hidden_act=relu2); SiLU Mamba path.",
+      "normalization": "Config layer_norm_epsilon=1e-5.",
+      "embedding_notes": "Vocabulary 131072, untied embeddings."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "Recursively shared MTP head",
+        "purpose": "multi_token_prediction",
+        "architecture": "One next-token-prediction head with attention+MoE block pattern; recursively applied for multiple draft tokens.",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "Head is warmed up against a frozen backbone and boosted after post-training; module depth differs from recursive prediction count."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "Initialized from Nemotron 3 Super Base. Card names 100B-token MTP warm-up, 1T distillation, 100B Indic continued pretraining, 35B context extension and 9B long-context recovery. SWE mid-training conflicts: 67B in card versus 65.4B in report. No aggregate inherited-base token budget is asserted.",
+    "objectives": {
+      "multi_token_prediction": {
+        "depth": "[Unknown/Not Disclosed]",
+        "loss_weight_schedule": "[Unknown/Not Disclosed]",
+        "shared_modules": "Recursively shared MTP head; rollout depth is configurable, not the head-layer count."
+      },
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "Two-stage joint language/vision SFT on reasoning, code, tools, chat, safety and long-context examples; packed sequences up to 524288.",
+      "rl_method": "RLVR and RLHF, followed by specialized-teacher training and multi-teacher on-policy distillation.",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [
+        {
+          "name": "Vision-language training",
+          "method": "continued_pretraining",
+          "description": "Attach C-RADIO encoder and connector to the language backbone."
+        },
+        {
+          "name": "Supervised fine-tuning",
+          "method": "sft",
+          "description": "Joint language/vision two-stage SFT."
+        },
+        {
+          "name": "RL and teacher consolidation",
+          "method": "rl+distillation",
+          "description": "RLVR/RLHF, specialized teachers and multi-teacher OPD."
+        },
+        {
+          "name": "MTP boosting",
+          "method": "distillation",
+          "description": "Further train shared MTP head against frozen post-trained backbone."
+        }
+      ],
+      "inference_modes": [
+        {
+          "name": "regular",
+          "trigger": "enable_thinking=true, medium_effort=false (defaults)",
+          "description": "Regular reasoning; runtime token budget is an independent control.",
+          "kwargs": {
+            "enable_thinking": "true",
+            "medium_effort": "false"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "medium-effort",
+          "trigger": "enable_thinking=true, medium_effort=true",
+          "description": "Last user message receives the efficient reasoning suffix.",
+          "kwargs": {
+            "enable_thinking": "true",
+            "medium_effort": "true"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning-off",
+          "trigger": "enable_thinking=false",
+          "description": "Template inserts an empty thinking block.",
+          "kwargs": {
+            "enable_thinking": "false"
+          },
+          "sampling_recommended": {}
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "medium_effort (chat-template kwarg; enable_thinking controls off)",
+        "delivery": "other",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "regular",
+            "numeric_value": null,
+            "rendering": "none",
+            "is_default": true,
+            "notes": ""
+          },
+          {
+            "name": "medium-effort",
+            "numeric_value": null,
+            "rendering": "\\n\\n{reasoning effort: efficient}",
+            "is_default": false,
+            "notes": "Backslash-n notation denotes two actual leading newline characters in the template suffix."
+          },
+          {
+            "name": "reasoning-off",
+            "numeric_value": null,
+            "rendering": "<think></think>",
+            "is_default": false,
+            "notes": ""
+          }
+        ],
+        "applies_when": "Efficient suffix appended to the last user message when medium_effort is true. enable_thinking separately selects whether the generation prompt opens thinking.",
+        "invalid_value_behavior": "[Unknown/Not Disclosed]",
+        "training_method": "Report section 3.9: medium-effort SFT traces from Kimi K3 low effort, followed by RL with about 4% medium-effort prompts and length-adjusted rewards; truncated reasoning traces prepare runtime budget control.",
+        "notes": "Two Boolean template controls implement three trained modes; this is not a conventional reasoning_effort string parameter. Prefix-level delivery is other because the efficient tag is a user-message suffix."
+      },
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "<tool_call>",
+        "end_token": "</tool_call>",
+        "arguments_schema": "Nested <function=NAME> and <parameter=NAME> blocks.",
+        "parser_flags": {},
+        "notes": ""
+      }
+    },
+    "advanced": {
+      "self_distillation": "Distillation from Nemotron 3 Ultra Base plus post-training MOPD; teacher models are distinct, so this is not asserted to be same-model self-distillation.",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": null,
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "projection_mlp",
+    "fusion_notes": "C-RADIO encoder and connector extend an initially text-only language backbone. No audio encoder is configured (sound_config=null).",
+    "vision_encoder": {
+      "architecture": "C-RADIO ViT-Huge",
+      "depth": 32,
+      "hidden_size": 1280,
+      "intermediate_size": "[Unknown/Not Disclosed]",
+      "num_heads": 16,
+      "patch_size": 16,
+      "in_channels": 3,
+      "output_dim": "[Unknown/Not Disclosed]",
+      "spatial_merge_size": "[Unknown/Not Disclosed]",
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": 18,
+      "video_token_id": "[Unknown/Not Disclosed]",
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": "[Unknown/Not Disclosed]"
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "Card reports 67B SWE mid-training tokens, report states 65.4B; both source statements are retained.",
+    "The collected sources do not establish the aggregate pretraining token budget or a single optimizer/LR schedule covering all stages.",
+    "The 88-block count is not comparable to a standard transformer layer count without its 40/40/8 decomposition.",
+    "No FP4-QAT adoption is attributed to this BF16 record based only on its separate NVFP4 sibling."
+  ]
+}

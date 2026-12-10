@@ -19,7 +19,11 @@
 
 ## 索引
 
-### 注意力（Attention）
+### 注意力
+
+- [Mamba-2 状态空间层](./mamba2.zh.md)
+
+- [跨层 KV 共享（CLA / YOCO）](./cross-layer-kv-sharing.zh.md)
 
 - [Lightning Attention](./lightning-attention.zh.md)
 
@@ -70,8 +74,12 @@
 
 ### 位置编码 / 长上下文
 
+- [逐层 token embedding](./per-layer-embedding.zh.md)
+
 - [YaRN RoPE scaling](./yarn-rope.zh.md)
+
 - [Dual Chunk Attention (DCA)](./dual-chunk-attention.zh.md)
+
 - [Multimodal RoPE (mRoPE)](./mrope.zh.md)
 
 ### 量化 / 混合精度

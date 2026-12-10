@@ -6,11 +6,11 @@ A structured, continuously updatable knowledge base that tracks and decomposes t
 
 ## Status
 
-**M1 in progress; public accelerator catalog added.** **35 LLM/VL records across 5 vendors** (DeepSeek, Qwen, Kimi, Z.AI, MiniMax) validate against LLM schema v8. **3 media records** (H3, Music3, Speech 2.8) use independent media schema v1; 6 engine snapshots remain separate. Generated technique/coverage and engine-support reports exist; an interpretive trend report is still outstanding.
+**M1 in progress.** **43 LLM/VL records across 9 vendors** validate against LLM schema v8. **4 media records** use independent media schema v1; 6 engine snapshots and 10 hardware records remain separate. Browse the [LLM index](data/extracted/README.md), [media index](data/extracted/media/README.md), [technique matrix](data/reports/technique-index.md), and [interpretive comparison](data/reports/model-trends.md).
 
-Newest additions cover DeepSeek-V4.1-Flash-1017, V4-Pro-0813, Flash-Vision-Exp, and MiniMax's Text-01/VL-01 and M1–M3 lineage. Media records distinguish released weights from hosted services. M3.1 Flash is sourced but has no released weights and is not counted as extracted.
+The release refresh adds Qwen4-35B-A3B, Kimi-K3.1-Pro, MiniMax-M3.1-Flash, Mistral Large 4, two NVIDIA Nemotron 3.5 design points, MiMo-V2.6-Flash-MOPD, Molmo3-8B, and H3-Image. MiniMax M3.1 Flash has released weights. Announced GLM-5.4, MiniMax M4 and Nemotron 4 remain outside the extracted open-weight count until their weight releases are verified. Amazon Ergo has a separate checkpoint-verification follow-up.
 
-Browse the [LLM index](data/extracted/README.md), [media index](data/extracted/media/README.md), and [media schema](docs/media/schema.md). This refresh's tasks, review and handoff live in the [coordination state](tasks/projects/deepseek-minimax-refresh.md); the full model inventory is in [tasks/ROADMAP.md](tasks/ROADMAP.md).
+Sources, review scope and the remaining release inventory are in the [refresh record](tasks/projects/late-2026-model-refresh.md); the per-model inventory is in [tasks/ROADMAP.md](tasks/ROADMAP.md).
 
 The [hardware catalog](data/extracted/hardware/README.md) adds **10 representative accelerators** across NVIDIA, AMD, Google, AWS and Intel, using independent hardware schema v1. Public specifications carry source links, exact variants, units and peak-performance qualifications. Internal measurements are excluded. Start with the [hardware procedure](docs/hardware/overview.md) or [active coordination state](tasks/projects/public-hardware-catalog.md).
 
@@ -55,7 +55,7 @@ data/
   sources/hardware/      Per-variant public source manifests + ignored cached files
   extracted/hardware/    Hardware JSON + bilingual summaries/index (schema v1)
   extracted/README.md     Generated model index (do not hand-edit)
-  reports/             Generated: technique-index.md (technique↔model matrix), coverage.md
+  reports/             Generated matrices/coverage; maintained bilingual model-trends analysis
 tasks/
   projects/            Project/phase coordination state and handoffs
   ENGINES.md           Engine snapshot inventory and calendar

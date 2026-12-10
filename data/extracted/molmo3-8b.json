@@ -1,0 +1,137 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "Molmo3-8B",
+    "family": "Molmo",
+    "release_date": "2026-12",
+    "openness": "open_weights",
+    "params_total": "8B-class language backbone; exact combined model total undisclosed",
+    "params_active": "[Unknown/Not Disclosed]",
+    "sources": [
+      "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/config.json",
+      "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/README.md",
+      "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/chat_template.jinja",
+      "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/configuration_molmo3.py",
+      "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/modeling_molmo3.py",
+      "https://huggingface.co/api/models/allenai/Molmo3-8B",
+      "https://allenai.org/blog/molmo3"
+    ],
+    "variant_policy": "Apache-2.0 8B checkpoint, separate from Molmo3-4B. Initialized from Qwen3-8B and SigLIP 2 so400m; these pretrained components do not make this a Qwen thinking/agentic checkpoint. Card notes academic/non-commercial third-party training datasets and asks users to review data terms."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 36,
+      "hidden_dim": 4096,
+      "context_window": 16384,
+      "context_window_notes": "",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "gqa",
+      "num_heads": 32,
+      "num_kv_heads": 8,
+      "head_dim": 128,
+      "rope": {
+        "type": "standard",
+        "base": 1000000,
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [],
+      "layer_pattern": "",
+      "sparse_attention": null,
+      "cross_layer_sharing": [],
+      "notes": "Qwen3-style QK norm. Same-image/frame vision tokens attend bidirectionally; the decoder is otherwise causal. This is not a switchable reasoning-effort model."
+    },
+    "ffn": {
+      "ffn_type": "dense",
+      "dense_intermediate_size": 12288,
+      "moe": null,
+      "layer_partition": ""
+    },
+    "components": {
+      "activation": "SiLU language MLP; GELU vision MLP.",
+      "normalization": "Language RMSNorm epsilon 1e-6, QK norm type qwen3; vision layer_norm_eps=1e-6.",
+      "embedding_notes": "151936 original input-embedding rows frozen during training; 128 added rows trained, total vocabulary 152064; untied embeddings."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "Pointing and segmentation heads",
+        "purpose": "other",
+        "architecture": "Attention-based coarse-to-fine patch/subpatch/location pointing, plus a native mask head with two-step learned diffusion refinement.",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "Grounding outputs accompany token output; these are dedicated heads, not image generation by the language decoder."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "Two-stage training: image-only then image/multi-image/video, using public data, PixMo/Molmo2/MolmoPoint/WildDet3D and 11 newly constructed datasets. The card says new datasets will be released; do not claim all data is already downloadable.",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": [
+        "Next-token prediction with cross-entropy pointing supervision and focal/Dice mask losses (weights 20 and 5)."
+      ]
+    },
+    "alignment": {
+      "sft": "Supervised multimodal/grounding training of pretrained language and vision components; all parameters trainable except original input-vocabulary rows.",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [],
+      "reasoning_effort": null,
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": null,
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "projection_mlp",
+    "fusion_notes": "Attention pooling of 2x2 image / 3x3 video patch windows, then MLP projection into the LM; optional depth-map features are added.",
+    "vision_encoder": {
+      "architecture": "SigLIP 2 so400m initialized ViT",
+      "depth": 25,
+      "hidden_size": 1152,
+      "intermediate_size": 4304,
+      "num_heads": 16,
+      "patch_size": 14,
+      "in_channels": 3,
+      "output_dim": "[Unknown/Not Disclosed]",
+      "spatial_merge_size": "[Unknown/Not Disclosed]",
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": "[Unknown/Not Disclosed]",
+      "video_token_id": "[Unknown/Not Disclosed]",
+      "vision_start_token_id": 151936,
+      "vision_end_token_id": 151937
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "Exact combined parameter count is not disclosed; 8B denotes the language-backbone class and must not be treated as all module parameters.",
+    "Weights are FP32 (card and config) while examples request BF16 compute; training precision is not inferred from either.",
+    "Config adapter vision_feature_layer=[24,18] differs from the card prose describing third-/ninth-to-last ViT layers; preserve the discrepancy for implementation review.",
+    "Optimizer, token budget and LR schedule remain unknown; the card says long-context training was skipped."
+  ]
+}

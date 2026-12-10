@@ -1,0 +1,244 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "Kimi K3.1 Pro",
+    "family": "Kimi",
+    "release_date": "2026-11",
+    "openness": "open_weights",
+    "params_total": "2.8T",
+    "params_active": "104B",
+    "sources": [
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/LICENSE",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/encoding_k3.py",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/configuration_kimi_k3.py",
+      "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+      "https://www.kimi.ai/blog/kimi-k3-1-pro"
+    ],
+    "variant_policy": "Open Kimi-K3.1-Pro checkpoint under its custom Kimi K3.1 Pro license. Highspeed is a hosted offering; no separate Highspeed weights are established by these sources. Post-trained from Kimi K3, with a documented attention change: 24 Gated MLA layers become Gated DSA. API launch promises weights by November 4; the current official repository includes weight shards."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 93,
+      "hidden_dim": 7168,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 96,
+      "num_kv_heads": "[Unknown/Not Disclosed]",
+      "head_dim": "[Unknown/Not Disclosed]",
+      "rope": {
+        "type": "none",
+        "base": "[Unknown/Not Disclosed]",
+        "scaling": null
+      },
+      "mla": {
+        "kv_lora_rank": 512,
+        "q_lora_rank": 1536,
+        "qk_nope_head_dim": 128,
+        "qk_rope_head_dim": 64,
+        "v_head_dim": 128
+      },
+      "variants": [
+        {
+          "name": "kda",
+          "family": "linear_attention",
+          "num_query_heads": 96,
+          "num_kv_heads": "[Unknown/Not Disclosed]",
+          "head_dim": 128,
+          "rope": "",
+          "notes": "69 KDA layers; short_conv_kernel_size=4, gate_lower_bound=-5, full-rank gate."
+        },
+        {
+          "name": "gated_mla",
+          "family": "mla",
+          "num_query_heads": 96,
+          "num_kv_heads": "[Unknown/Not Disclosed]",
+          "head_dim": "[Unknown/Not Disclosed]",
+          "rope": "",
+          "notes": "24 Gated DSA layers: latent attention plus sparse indexer; mla_use_nope=true, mla_use_output_gate=true."
+        }
+      ],
+      "layer_pattern": "One-based config: KDA at layers 1-3, then a Gated DSA layer every fourth layer through 92, plus final layer 93. Total 69 KDA + 24 Gated DSA.",
+      "sparse_attention": {
+        "kind": "dsa",
+        "selection": "Gated DSA on the 24 full-attention positions, selecting top-2048 entries.",
+        "top_k": 2048,
+        "indexer_heads": 32,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "[Unknown/Not Disclosed]",
+        "training_recipe": "",
+        "notes": "index_rope_dim=0, index_k_norm_type=layernorm, index_topk_freq=1. Config retains a 64-dim qk_rope_head_dim but explicitly enables NoPE."
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 33792,
+      "moe": {
+        "num_experts": 896,
+        "num_active_experts": 16,
+        "shared_experts": 2,
+        "expert_intermediate_size": 3072,
+        "latent_dim": 3584,
+        "routing": "Sigmoid routing; topk_method=noaux_tc; probabilities renormalized. Exact load-balancing training loss is not disclosed for this refresh."
+      },
+      "layer_partition": "First FFN dense, remaining 92 use latent MoE."
+    },
+    "components": {
+      "activation": "SiTU-GLU; activation_situ_beta=4, activation_situ_linear_beta=25.",
+      "normalization": "RMSNorm epsilon 1e-5; latent_moe_use_norm=true; DSA indexer keys use LayerNorm.",
+      "embedding_notes": "163840 padded vocabulary in config (card rounds to 160K); untied embeddings."
+    },
+    "residual_connections": {
+      "kind": "attnres",
+      "expansion_factor": "[Unknown/Not Disclosed]",
+      "constraint": "",
+      "iterations": "[Unknown/Not Disclosed]",
+      "dynamic_parameterization": "[Unknown/Not Disclosed]",
+      "notes": "Checkpoint exposes attn_res_block_size=12. Detailed K3 pretraining residual implementation is not re-extracted here."
+    },
+    "auxiliary_modules": [],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "Vendor describes removing cyber-related content from mid-training and RL data for the open-weight release, while retaining general coding tasks. No domain proportions are disclosed.",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "Large-scale joint reinforcement learning across hundreds of downstream domains; precise algorithm is undisclosed for K3.1 Pro.",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [
+        {
+          "name": "low",
+          "trigger": "reasoning_effort=low",
+          "description": "Published low inference setting.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "high",
+          "trigger": "reasoning_effort=high",
+          "description": "Published high inference setting.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "max",
+          "trigger": "reasoning_effort=max (default)",
+          "description": "Published max inference setting.",
+          "kwargs": {
+            "reasoning_effort": "max"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "typed_option_message",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "`thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.\nNow the system is invoked with `thinking_effort=low`.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "`thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.\nNow the system is invoked with `thinking_effort=high`.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "max",
+            "numeric_value": null,
+            "rendering": "`thinking_effort` guides on how much to think in your thinking channel (not including the response channel), supported values include `low`, `medium`, `high`, and `max`.\nNow the system is invoked with `thinking_effort=max`.",
+            "is_default": true,
+            "notes": ""
+          }
+        ],
+        "applies_when": "",
+        "invalid_value_behavior": "Official encoder asserts membership in {low, high, max} when thinking is enabled.",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": "API parameter reasoning_effort maps to encoder kwarg thinking_effort. The injected explanation mentions medium, but the actual accepted set excludes it. API default max; encoder omits the option when no thinking_effort is passed. Preserve full assistant reasoning_content and tool_calls across turns."
+      },
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": {
+      "weight_format": "mxfp4",
+      "activation_format": "mxfp8",
+      "method": "qat",
+      "scope": "Routed expert weights; config exclusion list preserves other modules.",
+      "granularity": "Group size 32, symmetric, 4-bit floating weights (compressed-tensors).",
+      "stage": "",
+      "notes": "Card explicitly states MXFP4 weights / MXFP8 activations and QAT; do not label stored bfloat16 dtype as the complete weight format."
+    },
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "MoonViT-V2 401M vision encoder; API inputs must preserve multimodal message structure.",
+    "vision_encoder": {
+      "architecture": "MoonViT-V2",
+      "depth": 27,
+      "hidden_size": 1024,
+      "intermediate_size": 4096,
+      "num_heads": 12,
+      "patch_size": 14,
+      "in_channels": "[Unknown/Not Disclosed]",
+      "output_dim": 7168,
+      "spatial_merge_size": "[Unknown/Not Disclosed]",
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": ""
+    },
+    "vision_token_anchors": null,
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The explanation injected by encoding_k3.py still mentions medium, while its validation and the card accept only low/high/max.",
+    "The full K3.1 pretraining/DSA-adaptation optimizer, token budget, learning-rate schedule, and RL algorithm are undisclosed; K3 history is not assumed to apply unchanged.",
+    "No draft layer ships in text_config.num_nextn_predict_layers=0; the sources do not disclose a replacement speculative-decoding module."
+  ]
+}

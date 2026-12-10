@@ -1,0 +1,322 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "Mistral Large 4 (1T-A52B)",
+    "family": "Mistral",
+    "release_date": "2026-10",
+    "openness": "open_weights",
+    "params_total": "Approximately 1T (model card; product documentation also reports 1.05T)",
+    "params_active": "49B per token; 52B including embeddings/output layers",
+    "sources": [
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/README.md",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/chat_template.jinja",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/params.json",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf",
+      "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+      "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "https://docs.mistral.ai/models/mistral-large"
+    ],
+    "variant_policy": "Released October 29 under the Mistral Ecosystem Open-Weight License; the October 6 API preview is distinct. This record describes the FP8 reference checkpoint. NVFP4 is a separate calibrated deployment sibling, not QAT evidence. The 49B/52B distinction is explicitly explained in the card."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 72,
+      "hidden_dim": 6144,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "mla",
+      "num_heads": 64,
+      "num_kv_heads": "[Unknown/Not Disclosed]",
+      "head_dim": "[Unknown/Not Disclosed]",
+      "rope": {
+        "type": "yarn",
+        "base": 10000,
+        "scaling": {
+          "attention_factor": 1.0,
+          "beta_fast": 32,
+          "beta_slow": 1,
+          "factor": 2048,
+          "original_max_position_embeddings": 512,
+          "rope_theta": 10000.0,
+          "rope_type": "yarn"
+        }
+      },
+      "mla": {
+        "kv_lora_rank": 512,
+        "q_lora_rank": "[Unknown/Not Disclosed]",
+        "qk_nope_head_dim": 64,
+        "qk_rope_head_dim": 64,
+        "v_head_dim": 128
+      },
+      "variants": [],
+      "layer_pattern": "All 72 layers use indexed attention. The native params.json explicitly specifies rope,rope,rope,nope per four-layer group: 54 rotary and 18 NoPE layers. The HF field no_rope_layers uses ones at the rotary positions, so its name is not interpreted as a Boolean NoPE mask.",
+      "sparse_attention": {
+        "kind": "dsa",
+        "selection": "Top-2048 key tokens via a lightweight indexer.",
+        "top_k": 2048,
+        "indexer_heads": 32,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "[Unknown/Not Disclosed]",
+        "training_recipe": "Report section 3.2.3: about 15.1B-token frozen-backbone indexer warm-up, then 198B-token joint sparse training.",
+        "notes": "44 full indexers and 28 shared indexers in config; sharing reduces redundant indexer work."
+      },
+      "cross_layer_sharing": [
+        {
+          "kind": "yoco",
+          "shared_state": [
+            "kv"
+          ],
+          "source_layers": [
+            35
+          ],
+          "consumer_layers": [
+            39,
+            43,
+            47,
+            51,
+            55,
+            59,
+            63,
+            67,
+            71
+          ],
+          "effect": "[Unknown/Not Disclosed]",
+          "training_recipe": "",
+          "notes": "Exact config kv_source_layers mapping: {\"35\": [39, 43, 47, 51, 55, 59, 63, 67, 71]}. Retained YOCO among original second-half global layers; the report explicitly says CLA and SWA were removed."
+        },
+        {
+          "kind": "indexshare",
+          "shared_state": [
+            "other"
+          ],
+          "source_layers": "[Unknown/Not Disclosed]",
+          "consumer_layers": [
+            17,
+            18,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30,
+            33,
+            34,
+            37,
+            38,
+            41,
+            42,
+            45,
+            46,
+            49,
+            50,
+            53,
+            54,
+            57,
+            58,
+            61,
+            62,
+            65,
+            66,
+            69,
+            70
+          ],
+          "effect": "[Unknown/Not Disclosed]",
+          "training_recipe": "",
+          "notes": "Shared DSA indexer across former SWA members of original hybrid groups starting at L16 (report section 3.2.3). The sources do not separately specify indexer producer IDs or whether every intermediate/top-k tensor is reused."
+        }
+      ],
+      "notes": "Report sections 3.2.1-3.2.2 describe learned rotary frequencies (LeRoPE), SSMax, and retained YOCO sharing in the final model. YaRN config factor=2048 and original_max_position_embeddings=512 are serialized rotary settings; 512 is not a claim about pretraining sequence length."
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 24576,
+      "moe": {
+        "num_experts": 128,
+        "num_active_experts": 4,
+        "shared_experts": 1,
+        "expert_intermediate_size": 6144,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Granularity 4; load-balancing auxiliary loss aggregated over expert-parallel groups, not a claim of auxiliary-loss-free routing."
+      },
+      "layer_partition": "Layer 0 dense; layers 1-71 sparse MoE (config.mlp_layer_types)."
+    },
+    "components": {
+      "activation": "SiLU/SwiGLU.",
+      "normalization": "RMSNorm epsilon 1e-5; final logit softcap 30.",
+      "embedding_notes": "Vocabulary 204800, untied embeddings."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "Embedded DSpark draft head",
+        "purpose": "speculative_decoding",
+        "architecture": "Three dense MLA draft layers in BF16; three-token draft block, recurrent rank-512 Markov head, target activation layers [1,18,36,54,71] in params.json.",
+        "shipped_in_checkpoint": true,
+        "activation": "vLLM --speculative-config with method=dspark and num_speculative_tokens=3.",
+        "notes": "Shipped draft architecture is not evidence of a multi-token-prediction training objective; the objective remains undisclosed."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "Report: PyTorch/CUDA pretraining on 3840 GB200 GPUs, expert parallelism, ZeRO-2, activation recomputation/offload and communication overlap. These are vendor-reported training conditions."
+  },
+  "training": {
+    "optimizer": "AdamW, beta1=beta2=0.975 (pretraining).",
+    "lr_schedule": "Scaling-law predictor sets peak LR from width, depth, training horizon, expert expansion and batch size; LR rescaled per batch-size stage. Exact peak LR and full decay schedule undisclosed.",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "Report phase 1 (65% of curriculum): web/docs/code/misc 56.3/18.7/16.9/8.1%; phase 2 (35%): 32/19/39/10%. Interleaved text-image pretraining; sequence length 4K to 40K. Vision encoder separately pretrained for 8T tokens; this is not the LM total token budget.",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "Vision encoder unfrozen for SFT; agent-authored tasks and executable verifiers support post-training.",
+      "rl_method": "Large-scale asynchronous RL; precise algorithm is not named in this extraction.",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [
+        {
+          "name": "Supervised fine-tuning",
+          "method": "sft",
+          "description": "Instruction, multimodal and agent tasks; unfreeze vision encoder."
+        },
+        {
+          "name": "Reinforcement learning",
+          "method": "rl",
+          "description": "Agent-authored executable environments for coding, cyber and knowledge work, with verification and reward-hacking checks."
+        },
+        {
+          "name": "Reasoning-effort consolidation",
+          "method": "distillation",
+          "description": "Multiple teachers with different verbosity levels consolidated into high/medium/low effort modes."
+        }
+      ],
+      "inference_modes": [
+        {
+          "name": "low",
+          "trigger": "reasoning_effort=low",
+          "description": "Published low inference setting.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "medium",
+          "trigger": "reasoning_effort=medium",
+          "description": "Published medium inference setting.",
+          "kwargs": {
+            "reasoning_effort": "medium"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "high",
+          "trigger": "reasoning_effort=high (default)",
+          "description": "Published high inference setting.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "control_token",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "[MODEL_SETTINGS]{\"reasoning_effort\": \"low\"}[/MODEL_SETTINGS]",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "medium",
+            "numeric_value": null,
+            "rendering": "[MODEL_SETTINGS]{\"reasoning_effort\": \"medium\"}[/MODEL_SETTINGS]",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "[MODEL_SETTINGS]{\"reasoning_effort\": \"high\"}[/MODEL_SETTINGS]",
+            "is_default": true,
+            "notes": ""
+          }
+        ],
+        "applies_when": "",
+        "invalid_value_behavior": "Template raises for values outside low/medium/high.",
+        "training_method": "Multi-teacher distillation from checkpoints with different verbosity.",
+        "notes": "Template uses a model-settings control block; it can also contain JSON output schema settings."
+      },
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "FP8 tensor-core pretraining; report section 2.3. Top-level dtype bfloat16 coexists with stored FP8 weights."
+    },
+    "quantization": {
+      "weight_format": "FP8 (e4m3)",
+      "activation_format": "Dynamic FP8; exponent/mantissa format not separately disclosed for activations.",
+      "method": "[Unknown/Not Disclosed]",
+      "scope": "Reference release; quant_method=fp8.",
+      "granularity": "128x128 weight blocks.",
+      "stage": "",
+      "notes": "NVFP4 results in the report refer to the sibling checkpoint and are not measurements made by this project."
+    },
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Interleaved text-image pretraining with a frozen vision encoder, later unfrozen during SFT. Pixel features merge 2x2 before an MLP projector.",
+    "vision_encoder": {
+      "architecture": "Pixtral-style vision transformer, 1.6B",
+      "depth": 30,
+      "hidden_size": 2048,
+      "intermediate_size": 6144,
+      "num_heads": 16,
+      "patch_size": 14,
+      "in_channels": 3,
+      "output_dim": "[Unknown/Not Disclosed]",
+      "spatial_merge_size": "[Unknown/Not Disclosed]",
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": 10,
+      "video_token_id": "[Unknown/Not Disclosed]",
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": "[Unknown/Not Disclosed]"
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "Total LM training tokens and exact full LR schedule are not disclosed; the vision encoder's 8T-token horizon must not be substituted for them.",
+    "Product-level 1.05T and card-level approximately 1T accounting are preserved as source disagreement rather than resolved by arithmetic.",
+    "Config uses an MLA-style compressed KV path with kv_lora_rank=512 but no q_lora_rank; the missing Q rank remains unknown."
+  ]
+}

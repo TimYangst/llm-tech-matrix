@@ -33,7 +33,8 @@
     ],
     "training.quantization.weight_format": [
       "FP8 (e4m3)",
-      "fp4+fp8 mixed"
+      "fp4+fp8 mixed",
+      "fp8"
     ],
     "multimodal.fusion": [
       "native_early",
@@ -185,7 +186,8 @@
       "title": "FP4 Quantization-Aware Training (MXFP4)",
       "aliases": [
         "mxfp4",
-        "fp4"
+        "fp4",
+        "nvfp4+mxfp8"
       ],
       "requires": {
         "training.quantization.method": "qat"
@@ -251,6 +253,25 @@
       "title": "MiniMax Sparse Attention (MSA)",
       "aliases": [
         "msa"
+      ]
+    },
+    "mamba2": {
+      "title": "Mamba-2 state-space layers",
+      "aliases": [
+        "mamba2"
+      ]
+    },
+    "cross-layer-kv-sharing": {
+      "title": "Cross-layer KV sharing (CLA / YOCO)",
+      "aliases": [
+        "cla",
+        "yoco"
+      ]
+    },
+    "per-layer-embedding": {
+      "title": "Per-layer token embeddings",
+      "aliases": [
+        "per_layer_embedding"
       ]
     }
   },

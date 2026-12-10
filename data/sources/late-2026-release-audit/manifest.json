@@ -1,0 +1,170 @@
+{
+  "slug": "late-2026-release-audit",
+  "assets": [
+    {
+      "name": "minimax-m4",
+      "kind": "blog_html",
+      "url": "https://www.minimax.io/blog/m4",
+      "archive_url": null,
+      "filename": "minimax-m4.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "eee4be5a1d896c5c53a5bb5e5ef18c30936d745fe33a070fcea6151bd78f1ae5",
+      "size_bytes": 157825,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "nemotron-4",
+      "kind": "blog_html",
+      "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+      "archive_url": null,
+      "filename": "nemotron-4.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "95454a69a439c8b2ab6b6960c5f98d62f5ed99ee00a104819424a69853986116",
+      "size_bytes": 121649,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "glm-5.4",
+      "kind": "blog_html",
+      "url": "https://z.ai/blog/glm-5.4",
+      "archive_url": null,
+      "filename": "glm-5.4.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "1ccab50ac94ace8c7d2ca78dbb192b85ff08ed65e8593d5ff815c35c810ef5e8",
+      "size_bytes": 1997,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "ergo",
+      "kind": "model_card",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "archive_url": null,
+      "filename": "ergo.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "8094e578e2efec02c0645f8ef0785b14d38f552245669cb7961dfea506d76c0c",
+      "size_bytes": 55072,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "deepseek-ai-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "deepseek-ai.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "22ed20d48a2ab6b69136d8552ff558ea76ec9c754bf3d6a83d6770d373039e3f",
+      "size_bytes": 41944,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "qwen-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "qwen.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "362d8da87f269a2a73a19ed4ef870c9d3f7eca1c3212908c60b286f4124ddd27",
+      "size_bytes": 66959,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "moonshotai-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "moonshotai.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "9e9c585885be2b8cd4697e1f67f0ab06495e20eaa8b81f65ccb59df58a4deaf6",
+      "size_bytes": 69929,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "zai-org-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "zai-org.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "07db8fe59d03f37bc4a9f550c85b8e6dc51cb0f3827faf04ad298cabe596f6de",
+      "size_bytes": 124598,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "minimaxai-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "minimaxai.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "1614d078ef90e98159e8708aaba01dd24aa885a21f7208947a7f306107f50065",
+      "size_bytes": 184780,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "mistralai-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "mistralai.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "85ddc31678328f28b12b9e4a59d10e5b5e5984b4ac0e42abc69e44dedf0a9847",
+      "size_bytes": 57333,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "nvidia-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "nvidia.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "49cad1dbc89630fd50a566f0e28c01bf3f5fbcbf43492b50460a15882706ceaf",
+      "size_bytes": 44315,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "allenai-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=allenai&sort=createdAt&direction=-1&limit=20&full=true",
+      "archive_url": null,
+      "filename": "allenai.json",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "b98baffa806711f2048597759bb9cbaf87b203910bda0f1cee9c655d64fcc061",
+      "size_bytes": 23317,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "glm-5.4-english",
+      "kind": "blog_html",
+      "url": "https://z.ai/blog/glm-5.4?lang=en",
+      "archive_url": null,
+      "filename": "glm-5.4-english.html",
+      "description": "Official dated launch or model documentation; mutable public page snapshot.",
+      "sha256": "1ccab50ac94ace8c7d2ca78dbb192b85ff08ed65e8593d5ff815c35c810ef5e8",
+      "size_bytes": 1997,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "glm-5.4-article",
+      "kind": "repo_file",
+      "url": "https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js",
+      "archive_url": null,
+      "filename": "glm-5.4-article.js",
+      "description": "Official GLM-5.4 article content bundle linked by the recorded HTML shell; read as text, not executed.",
+      "sha256": "98510b658aded206e024630a7b64bf01c1358d64e6bf422ecc509e46a696369c",
+      "size_bytes": 13469,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "minimax-m3.1-launch-current",
+      "kind": "blog_html",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "archive_url": null,
+      "filename": "minimax-m3.1-launch-current.html",
+      "description": "Current launch-page snapshot rechecked for October 19 timing. Historical model manifest hash is preserved; original bytes are unavailable and upstream bytes differ.",
+      "sha256": "a37176f980ad082b0675d4a7db15f501c4e07b1f794f6d0f66ed3813f346c9d2",
+      "size_bytes": 108713,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

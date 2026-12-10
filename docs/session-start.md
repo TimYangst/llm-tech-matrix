@@ -76,8 +76,7 @@ In rough priority order:
 
 4. **Use the existing synthesis surfaces.** `synthesis/index.py` already generates
    the model index, technique/coverage reports and engine-support/adoption reports.
-   An interpretive trend report remains outstanding; choose one question before
-   expanding infrastructure. Audio/video generation has its own [media track](media/overview.md)
+   The [interpretive comparison](../data/reports/model-trends.md) covers parameter accounting, attention, reasoning controls and release scope; extend it from explicit source-backed questions. Audio/video generation has its own [media track](media/overview.md)
    and [index](../data/extracted/media/README.md), separate from LLM technique edges.
 
 5. **The other standing gap is closed models.** `inferred_fields` is empty across the LLM
@@ -91,6 +90,10 @@ The engines track (vLLM, SGLang, verl, VeOmni, Megatron-LM, Megatron-Bridge) run
 its own status file. If the user asks for engine work, or the quarterly snapshot is due,
 start from [`tasks/ENGINES.md`](../tasks/ENGINES.md) and
 [`docs/engines/overview.md`](./engines/overview.md) instead of the priority list above.
+
+### Current release refresh
+
+Start from [the release refresh record](../tasks/projects/late-2026-model-refresh.md). It owns the current inventory audit and source/publication follow-ups.
 
 ### Delivered DeepSeek / MiniMax refresh
 

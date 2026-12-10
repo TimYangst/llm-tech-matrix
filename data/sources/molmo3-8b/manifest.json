@@ -1,0 +1,82 @@
+{
+  "slug": "molmo3-8b",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official allenai/Molmo3-8B config.json; pinned revision b00d957bc9516a4483c7ee83d63718c25a53c108",
+      "sha256": "acc5af5731d6cb00a5e4b6e9f668e36afbb1ee51f133e4ee80218892fbfa57cc",
+      "size_bytes": 2691,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official allenai/Molmo3-8B README.md; pinned revision b00d957bc9516a4483c7ee83d63718c25a53c108",
+      "sha256": "84a685219ba04fcc3036d4b33ae67e9bf0ad35f61956c5b8f05ce749a1a60fa9",
+      "size_bytes": 40431,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official allenai/Molmo3-8B chat_template.jinja; pinned revision b00d957bc9516a4483c7ee83d63718c25a53c108",
+      "sha256": "ca8881757179c6d72ee512b5fc445279320cdde6189e53b4952a52344e4430a2",
+      "size_bytes": 2919,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-configuration_molmo3-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/configuration_molmo3.py",
+      "archive_url": null,
+      "filename": "configuration_molmo3.py",
+      "description": "Official allenai/Molmo3-8B configuration_molmo3.py; pinned revision b00d957bc9516a4483c7ee83d63718c25a53c108",
+      "sha256": "f7aa019b17b43901552976aadb40ff208970354871dbdf36c98dd47e883be7f0",
+      "size_bytes": 14169,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-modeling_molmo3-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/resolve/b00d957bc9516a4483c7ee83d63718c25a53c108/modeling_molmo3.py",
+      "archive_url": null,
+      "filename": "modeling_molmo3.py",
+      "description": "Official allenai/Molmo3-8B modeling_molmo3.py; pinned revision b00d957bc9516a4483c7ee83d63718c25a53c108",
+      "sha256": "57a148b116584deb7a5064fa376cbfe411dfcf8c71475e85f31bf794d4f694e4",
+      "size_bytes": 43604,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/allenai/Molmo3-8B",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official allenai/Molmo3-8B @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "ade762d6c61e1afd67142387f9f416b209bab78d7c5cfdc396e3161c65c0f9f6",
+      "size_bytes": 5667,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "launch",
+      "kind": "blog_html",
+      "url": "https://allenai.org/blog/molmo3",
+      "archive_url": null,
+      "filename": "launch.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "0d2ea1eefeadc3f99469a7ee2ac2377b072f52fb91147b4fce9c08e8d24ebe28",
+      "size_bytes": 1311774,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}
