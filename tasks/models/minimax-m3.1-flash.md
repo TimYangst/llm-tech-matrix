@@ -31,7 +31,7 @@ Official October 19 model launch; weights were promised later in that announceme
 
 ## Extraction limits
 
-`18` scalar values use the explicit unknown marker. Empty optional structures do not assert absence. Training details are not inherited from a sibling merely because its geometry matches.
+`16` scalar values use the explicit unknown marker. Empty optional structures do not assert absence. Training details are not inherited from a sibling merely because its geometry matches.
 
 ## Open questions
 

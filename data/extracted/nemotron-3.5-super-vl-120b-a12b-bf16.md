@@ -106,10 +106,10 @@ _Notes:_ Head is warmed up against a frozen backbone and boosted after post-trai
 
 | | |
 |---|---|
-| Optimizer | [Unknown/Not Disclosed] |
+| Optimizer | SFT (report section 3.1): Adam, beta1=0.9, beta2=0.95, weight_decay=0.1. Optimizer for other stages: [Unknown/Not Disclosed]. |
 | Total training tokens | [Unknown/Not Disclosed] |
 
-**LR schedule:** [Unknown/Not Disclosed]
+**LR schedule:** SFT (report section 3.1): warm up over 100 packed-sample-equivalents (approximately 9100 original records) to 1e-5, then constant. No single all-stage schedule is asserted.
 
 **Data mix notes:** Initialized from Nemotron 3 Super Base. Card names 100B-token MTP warm-up, 1T distillation, 100B Indic continued pretraining, 35B context extension and 9B long-context recovery. SWE mid-training conflicts: 67B in card versus 65.4B in report. No aggregate inherited-base token budget is asserted.
 

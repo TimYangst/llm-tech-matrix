@@ -229,8 +229,8 @@ _Notes:_ The bfloat16 top-level dtype is not a description of every stored weigh
 | Patch size | 14 |
 | Input channels | 3 |
 | Output dim → LM | 6144 |
-| Spatial merge size | [Unknown/Not Disclosed] |
-| Temporal patch size | [Unknown/Not Disclosed] |
+| Spatial merge size | 2 |
+| Temporal patch size | 2 |
 
 ### Vision token anchors (LM vocab IDs)
 

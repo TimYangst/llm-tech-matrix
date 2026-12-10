@@ -254,8 +254,8 @@
       "patch_size": 14,
       "in_channels": 3,
       "output_dim": 6144,
-      "spatial_merge_size": "[Unknown/Not Disclosed]",
-      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
       "notes": ""
     },
     "vision_token_anchors": {

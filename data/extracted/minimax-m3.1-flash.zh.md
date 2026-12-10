@@ -231,8 +231,8 @@ _说明：_ The bfloat16 top-level dtype is not a description of every stored we
 | patch 大小 | 14 |
 | 输入通道数 | 3 |
 | 输出维度 → LM | 6144 |
-| 空间合并大小 | [Unknown/Not Disclosed] |
-| 时序 patch 大小 | [Unknown/Not Disclosed] |
+| 空间合并大小 | 2 |
+| 时序 patch 大小 | 2 |
 
 ### Vision token anchor（LM vocab ID）
 

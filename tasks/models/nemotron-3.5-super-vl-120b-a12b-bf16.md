@@ -30,7 +30,7 @@ BF16 full-precision post-trained vision-language reference, released October 15 
 
 ## Extraction limits
 
-`21` scalar values use the explicit unknown marker. Empty optional structures do not assert absence. Training details are not inherited from a sibling merely because its geometry matches.
+`19` scalar values use the explicit unknown marker. Empty optional structures do not assert absence. Training details are not inherited from a sibling merely because its geometry matches.
 
 ## Open questions
 
