@@ -1,0 +1,104 @@
+{
+  "slug": "mimo-v2.6-flash-mopd",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD config.json; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "61bea4a0f7a0dd8969f8cae528761e26b697dd12ff63e98804c3f0945492e621",
+      "size_bytes": 8068,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD README.md; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "e7bf9a4980755900a0343764922580c0db1c903d990c13268eaa701321a831f3",
+      "size_bytes": 11125,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD chat_template.jinja; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "11ea52e156de38a458e6b7720ad45915d65b97d4ec979a09f55e3c9bd1b4d059",
+      "size_bytes": 3867,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-configuration_mimo_v2-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/configuration_mimo_v2.py",
+      "archive_url": null,
+      "filename": "configuration_mimo_v2.py",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD configuration_mimo_v2.py; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "773062ac9850b908eb54751b3e4dbe00e653c0e80595599409e97d0c1af2ce3e",
+      "size_bytes": 10049,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-modeling_mimo_v2-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/modeling_mimo_v2.py",
+      "archive_url": null,
+      "filename": "modeling_mimo_v2.py",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD modeling_mimo_v2.py; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "a8c3cb3aae473bcc15f023010547c919f15eba6546e6ed7efb61a8937b12f3ad",
+      "size_bytes": 85516,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-dflash-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/resolve/a4e75e0c97f418be3bca40d6371c3a09638c0b94/dflash/config.json",
+      "archive_url": null,
+      "filename": "dflash-config.json",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD dflash/config.json; pinned revision a4e75e0c97f418be3bca40d6371c3a09638c0b94",
+      "sha256": "3a65305bd8d9a8bef6ca46866567be1c56f0a867fc802f4749f1333a976590ef",
+      "size_bytes": 1242,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official XiaomiMiMo/MiMo-V2.6-Flash-MOPD @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "4fdfa630d93c2db2105db0fc87e559435bc7dc0eb93533220aa300de3ed31efc",
+      "size_bytes": 17412,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "report",
+      "kind": "tech_report",
+      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/MiMo_V2_6_technical_report.pdf",
+      "archive_url": null,
+      "filename": "report.pdf",
+      "description": "Pinned official implementation or technical report referenced by the model card.",
+      "sha256": "fb81e6e083801b3358f084ed6be953dc23b0d2e434690f4541d5eae03e01e7af",
+      "size_bytes": 3046687,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "repetition-blog",
+      "kind": "blog_html",
+      "url": "https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition",
+      "archive_url": null,
+      "filename": "repetition.html",
+      "description": "Official dated launch or model documentation; mutable public page snapshot.",
+      "sha256": "237e524df59a481bfd8911ca1a8bffdb3902272cf7dfa0f2ce3567138610ab4e",
+      "size_bytes": 46376,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

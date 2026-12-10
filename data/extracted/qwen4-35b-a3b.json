@@ -1,0 +1,315 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "Qwen4-35B-A3B",
+    "family": "Qwen",
+    "release_date": "2026-12",
+    "openness": "open_weights",
+    "params_total": "35B main model + 20B n-gram embeddings + 2B MTP (model-card accounting)",
+    "params_active": "3B (main model; model-card rounded figure)",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer-compat/chat_template.jinja",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/encoding_qwen4.py",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer_config.json",
+      "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
+    ],
+    "variant_policy": "Apache-2.0 post-trained BF16 checkpoint; FP8 is a precision sibling, not another architecture. The pinned December revision includes the December 7 MTP update; the card says the main model weights were unchanged. Qwen4-Max is a separate hosted model. Counts for n-gram tables and MTP are retained separately rather than treating the 35B name as the complete checkpoint size."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 40,
+      "hidden_dim": 2048,
+      "context_window": 1048576,
+      "context_window_notes": "Native 1,048,576 positions in the checkpoint, matching the card; no inherited 262K/YaRN limit from Qwen3.8-Flash-Next.",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 16,
+      "num_kv_heads": 2,
+      "head_dim": 256,
+      "rope": {
+        "type": "mrope",
+        "base": 10000000,
+        "scaling": {
+          "mrope_interleaved": true,
+          "mrope_section": [
+            11,
+            11,
+            10
+          ],
+          "partial_rotary_factor": 0.25,
+          "rope_theta": 10000000,
+          "rope_type": "default"
+        }
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "gated_deltanet",
+          "family": "linear_attention",
+          "num_query_heads": 16,
+          "num_kv_heads": 16,
+          "head_dim": 128,
+          "rope": "",
+          "notes": "32 value heads of width 128; convolution width 4; sigmoid output gate; recurrent state dtype float32."
+        },
+        {
+          "name": "qwen_sparse_attention",
+          "family": "sparse_softmax_attention",
+          "num_query_heads": 16,
+          "num_kv_heads": 2,
+          "head_dim": 256,
+          "rope": "Partial mRoPE: 64 rotary dimensions of 256.",
+          "notes": ""
+        }
+      ],
+      "layer_pattern": "Ten repetitions of three Gated DeltaNet layers and one QSA layer: 30 linear + 10 sparse-attention layers.",
+      "sparse_attention": {
+        "kind": "qsa",
+        "selection": "Block-level indexer; budget 512 four-token blocks / 2048 tokens, as disclosed by the model card.",
+        "top_k": 2048,
+        "indexer_heads": 4,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "4 for indexer keys; core KV remains token-level.",
+        "training_recipe": "[Unknown/Not Disclosed]",
+        "notes": "Indexer has one shared key head. Training details of the larger architecture preview are not assumed to be this release's recipe."
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
+    },
+    "ffn": {
+      "ffn_type": "moe",
+      "dense_intermediate_size": null,
+      "moe": {
+        "num_experts": 256,
+        "num_active_experts": 8,
+        "shared_experts": 1,
+        "expert_intermediate_size": 512,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Eight routed plus one shared expert; router_aux_loss_coef=0.001. Full routing/training algorithm is not disclosed in these checkpoint sources."
+      },
+      "layer_partition": ""
+    },
+    "components": {
+      "activation": "SiLU/SwiGLU MoE; sigmoid DeltaNet output gate.",
+      "normalization": "RMSNorm, epsilon 1e-6.",
+      "embedding_notes": "Vocabulary 248320; untied input/output embeddings. Reference tiktoken implementation distinguishes control-token IDs; the compatibility Jinja template may produce different token IDs."
+    },
+    "residual_connections": {
+      "kind": "gated-residual",
+      "expansion_factor": 4,
+      "constraint": "",
+      "iterations": "[Unknown/Not Disclosed]",
+      "dynamic_parameterization": "[Unknown/Not Disclosed]",
+      "notes": "Gated Residual with bottleneck rank 256 (hc_count=4, hc_lowrank=256); solver/constraint details are not disclosed for this checkpoint."
+    },
+    "auxiliary_modules": [
+      {
+        "name": "Qwen4 MTP head",
+        "purpose": "multi_token_prediction",
+        "architecture": "One full-attention layer (config.text_config.mtp); card reports 2B parameters and multi-step training.",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "One module layer does not disclose the number of additional supervised prediction steps."
+      }
+    ],
+    "memory_modules": [
+      {
+        "name": "Per-layer n-gram embedding (PLE)",
+        "kind": "ngram_embedding",
+        "params": "20B (rounded model-card figure)",
+        "layers": [
+          2
+        ],
+        "addressing": "Bigram/trigram lookup; config ngram_size=3 and heads_per_ngram=8.",
+        "table_config": "ngram_vocab_size_base=10000000; ple_embed_dim=2048; ple_conv_kernel_size=4; split_ngram_parts=128.",
+        "storage": "[Unknown/Not Disclosed]",
+        "optimizer": "[Unknown/Not Disclosed]",
+        "notes": "Kept separate from the 35B main model. No storage/offload or optimizer recipe is inferred from the earlier preview."
+      }
+    ],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "",
+    "objectives": {
+      "multi_token_prediction": {
+        "depth": "[Unknown/Not Disclosed]",
+        "loss_weight_schedule": "[Unknown/Not Disclosed]",
+        "shared_modules": "mtp_use_dedicated_embeddings=false; multi-step MTP training is stated in the card."
+      },
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [
+        {
+          "name": "xhigh",
+          "trigger": "reasoning_effort=xhigh",
+          "description": "Published xhigh inference setting.",
+          "kwargs": {
+            "reasoning_effort": "xhigh"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95",
+            "top_k": "20",
+            "min_p": "0.0",
+            "presence_penalty": "0.0",
+            "repetition_penalty": "1.0"
+          }
+        },
+        {
+          "name": "high",
+          "trigger": "reasoning_effort=high (default)",
+          "description": "Published high inference setting.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95",
+            "top_k": "20",
+            "min_p": "0.0",
+            "presence_penalty": "0.0",
+            "repetition_penalty": "1.0"
+          }
+        },
+        {
+          "name": "low",
+          "trigger": "reasoning_effort=low",
+          "description": "Published low inference setting.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95",
+            "top_k": "20",
+            "min_p": "0.0",
+            "presence_penalty": "0.0",
+            "repetition_penalty": "1.0"
+          }
+        },
+        {
+          "name": "off",
+          "trigger": "reasoning_effort=off",
+          "description": "Published off inference setting.",
+          "kwargs": {
+            "reasoning_effort": "off"
+          },
+          "sampling_recommended": {
+            "temperature": "0.7",
+            "top_p": "0.80",
+            "top_k": "20",
+            "min_p": "0.0",
+            "presence_penalty": "1.5",
+            "repetition_penalty": "1.0"
+          }
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "system_message_instruction",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "xhigh",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to xhigh.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to high.",
+            "is_default": true,
+            "notes": ""
+          },
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to low.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "off",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to off.",
+            "is_default": false,
+            "notes": ""
+          }
+        ],
+        "applies_when": "",
+        "invalid_value_behavior": "Compatibility template rejects unsupported values and conflicting enable_thinking settings.",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": "preserve_thinking defaults on. enable_thinking=false is equivalent to off. Reference encoding and compatibility template share the effort labels; their tokenization differs."
+      },
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "<tool_call>",
+        "end_token": "</tool_call>",
+        "arguments_schema": "Nested <function=NAME> and <parameter=NAME> blocks in the released compatibility template.",
+        "parser_flags": {},
+        "notes": "Reference encoding is preferred by the card; the Jinja path is for ecosystem compatibility."
+      }
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": null,
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Language decoder and vision encoder ship together; native image/video understanding.",
+    "vision_encoder": {
+      "architecture": "Qwen4 vision transformer",
+      "depth": 27,
+      "hidden_size": 1152,
+      "intermediate_size": 4304,
+      "num_heads": 16,
+      "patch_size": 16,
+      "in_channels": 3,
+      "output_dim": 2048,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": 248056,
+      "video_token_id": 248057,
+      "vision_start_token_id": 248053,
+      "vision_end_token_id": 248054
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The checkpoint card does not disclose optimizer, learning-rate schedule, corpus token budget, data proportions, or detailed post-training stages. Do not inherit the Flash-Next preview recipe.",
+    "MTP prediction depth/loss and n-gram optimizer/storage placement remain undisclosed.",
+    "The card rounds main/active/n-gram/MTP counts; preserve its accounting rather than substituting a derived precise total."
+  ]
+}

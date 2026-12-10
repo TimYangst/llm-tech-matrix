@@ -81,4 +81,5 @@ extraction gaps. Tracked so the index's silence is legible.
 
 | Model | Slot |
 | --- | --- |
+| `nemotron-3.5-super-vl-120b-a12b-bf16` | `architecture.attention.rope.type` |
 | `qwen3.8-2.4t-a95b` | `architecture.backbone.context_extension.method` |

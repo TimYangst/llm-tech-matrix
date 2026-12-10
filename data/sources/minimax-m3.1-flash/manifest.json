@@ -11,6 +11,83 @@
       "sha256": "8669a569630ba9a8e63c735342b6dba03870401c71e68135a375b075025b3f22",
       "size_bytes": 80666,
       "fetched_at": "2026-10-22"
+    },
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash config.json; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "df6a3668e2de5b8dc0e883e3767495ad17af7e4d69fabe9683088be015fda9ab",
+      "size_bytes": 9122,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash README.md; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "c49a7cca92321066bc20e25ce720260242dcb112baf1d09c7c213899e39d2151",
+      "size_bytes": 23757,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-LICENSE",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash LICENSE; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "8c4978e3e0fe0349ff929cc8450463cba3039c4c9fc144d8bd5382ab00df247a",
+      "size_bytes": 3363,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash chat_template.jinja; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "961e3f96b2c08d26555efdfeb3b384d5e81181bf0cfc04edbadc31c6e507b431",
+      "size_bytes": 11633,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-configuration_minimax_m3_vl-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/configuration_minimax_m3_vl.py",
+      "archive_url": null,
+      "filename": "configuration_minimax_m3_vl.py",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash configuration_minimax_m3_vl.py; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "836c3e4aff06f88bd2891b18292424ed7a90158b508d9235d490a33d9e3cba32",
+      "size_bytes": 4356,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-dspark-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/dspark/config.json",
+      "archive_url": null,
+      "filename": "dspark-config.json",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash dspark/config.json; pinned revision ce7f4df87d2e05262f5775f373dac4772f134041",
+      "sha256": "d3f2ef9a308be0c5689e98b348d8cff73b90487db22ba79e9269f9b1f25cfa3a",
+      "size_bytes": 9973,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official MiniMaxAI/MiniMax-M3.1-Flash @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "46e8d0e23a926c669957ddf7d857ec53a174fa9fac9f9ad2ba2ab2f5692b353c",
+      "size_bytes": 17770,
+      "fetched_at": "2026-12-10"
     }
   ]
 }

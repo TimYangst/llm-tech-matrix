@@ -1,0 +1,276 @@
+{
+  "schema_version": 8,
+  "metadata": {
+    "name": "MiniMax-M3.1-Flash",
+    "family": "MiniMax",
+    "release_date": "2026-10",
+    "openness": "open_weights",
+    "params_total": "Approximately 428B",
+    "params_active": "23B",
+    "sources": [
+      "https://www.minimax.io/blog/minimax-m31f",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/README.md",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/LICENSE",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/chat_template.jinja",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/configuration_minimax_m3_vl.py",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/ce7f4df87d2e05262f5775f373dac4772f134041/dspark/config.json",
+      "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash"
+    ],
+    "variant_policy": "Official October 19 model launch; weights were promised later in that announcement and are now present in the pinned official repository. Date records model launch, not a verified first-public-weight date. Custom MiniMax community license. The checkpoint packages mixed-precision main weights and a separate dspark/ draft; hosted aliases are not additional records."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 60,
+      "hidden_dim": 6144,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null
+    },
+    "attention": {
+      "variant": "gqa",
+      "num_heads": 64,
+      "num_kv_heads": 4,
+      "head_dim": 128,
+      "rope": {
+        "type": "standard",
+        "base": 10000000,
+        "scaling": {
+          "partial_rotary_factor": 0.5,
+          "rotary_dim": 64
+        }
+      },
+      "mla": null,
+      "variants": [],
+      "layer_pattern": "",
+      "sparse_attention": {
+        "kind": "msa",
+        "selection": "MSA at every layer; max-scored block selection with sparse_topk_blocks=16 and sparse_block_size=128; sparse_local_block=1.",
+        "top_k": "16 blocks x 128 tokens; sparse_local_block=1 (inclusion in top-k not established)",
+        "indexer_heads": 4,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "[Unknown/Not Disclosed]",
+        "training_recipe": "[Unknown/Not Disclosed]",
+        "notes": "Config sparse_topk_blocks is a block count, not a token-top-k parameter. The unit-bearing string preserves the schema's selected-entry meaning; sparse_disable_index_value is enabled throughout."
+      },
+      "cross_layer_sharing": [],
+      "notes": "Per-head QK normalization; attention_output_gate=false. All 60 sparse_attention_freq entries are enabled."
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 12288,
+      "moe": {
+        "num_experts": 128,
+        "num_active_experts": 4,
+        "shared_experts": 1,
+        "expert_intermediate_size": 3072,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Sigmoid scores with routing bias; routed_scaling_factor=2.0."
+      },
+      "layer_partition": "First three layers dense, remaining 57 MoE; attention sparsity also applies to the first three dense-FFN layers."
+    },
+    "components": {
+      "activation": "swigluoai with alpha=1.702 and limit=7.0.",
+      "normalization": "RMSNorm epsilon 1e-6, use_gemma_norm=true; per-head QK norm.",
+      "embedding_notes": "Vocabulary 200064; untied embeddings."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "DSpark draft",
+        "purpose": "speculative_decoding",
+        "architecture": "Separate dspark/ config: 5 dense-FFN layers, width 6144, dense FFN 12288; block size 7, rank-256 Markov head; target layer IDs [3,17,31,45,59].",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "Replaces M3's earlier EAGLE-like MTP approach. Not five extra main-backbone layers."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [
+        {
+          "name": "low",
+          "trigger": "reasoning_effort=low",
+          "description": "Published low inference setting.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "medium",
+          "trigger": "reasoning_effort=medium",
+          "description": "Published medium inference setting.",
+          "kwargs": {
+            "reasoning_effort": "medium"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "high",
+          "trigger": "reasoning_effort=high",
+          "description": "Published high inference setting.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "xhigh",
+          "trigger": "reasoning_effort=xhigh",
+          "description": "Published xhigh inference setting.",
+          "kwargs": {
+            "reasoning_effort": "xhigh"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        },
+        {
+          "name": "max",
+          "trigger": "reasoning_effort=max",
+          "description": "Published max inference setting.",
+          "kwargs": {
+            "reasoning_effort": "max"
+          },
+          "sampling_recommended": {
+            "temperature": "1.0",
+            "top_p": "0.95"
+          }
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "prompt_prefix",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "<effort>low</effort>",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "medium",
+            "numeric_value": null,
+            "rendering": "<effort>medium</effort>",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "<effort>high</effort>",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "xhigh",
+            "numeric_value": null,
+            "rendering": "<effort>xhigh</effort>",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "max",
+            "numeric_value": null,
+            "rendering": "<effort>max</effort>",
+            "is_default": false,
+            "notes": ""
+          }
+        ],
+        "applies_when": "",
+        "invalid_value_behavior": "The Jinja template directly renders arbitrary supplied values; no membership check is present.",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": "Adaptive thinking instructions are always included. No default effort is disclosed; the effort tag is omitted when neither reasoning_effort nor effort is provided."
+      },
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "]<]minimax[>[<tool_call>",
+        "end_token": "]<]minimax[>[</tool_call>",
+        "arguments_schema": "Recursive XML element rendering for arguments, with MiniMax namespace prefixes. Null mapping values are omitted.",
+        "parser_flags": {},
+        "notes": ""
+      }
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": {
+      "weight_format": "nvfp4+mxfp8",
+      "activation_format": "Dynamic MXFP8 on attention paths; MoE activation details undisclosed.",
+      "method": "qat",
+      "scope": "Routed MoE experts use NVFP4 (moe_quant_algo=NVFP4); attention paths use MXFP8. Routers, vision, projectors and embeddings appear in ignored_layers.",
+      "granularity": "Attention weight_block_size=[1,32]; MoE group_size=16, nvfp4-pack-quantized.",
+      "stage": "",
+      "notes": "The bfloat16 top-level dtype is not a description of every stored weight. Exact deployment kernels are not independently evaluated."
+    },
+    "stability_notes": ""
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Dynamic-resolution image processing; patch merge 2x2 with temporal patch size 2.",
+    "vision_encoder": {
+      "architecture": "MiniMax vision transformer",
+      "depth": 32,
+      "hidden_size": 1280,
+      "intermediate_size": 5120,
+      "num_heads": 16,
+      "patch_size": 14,
+      "in_channels": 3,
+      "output_dim": 6144,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "notes": ""
+    },
+    "vision_token_anchors": {
+      "image_token_id": 200025,
+      "video_token_id": 200026,
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": "[Unknown/Not Disclosed]"
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The first public weight-availability date is not established by the collected evidence; October refers to the launch announcement.",
+    "Optimizer, training-token budget, data proportions, RL method and effort-training recipe remain undisclosed for this checkpoint.",
+    "MSA specifies 16 blocks of 128 tokens and sparse_local_block=1. Whether the local block is included in the top-k budget requires a pinned implementation; no extra seventeenth block is asserted."
+  ]
+}

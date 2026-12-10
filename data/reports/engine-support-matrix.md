@@ -2,7 +2,7 @@
 
 # Engine support matrix
 
-35 model records × 6 engine snapshots, generated from each snapshot's
+43 model records × 6 engine snapshots, generated from each snapshot's
 typed `model_support[]` rows. A cell answers *what does this engine release carry for this
 model's architecture?* — not *will it run*: a `not found` model may still load through a
 generic path (HF Transformers backends, FSDP on any HF model), which snapshots do not assess.
@@ -45,10 +45,13 @@ Counts are per model record: an architecture shared by several records counts on
 | [`glm-5.1`](../extracted/glm-5.1.md) | GLM-5 | 2026-04 | ✅ registered | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✅ registered | ✗ not found |
 | [`glm-5.2`](../extracted/glm-5.2.md) | GLM-5 | 2026-06 | ✅ registered | ✅ registered | ✅ registered (since v0.6.0) | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✅ registered | ✗ not found |
 | [`glm-5.3-flash`](../extracted/glm-5.3-flash.md) | GLM-5 | 2026-08 | ✗ not found | ✗ not found | ✗ not found | ↪ `megatron-bridge-v0.6.0`: ✗ not found | ✗ not found | ✗ not found |
+| [`kimi-k3.1-pro`](../extracted/kimi-k3.1-pro.md) | Kimi | 2026-11 | — | — | — | — | — | — |
 | [`kimi-k2.5`](../extracted/kimi-k2.5.md) | Kimi K2 | 2026-01 | ✅ registered | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✗ not found | ✗ not found |
 | [`kimi-k2-thinking`](../extracted/kimi-k2-thinking.md) | Kimi K2 | [Unknown/Not Disclosed] | ✅ registered | ✅ registered | ✅ registered | 🟡 model-specific | ✅ registered | 🟡 model-specific |
 | [`kimi-k2.6`](../extracted/kimi-k2.6.md) | Kimi K2 | [Unknown/Not Disclosed] | ✅ registered | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✗ not found | ✗ not found |
 | [`kimi-k3`](../extracted/kimi-k3.md) | Kimi K3 | 2026-07 | ✅ registered | ✅ registered | ✗ not found | ↪ `megatron-bridge-v0.6.0`: ✗ not found | ✗ not found | ✗ not found |
+| [`mimo-v2.6-flash-mopd`](../extracted/mimo-v2.6-flash-mopd.md) | MiMo | 2026-09 | — | — | — | — | — | — |
+| [`minimax-m3.1-flash`](../extracted/minimax-m3.1-flash.md) | MiniMax | 2026-10 | — | — | — | — | — | — |
 | [`minimax-text-01`](../extracted/minimax-text-01.md) | minimax-01 | 2025-01 | — | — | — | — | — | — |
 | [`minimax-vl-01`](../extracted/minimax-vl-01.md) | minimax-01 | 2025-01 | — | — | — | — | — | — |
 | [`minimax-m1-80k`](../extracted/minimax-m1-80k.md) | minimax-m1 | 2025-06 | — | — | — | — | — | — |
@@ -57,6 +60,10 @@ Counts are per model record: an architecture shared by several records counts on
 | [`minimax-m2.5`](../extracted/minimax-m2.5.md) | minimax-m2 | 2026-02 | — | — | — | — | — | — |
 | [`minimax-m2.7`](../extracted/minimax-m2.7.md) | minimax-m2 | 2026-03 | — | — | — | — | — | — |
 | [`minimax-m3`](../extracted/minimax-m3.md) | minimax-m3 | 2026-06 | — | — | — | — | — | — |
+| [`mistral-large-4-1t-a52b`](../extracted/mistral-large-4-1t-a52b.md) | Mistral | 2026-10 | — | — | — | — | — | — |
+| [`molmo3-8b`](../extracted/molmo3-8b.md) | Molmo | 2026-12 | — | — | — | — | — | — |
+| [`nemotron-3.5-super-vl-120b-a12b-bf16`](../extracted/nemotron-3.5-super-vl-120b-a12b-bf16.md) | Nemotron | 2026-10 | — | — | — | — | — | — |
+| [`nemotron-3.5-bolt-e2b-bf16`](../extracted/nemotron-3.5-bolt-e2b-bf16.md) | Nemotron | 2026-12 | — | — | — | — | — | — |
 | [`qwen3-235b-a22b`](../extracted/qwen3-235b-a22b.md) | Qwen | 2025-05 | ✅ registered | ✅ registered | ✅ registered | 🟡 model-specific | ✅ registered | 🟡 model-specific |
 | [`qwen3-32b`](../extracted/qwen3-32b.md) | Qwen | 2025-05 | ✅ registered | ✅ registered | ✅ registered | 🟡 model-specific | ✅ registered | 🟡 model-specific |
 | [`qwen3.5-27b`](../extracted/qwen3.5-27b.md) | Qwen | 2026-02 | ✅ registered | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✅ registered | 🟡 model-specific |
@@ -66,6 +73,7 @@ Counts are per model record: an architecture shared by several records counts on
 | [`qwen3.8-2.4t-a95b`](../extracted/qwen3.8-2.4t-a95b.md) | Qwen | 2026-08 | ✅ registered (since v0.5.19) | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✅ registered | 🟡 model-specific |
 | [`qwen3.8-27b`](../extracted/qwen3.8-27b.md) | Qwen | 2026-08 | ✅ registered (since v0.5.19) | ✅ registered | ✅ registered | ↪ `megatron-bridge-v0.6.0`: ✅ registered | ✅ registered | 🟡 model-specific |
 | [`qwen3.8-flash-next`](../extracted/qwen3.8-flash-next.md) | Qwen | 2026-08 | ✗ not found | ✅ registered (since v0.29.0) | ✗ not found | ↪ `megatron-bridge-v0.6.0`: ✗ not found | ✗ not found | ✗ not found |
+| [`qwen4-35b-a3b`](../extracted/qwen4-35b-a3b.md) | Qwen | 2026-12 | — | — | — | — | — | — |
 
 ## Techniques × engines
 
@@ -78,31 +86,34 @@ have no typed model slot, so their model count is not computed.
 
 | Technique | Models using | `sglang-v0.5.19` | `vllm-v0.29.0` | `megatron-bridge-v0.6.0` | `megatron-lm-core_v0.19.0` | `veomni-v0.1.12` | `verl-v0.9.0` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Multi-Token Prediction (MTP)](../../docs/glossary/mtp.md) | 23 | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [YaRN RoPE scaling](../../docs/glossary/yarn-rope.md) | 20 |  |  |  |  |  |  |
-| [Grouped Query Attention (GQA)](../../docs/glossary/gqa.md) | 17 |  |  |  |  |  |  |
-| [Reasoning effort](../../docs/glossary/reasoning-effort.md) | 13 |  |  |  |  |  |  |
-| [Speculative-decoding modules](../../docs/glossary/speculative-decoding.md) | 13 | ✅ | ✅ |  | ✅ |  |  |
-| [Multi-head Latent Attention (MLA)](../../docs/glossary/mla.md) | 10 | ✅ | ✅ | ✅ | ✅ |  |  |
+| [Multi-Token Prediction (MTP)](../../docs/glossary/mtp.md) | 26 | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Grouped Query Attention (GQA)](../../docs/glossary/gqa.md) | 22 |  |  |  |  |  |  |
+| [YaRN RoPE scaling](../../docs/glossary/yarn-rope.md) | 21 |  |  |  |  |  |  |
+| [Reasoning effort](../../docs/glossary/reasoning-effort.md) | 18 |  |  |  |  |  |  |
+| [Speculative-decoding modules](../../docs/glossary/speculative-decoding.md) | 16 | ✅ | ✅ |  | ✅ |  |  |
+| [Multi-head Latent Attention (MLA)](../../docs/glossary/mla.md) | 12 | ✅ | ✅ | ✅ | ✅ |  |  |
+| [FP4 Quantization-Aware Training (MXFP4)](../../docs/glossary/fp4-qat.md) | 8 |  |  |  |  | ✅ |  |
+| [Gated DeltaNet](../../docs/glossary/gated-deltanet.md) | 8 |  | ✅ | ✅ | ✅ | ✅ |  |
 | [Manifold-Constrained Hyper-Connections (mHC)](../../docs/glossary/mhc.md) | 8 | ✅ | ✅ | ✅ |  | ✅ |  |
-| [Gated DeltaNet](../../docs/glossary/gated-deltanet.md) | 7 |  | ✅ | ✅ | ✅ | ✅ |  |
-| [Multimodal RoPE (mRoPE)](../../docs/glossary/mrope.md) | 6 |  |  |  |  |  |  |
+| [DeepSeek Sparse Attention (DSA)](../../docs/glossary/dsa.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ |  |
+| [Multimodal RoPE (mRoPE)](../../docs/glossary/mrope.md) | 7 |  |  |  |  |  |  |
 | [Compressed Sparse Attention + Heavily Compressed Attention](../../docs/glossary/csa-hca.md) | 5 |  |  | ✅ |  |  |  |
-| [DeepSeek Sparse Attention (DSA)](../../docs/glossary/dsa.md) | 5 | ✅ | ✅ | ✅ | ✅ | ✅ |  |
 | [Fill-in-Middle (FIM)](../../docs/glossary/fim.md) | 5 |  |  |  |  |  |  |
-| [FP4 Quantization-Aware Training (MXFP4)](../../docs/glossary/fp4-qat.md) | 5 |  |  |  |  | ✅ |  |
 | [Native INT4 Quantization-Aware Training](../../docs/glossary/int4-qat.md) | 5 |  |  |  |  |  |  |
+| [N-gram Embedding](../../docs/glossary/ngram-embedding.md) | 4 |  |  |  |  |  |  |
+| [Kimi Delta Attention (KDA)](../../docs/glossary/kda.md) | 3 | ✅ | ✅ |  |  |  |  |
 | [Lightning Attention](../../docs/glossary/lightning-attention.md) | 3 |  |  |  |  |  |  |
-| [N-gram Embedding](../../docs/glossary/ngram-embedding.md) | 3 |  |  |  |  |  |  |
+| [Attention Residuals (AttnRes)](../../docs/glossary/attnres.md) | 2 |  |  |  |  |  |  |
 | [Causal Encoder-Decoder (CED)](../../docs/glossary/causal-encoder-decoder.md) | 2 |  |  |  |  |  |  |
+| [Cross-layer KV sharing (CLA / YOCO)](../../docs/glossary/cross-layer-kv-sharing.md) | 2 |  |  |  |  |  |  |
 | [Compressed Sparse Attention 2 (CSA2)](../../docs/glossary/csa2.md) | 2 |  |  |  |  |  |  |
 | [Dual Chunk Attention (DCA)](../../docs/glossary/dual-chunk-attention.md) | 2 |  |  |  |  |  |  |
-| [Kimi Delta Attention (KDA)](../../docs/glossary/kda.md) | 2 | ✅ | ✅ |  |  |  |  |
-| [Attention Residuals (AttnRes)](../../docs/glossary/attnres.md) | 1 |  |  |  |  |  |  |
-| [Gated Residual (GR)](../../docs/glossary/gated-residual.md) | 1 |  |  |  |  |  |  |
-| [IndexShare (IndexCache)](../../docs/glossary/indexshare.md) | 1 | ✅ | ✅ | ✅ | ✅ |  |  |
-| [MiniMax Sparse Attention (MSA)](../../docs/glossary/msa.md) | 1 |  |  |  |  |  |  |
-| [Qwen Sparse Attention (QSA)](../../docs/glossary/qsa.md) | 1 |  |  |  |  |  |  |
+| [Gated Residual (GR)](../../docs/glossary/gated-residual.md) | 2 |  |  |  |  |  |  |
+| [IndexShare (IndexCache)](../../docs/glossary/indexshare.md) | 2 | ✅ | ✅ | ✅ | ✅ |  |  |
+| [MiniMax Sparse Attention (MSA)](../../docs/glossary/msa.md) | 2 |  |  |  |  |  |  |
+| [Qwen Sparse Attention (QSA)](../../docs/glossary/qsa.md) | 2 |  |  |  |  |  |  |
+| [Mamba-2 state-space layers](../../docs/glossary/mamba2.md) | 1 |  |  |  |  |  |  |
+| [Per-layer token embeddings](../../docs/glossary/per-layer-embedding.md) | 1 |  |  |  |  |  |  |
 | [Auxiliary-loss-free routing](../../docs/glossary/aux-loss-free-routing.md) | prose-only |  |  |  | ✅ |  |  |
 | [FP8 mixed precision (DeepSeek-V3 variant)](../../docs/glossary/fp8-mixed-precision.md) | prose-only |  |  |  | ✅ |  | ✅ |
 | [Group Relative Policy Optimization (GRPO)](../../docs/glossary/grpo.md) | prose-only |  |  |  | ✅ |  | ✅ |

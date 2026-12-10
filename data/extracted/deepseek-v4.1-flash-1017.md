@@ -252,15 +252,9 @@ Only inference topology is documented here; current-checkpoint training parallel
 
 | Level | Numeric value | Default | Rendering | Notes |
 |---|---|---|---|---|
-| `low` | 50 |  | <｜System｜>Reasoning Effort: 50 (range 1-100, the higher the value, the more thorough the reasoning)
-
- | — |
-| `high` | 75 | ✓ | <｜System｜>Reasoning Effort: 75 (range 1-100, the higher the value, the more thorough the reasoning)
-
- | — |
-| `max` | 100 |  | <｜System｜>Reasoning Effort: 100 (range 1-100, the higher the value, the more thorough the reasoning)
-
- | — |
+| `low` | 50 |  | <｜System｜>Reasoning Effort: 50 (range 1-100, the higher the value, the more thorough the reasoning)<br><br> | — |
+| `high` | 75 | ✓ | <｜System｜>Reasoning Effort: 75 (range 1-100, the higher the value, the more thorough the reasoning)<br><br> | — |
+| `max` | 100 |  | <｜System｜>Reasoning Effort: 100 (range 1-100, the higher the value, the more thorough the reasoning)<br><br> | — |
 
 **Applies when:** thinking_mode=thinking; prefix inserted at conversation index 0 before the system text.
 

@@ -1,0 +1,104 @@
+{
+  "slug": "mistral-large-4-1t-a52b",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B config.json; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+      "size_bytes": 8220,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B README.md; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+      "size_bytes": 19174,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-LICENSE",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B LICENSE; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
+      "size_bytes": 2632,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B chat_template.jinja; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "4d0bc924e5fce8da66601e50d9e5489647345782e96728cccc8c3ed2dc806a26",
+      "size_bytes": 15891,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-params-json",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/params.json",
+      "archive_url": null,
+      "filename": "params.json",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B params.json; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
+      "size_bytes": 2954,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-assets-technical_report-pdf",
+      "kind": "tech_report",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf",
+      "archive_url": null,
+      "filename": "assets-technical_report.pdf",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B assets/technical_report.pdf; pinned revision 6c0166e17ab8a3d504ff1553804abec9fb0993dc",
+      "sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+      "size_bytes": 5519198,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official mistralai/Mistral-Large-4-1T-A52B @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "a5ccf46fbfe9ae1efa4237bb5e847113763c24fc953668f484fb6173b6d346cb",
+      "size_bytes": 22226,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "lifecycle",
+      "kind": "model_card",
+      "url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "archive_url": null,
+      "filename": "lifecycle.html",
+      "description": "Official dated launch or model documentation; mutable public page snapshot.",
+      "sha256": "b69b53b3ffde3a4a3c099e90090e9798f9e7c1dbfa0f4189bbed06ce652d808a",
+      "size_bytes": 53156,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "product-card",
+      "kind": "model_card",
+      "url": "https://docs.mistral.ai/models/mistral-large",
+      "archive_url": null,
+      "filename": "product-card.html",
+      "description": "Official dated launch or model documentation; mutable public page snapshot.",
+      "sha256": "aa2bdcb5c386d00eb4588dbde0e85aa63c07b896b2b26a2d7dfdb176de09b09d",
+      "size_bytes": 347985,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ mRoPE 与 YaRN 自然组合：YaRN 因子在每个轴内独立伸缩频率，与
 | Qwen3.6-35B-A3B    | mRoPE 配置与 Qwen3.5-35B-A3B 完全相同（也与全部四个 Qwen3.5/3.6 slug 完全相同）；家族级固定。                                                                                                                                                                                                                                                                                   |
 | Qwen3.8-27B        | mRoPE 配置与 Qwen3.5/3.6-27B 完全相同——`mrope_section=[11,11,10]`、`mrope_interleaved=true`、`partial_rotary_factor=0.25`、base 10,000,000。注意同代内的对照：纯文本的 **Qwen3.8-2.4T-A95B 完全去掉了 mRoPE**（没有 `mrope_section` / `mrope_interleaved`），退回普通 partial RoPE——因为没有视觉轴需要划分。                                                                    |
 | Qwen3.8-Flash-Next | mRoPE 配置未变（`mrope_section=[11,11,10]`、interleaved、partial 0.25、base 1e7）——但这次有了「为什么还留着 RoPE」的公开依据。报告 §2.1.1 测试了 **NoPE** 变体并否决了它：预训练期间与 RoPE 无法区分，但「后训练之后出现无休止生成的比例显著更高」。这与上了 NoPE 的 Kimi K3 形成直接对照。                                                                                     |
+| qwen4-35b-a3b      | Qwen4 mRoPE; theta=10000000, partial_rotary_factor=0.25. [记录](../../data/extracted/qwen4-35b-a3b.md)                                                                                                                                                                                                                                                                          |
 
 ## 相关技术
 

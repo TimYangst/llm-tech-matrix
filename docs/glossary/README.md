@@ -35,6 +35,10 @@ inside the markers; CI fails when they are stale.
 
 ### Attention
 
+- [Mamba-2 state-space layers](./mamba2.md)
+
+- [Cross-layer KV sharing (CLA / YOCO)](./cross-layer-kv-sharing.md)
+
 - [Lightning Attention](./lightning-attention.md)
 
 - [MiniMax Sparse Attention (MSA)](./msa.md)
@@ -84,8 +88,12 @@ inside the markers; CI fails when they are stale.
 
 ### Position embedding / long context
 
+- [Per-layer token embeddings](./per-layer-embedding.md)
+
 - [YaRN RoPE scaling](./yarn-rope.md)
+
 - [Dual Chunk Attention (DCA)](./dual-chunk-attention.md)
+
 - [Multimodal RoPE (mRoPE)](./mrope.md)
 
 ### Quantization / mixed precision

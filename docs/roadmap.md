@@ -16,30 +16,28 @@ the single source of truth; this section deliberately does not restate it.
 Sequenced rollout:
 
 1. ✅ **Pilot (1 model)** — DeepSeek-V3. Validated schema, extraction procedure, file layout; surfaced 7 schema gaps as intended.
-2. ✅ **Open-weight backbone** — done and then some, but with a **narrower family spread than planned**: 5 vendors (DeepSeek, Qwen, Kimi, Z.AI, MiniMax) across 35 records. Llama and Mistral are still `backlog`, so "one representative per design point" is only half-true — the set is deep on Chinese-lab MoE and thin on Western dense models.
+2. ✅ **Open-weight backbone** — done and then some, but with a **narrower family spread than planned**: 9 vendors across 43 records. Mistral, NVIDIA, Xiaomi and Ai2 add new design points; dense Bolt and Molmo provide current dense comparisons. Llama remains backlog; coverage is representative rather than exhaustive.
 3. ✅ **Multimodal extension** — well past 2–3 entries. Native-VL (Qwen 3.x, Kimi K2.5/K2.6/K3) is thoroughly covered. MiniMax-VL-01 and DeepSeek-V4-Flash-Vision-Exp now provide the projection-fusion comparison point; Qwen-VL, MiniCPM-V and GLM-V remain backlog.
-4. ⬜ **Closed-model inference (3 models)** — **not started, and now the single biggest gap.** `inferred_fields` is empty across the 35 LLM/VL records, which means the mechanism the schema was designed around has never been exercised once. Check the unknown-FFN schema limitation before selecting a closed LLM (see `../tasks/ROADMAP.md`).
-5. 🟡 **First synthesis report** — the *index* half is built (`synthesis/index.py` generates the model index, technique matrix and coverage report from typed fields; `scripts/validate_registry.py` gates drift and staleness in CI). The *interpretive* half — a trend narrative driven by one real question — is still unwritten.
+4. ⬜ **Closed-model inference (3 models)** — **not started, and now the single biggest gap.** `inferred_fields` is empty across the 43 LLM/VL records, which means the mechanism the schema was designed around has never been exercised once. Check the unknown-FFN schema limitation before selecting a closed LLM (see `../tasks/ROADMAP.md`).
+5. ✅ **First synthesis report** — generated indexes and the [maintained comparison](../data/reports/model-trends.md) distinguish parameter capacity from per-token work, sparse/hybrid attention, reasoning controls and checkpoint scope. Source-derived comparisons are not reproduced performance measurements.
 
 Exit criteria for M1:
 
 - ✅ ≥10 models extracted, all validating against `schema.py` — enforced by `scripts/validate_extractions.py` in CI.
-- 🟡 At least one synthesis report published in `data/reports/` — the directory now holds the generated `technique-index.md` and `coverage.md`. Whether a *generated index* satisfies a criterion written with a *written report* in mind is a judgement call; treat the interpretive report as still outstanding.
+- ✅ At least one synthesis report published in `data/reports/`: [model-trends.md](../data/reports/model-trends.md), with a [Chinese version](../data/reports/model-trends.zh.md), accompanies the generated technique and coverage indexes.
 - ✅ Schema has been through at least one breaking-change cycle and the changelog process works — the changelog process is proven (v1 → v8, all recorded in `conventions.md`), including v4’s breaking structured multimodal contract; existing records migrated with `multimodal: null`. Versioned migrations and CI validation exercise the compatibility discipline.
 
 ## Media generation — initial scoped coverage
 
 User-directed DeepSeek/MiniMax coverage starts alongside M1, without waiting for
-its interpretive report. [Media schema v1](media/schema.md) separates generation
+other M1 goals. [Media schema v1](media/schema.md) separates generation
 objective/scheduler, conditioning, VAE/codec, output and release scope from the
-causal-LLM schema. H3, Music3 and Speech 2.8 exercise joint audio/video, hybrid
-music synthesis, and closed speech respectively. Source evidence and bilingual
+causal-LLM schema. H3, H3-Image, Music3 and Speech 2.8 exercise joint audio/video, image generation/editing, hybrid music synthesis, and closed speech. Source evidence and bilingual
 views are validated in CI. Current scope and historical gaps live in the
 [model roadmap](../tasks/ROADMAP.md); coordination lives in the
-[refresh state](../tasks/projects/deepseek-minimax-refresh.md).
+[release refresh state](../tasks/projects/late-2026-model-refresh.md).
 
-Other vendors' image/audio/video generators remain future work. Media coverage
-does not imply completion of M1's closed-LLM or interpretive-report goals.
+Other vendors' image/audio/video generators remain future work. Media coverage does not imply completion of M1's closed-LLM goal.
 
 ## Public accelerator catalog (parallel to M1)
 

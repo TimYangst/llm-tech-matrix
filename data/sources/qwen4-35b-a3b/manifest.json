@@ -1,0 +1,82 @@
+{
+  "slug": "qwen4-35b-a3b",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official Qwen/Qwen4-35B-A3B config.json; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "size_bytes": 3831,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official Qwen/Qwen4-35B-A3B README.md; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "size_bytes": 16181,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-LICENSE",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Official Qwen/Qwen4-35B-A3B LICENSE; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size_bytes": 11544,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-tokenizer-compat-chat_template-jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer-compat/chat_template.jinja",
+      "archive_url": null,
+      "filename": "tokenizer-compat-chat_template.jinja",
+      "description": "Official Qwen/Qwen4-35B-A3B tokenizer-compat/chat_template.jinja; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0",
+      "size_bytes": 11897,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-encoding_qwen4-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/encoding_qwen4.py",
+      "archive_url": null,
+      "filename": "encoding_qwen4.py",
+      "description": "Official Qwen/Qwen4-35B-A3B encoding_qwen4.py; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+      "size_bytes": 32745,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-tokenizer_config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "Official Qwen/Qwen4-35B-A3B tokenizer_config.json; pinned revision c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+      "size_bytes": 7334,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official Qwen/Qwen4-35B-A3B @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "63dc5011e9be902ef87ca8160778e77ded738c7358da263bc9bd0d9c87500225",
+      "size_bytes": 4790,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

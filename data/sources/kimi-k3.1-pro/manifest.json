@@ -1,0 +1,82 @@
+{
+  "slug": "kimi-k3.1-pro",
+  "assets": [
+    {
+      "name": "checkpoint-config-json",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Official moonshotai/Kimi-K3.1-Pro config.json; pinned revision 80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+      "size_bytes": 7303,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-README-md",
+      "kind": "model_card",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Official moonshotai/Kimi-K3.1-Pro README.md; pinned revision 80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+      "size_bytes": 47653,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-LICENSE",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Official moonshotai/Kimi-K3.1-Pro LICENSE; pinned revision 80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "sha256": "da05c356f773d22a0e1c6de390f280304d7cee6eb56fa161aa789d30dedba63b",
+      "size_bytes": 3077,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-encoding_k3-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/encoding_k3.py",
+      "archive_url": null,
+      "filename": "encoding_k3.py",
+      "description": "Official moonshotai/Kimi-K3.1-Pro encoding_k3.py; pinned revision 80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "sha256": "12f5e7ef583339f0bf489a37072d535fa86ec4da1e9fbd2f159cd7ab3cf739a2",
+      "size_bytes": 26679,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-configuration_kimi_k3-py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/configuration_kimi_k3.py",
+      "archive_url": null,
+      "filename": "configuration_kimi_k3.py",
+      "description": "Official moonshotai/Kimi-K3.1-Pro configuration_kimi_k3.py; pinned revision 80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "sha256": "7156d9489ee9bf14ac4c5e9410bfa0f9679f5831a26bf6d007296f14e90ab329",
+      "size_bytes": 11414,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "checkpoint-inventory",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+      "archive_url": null,
+      "filename": "checkpoint-inventory.json",
+      "description": "Official moonshotai/Kimi-K3.1-Pro @inventory; dated public weight-file inventory; mutable API snapshot",
+      "sha256": "ef9d4b6a376d5574c516ac9be81b70043a5378696cbe60dce894fecd06f62e26",
+      "size_bytes": 8511,
+      "fetched_at": "2026-12-10"
+    },
+    {
+      "name": "launch",
+      "kind": "blog_html",
+      "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "archive_url": null,
+      "filename": "launch.html",
+      "description": "Official public source; dated mutable-page snapshot for release-availability audit.",
+      "sha256": "bc43a649db36a3729eb62bad5eeb8851f818f28a248d88469bcbeb752057b550",
+      "size_bytes": 429080,
+      "fetched_at": "2026-12-10"
+    }
+  ]
+}

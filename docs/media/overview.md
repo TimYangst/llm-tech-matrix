@@ -6,7 +6,7 @@ scheduler do not fit causal-LM fields such as KV heads and context windows. A mu
 model may combine autoregressive codebook prediction with flow matching; the record
 must preserve both stages.
 
-This track covers MiniMax H3, Music3 and closed Speech 2.8. Multimodal **understanding** models
+This track covers MiniMax H3, H3-Image, Music3 and closed Speech 2.8. Multimodal **understanding** models
 continue to use the model schema when their architecture fits it. Media records cover
 image, audio and video **generation**, including mixed autoregressive/diffusion systems.
 Other vendors remain follow-up work in the active project plan.
