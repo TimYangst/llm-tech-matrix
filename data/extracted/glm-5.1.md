@@ -20,9 +20,9 @@
 
 - <https://huggingface.co/zai-org/GLM-5.1/raw/main/config.json>
 - <https://huggingface.co/zai-org/GLM-5.1/raw/main/tokenizer_config.json>
-- <https://huggingface.co/zai-org/GLM-5.1/raw/main/chat_template.jinja>
 - <https://huggingface.co/zai-org/GLM-5.1/raw/main/README.md>
 - <https://arxiv.org/pdf/2602.15763>
+- <https://huggingface.co/zai-org/GLM-5.1/raw/main/chat_template.jinja>
 - <https://z.ai/blog/glm-5.1>
 
 ## Architecture
@@ -190,6 +190,120 @@ _Notes:_ Parser names (`glm47` tool-call, `glm45` reasoning) inherited from GLM-
 _Notes:_ A GLM-5.1-FP8 deployment sibling is post-training quantized, mirroring the GLM-5/GLM-5-FP8 pair.
 
 **Stability tricks:** Inherits GLM-5's stability machinery (Muon Split, deterministic torch.topk DSA Indexer, frozen indexer in RL, off-policy sample dropping, env-failure-sample dropping, IcePop pop-mask). No GLM-5.1-specific stability tricks are disclosed beyond GLM-5's.
+
+## Speculative decoding: official guidance
+
+| | |
+|---|---|
+| Assessment | documented |
+| Model-wide default enabled | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### mtp
+
+| | |
+|---|---|
+| Draft weights | in_checkpoint |
+| Draft model | [Unknown/Not Disclosed] |
+| Recipe IDs | mtp-rollouts |
+
+Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+**mtp-rollouts:** Parameter-shared MTP for rollout tail latency
+
+| | |
+|---|---|
+| Engine algorithm | [Unknown/Not Disclosed] |
+| Draft tokens | [Unknown/Not Disclosed] |
+| Token-count parameter | [Unknown/Not Disclosed] |
+| Recipe default enabled | [Unknown/Not Disclosed] |
+| Engine | [Unknown/Not Disclosed] |
+| Conditions | small-batch RL rollout decoding |
+
+## Inference execution
+
+Assessment: documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Parameter-shared MTP for rollout tail latency (`mtp-rollouts`)
+
+| | |
+|---|---|
+| Kind | speculative_decoding |
+| Phases | decode, speculative_decode |
+| Physical layers | — |
+| Cycle | — |
+| Operations | speculative_draft |
+| Query rows | current (current_step) |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+Conditions: small-batch RL rollout decoding
+
+The family report combines FP8 rollout inference and MTP. Physical MTP-module count and runtime speculative depth are distinct; no universal engine flags are inferred.
+
+**Evidence:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+### Separate long-prefix prefill and decode resources (`rollout-pd`)
+
+| | |
+|---|---|
+| Kind | prefill_execution |
+| Phases | prefill, decode |
+| Physical layers | all physical layers |
+| Cycle | — |
+| Operations | request_scheduling |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+Conditions: multi-turn agentic RL rollout serving
+
+**Evidence:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): By running prefills and decodes on dedicated resources, decodes remain stable and uninterrupted.
+
+### Keep a rollout on one DP rank for KV locality (`dp-cache-locality`)
+
+| | |
+|---|---|
+| Kind | routing |
+| Phases | prefill, decode |
+| Physical layers | all physical layers |
+| Cycle | — |
+| Operations | request_routing |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+**prefix_kv:** reuse, read
+
+| | |
+|---|---|
+| Variant | all (cached_prefix) |
+| Cycle | — |
+| Precision | [Unknown/Not Disclosed] |
+| Storage | [Unknown/Not Disclosed] |
+
+Conditions: data-parallel multi-turn rollout inference
+
+Report: rollout-ID consistent hashing with dynamic load rebalancing; avoids KV synchronization across DP ranks.
+
+**Evidence:**
+
+- [§4 DP-aware routing for acceleration](https://arxiv.org/pdf/2602.15763): All requests belonging to a given agent instance are routed to the same DP rank.
 
 ## Open questions
 
