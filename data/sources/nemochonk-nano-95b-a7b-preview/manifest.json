@@ -1,0 +1,49 @@
+{
+  "slug": "nemochonk-nano-95b-a7b-preview",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/001e8a39c5a0559a4da5683056bcc5547f0a2a18/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "mistralai/NemoChonk-Nano-95B-A7B-Preview README.md, pinned at 001e8a39c5a0559a4da5683056bcc5547f0a2a18; inspected 2026-12-29",
+      "sha256": "be54cc52f7d865b7ce6fe4f7aad3e2062e53c7f828327836404587cef1bed436",
+      "size_bytes": 15310,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "params",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/001e8a39c5a0559a4da5683056bcc5547f0a2a18/params.json",
+      "archive_url": null,
+      "filename": "params.json",
+      "description": "mistralai/NemoChonk-Nano-95B-A7B-Preview params.json, pinned at 001e8a39c5a0559a4da5683056bcc5547f0a2a18; inspected 2026-12-29",
+      "sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
+      "size_bytes": 3908,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "LICENSE_md",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/001e8a39c5a0559a4da5683056bcc5547f0a2a18/LICENSE.md",
+      "archive_url": null,
+      "filename": "LICENSE.md",
+      "description": "Official LICENSE.md, pinned to 001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+      "sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b",
+      "size_bytes": 3010,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "1282623cde11279c80850abede18ced57717977bc29f39b77900df0cee811805",
+      "size_bytes": 2556,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}
