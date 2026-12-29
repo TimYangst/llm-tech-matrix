@@ -1,0 +1,148 @@
+{
+  "slug": "glm-5.4",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "zai-org/GLM-5.4 README.md, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "9e1834d1203a2ccc2a19932bb89132d61256e4ab0130838bf6c2c09c6aaa4078",
+      "size_bytes": 5187,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "zai-org/GLM-5.4 config.json, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "373d86231c3e19337c4bb57c3482efc528404b27e43b3335ef8f583d6718fd1f",
+      "size_bytes": 56725,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "chat_template",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "zai-org/GLM-5.4 chat_template.jinja, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "2614a3c896d53e265f564c23701173c0049f985dacfbae79fc4bcd9f5ba083f4",
+      "size_bytes": 10830,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "zai-org/GLM-5.4 tokenizer_config.json, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "1bcaf12d1c8d92dbeda0c41c93de2907f2f4053a0e3029fc2ceffd09dee8dd81",
+      "size_bytes": 1965,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "processor_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/processor_config.json",
+      "archive_url": null,
+      "filename": "processor_config.json",
+      "description": "zai-org/GLM-5.4 processor_config.json, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "aae38374c94b08cc9b0547c6e64f05b951bd9735cea571c6988f5ed552bed3ed",
+      "size_bytes": 909,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/generation_config.json",
+      "archive_url": null,
+      "filename": "generation_config.json",
+      "description": "zai-org/GLM-5.4 generation_config.json, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "468d718c21110cdf463d33ce655ac276774d7ad53b81bd15e73605f6917c0378",
+      "size_bytes": 194,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "zai-org/GLM-5.4 LICENSE, pinned at e123c583d8cea643b7fec941d9b4b925a4ca4c2b; inspected 2026-12-29",
+      "sha256": "12802fe4b47b1bf247a923efa228ae1ccff067430685800e29c5690aa0eb8c04",
+      "size_bytes": 4261,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "blog",
+      "kind": "blog_html",
+      "url": "https://z.ai/blog/glm-5.4",
+      "archive_url": null,
+      "filename": "blog.html",
+      "description": "Official release blog; mutable snapshot inspected 2026-12-29",
+      "sha256": "1ccab50ac94ace8c7d2ca78dbb192b85ff08ed65e8593d5ff815c35c810ef5e8",
+      "size_bytes": 1997,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "11993de5790ea574640288817613ce8cdb4945522eba3902d2e7b305ebb48072",
+      "size_bytes": 70084,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "sglang_recipe_snapshot",
+      "kind": "other",
+      "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4",
+      "archive_url": null,
+      "filename": "sglang-recipe.html",
+      "description": "Engine recipe linked by official model card; mutable public snapshot, not a model-vendor benchmark",
+      "sha256": "013f8f757ed259f6d28e7dc0c8fc34f621ba719e67a6b0e490fed2f30a0d2032",
+      "size_bytes": 978007,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "vllm_recipe_snapshot",
+      "kind": "other",
+      "url": "https://recipes.vllm.ai/zai-org/GLM-5.4",
+      "archive_url": null,
+      "filename": "vllm-recipe.html",
+      "description": "Engine recipe linked by official model card; mutable public snapshot, not a model-vendor benchmark",
+      "sha256": "e64058d89776dbd72dc0ceba2cb456138dabe7a9dbf657a99d99e09f6ea04079",
+      "size_bytes": 482770,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "recipe_markdown_0",
+      "kind": "other",
+      "url": "https://recipes.vllm.ai/zai-org/GLM-5.4.md",
+      "archive_url": null,
+      "filename": "recipe_markdown_0.md",
+      "description": "Engine-maintained recipe Markdown; mutable snapshot inspected 2026-12-29",
+      "sha256": "8bdbd3de51852b337dba0745fc87369c23c420af219fd31a04062271a50a6c0b",
+      "size_bytes": 27898,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "recipe_markdown_2",
+      "kind": "other",
+      "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4.md",
+      "archive_url": null,
+      "filename": "recipe_markdown_2.md",
+      "description": "Engine-maintained recipe Markdown; mutable snapshot inspected 2026-12-29",
+      "sha256": "9e0028e356c78d5c9040aaa7213b8f8563b4463e0a8d7bff8c940982c33771dd",
+      "size_bytes": 45826,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}
