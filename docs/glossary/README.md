@@ -61,6 +61,10 @@ inside the markers; CI fails when they are stale.
 
 - [Causal Encoder-Decoder (CED) + SWA Bounded Replay](./causal-encoder-decoder.md)
 
+- [GDP linear attention](./gdp.md)
+
+- [Multi-Query Attention (MQA)](./mqa.md)
+
 ### FFN / MoE
 
 - [DeepSeekMoE (fine-grained + shared experts)](./deepseekmoe.md)
@@ -112,3 +116,9 @@ inside the markers; CI fails when they are stale.
 - [Manifold-Constrained Hyper-Connections (mHC)](./mhc.md)
 - [Attention Residuals (AttnRes)](./attnres.md)
 - [Gated Residual (GR)](./gated-residual.md)
+
+### Backbone topology
+
+- [Loop Transformer](./loop-transformer.md)
+- [Mamba2 state-space blocks](./mamba2.md)
+- [Wide residual streams](./wide-residual.md)

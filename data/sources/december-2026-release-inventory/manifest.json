@@ -1,0 +1,104 @@
+{
+  "slug": "december-2026-release-inventory",
+  "assets": [
+    {
+      "name": "zai-org",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=60",
+      "archive_url": null,
+      "filename": "zai-org.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "07d1560b33ddcec617b7be03df8483696bf6d6917b601493c0682c45e7772a0c",
+      "size_bytes": 25148,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "Qwen",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "Qwen.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "72778c6eeb85adaf6552ba0e03cbef04daa4c7e23c265447a0395aed9d09865b",
+      "size_bytes": 18590,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "moonshotai",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "moonshotai.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "1e309e2c0aa355fb1d15a83a6a4e7ce282975719dadaf6b1ee413b4d73e68fce",
+      "size_bytes": 9472,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "deepseek-ai",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "deepseek-ai.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "65a852fcf87aa881f8eb3528f64907247cb1bc173fa9363628d6d8ee6fb868fc",
+      "size_bytes": 15815,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "MiniMaxAI",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "MiniMaxAI.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "92104912847a056286d141de3233b18fe9ba4288b81f28279275fd41f270d987",
+      "size_bytes": 11112,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "mistralai",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "mistralai.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "1f312cdafb6ea8218d90b070c484ee5dd8d90033129ef4635d8ef1cb04d20064",
+      "size_bytes": 20034,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "nvidia",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=40",
+      "archive_url": null,
+      "filename": "nvidia.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "30f5f21e69d367576d5052b1473d7118975cb30d5ebe4dd88ac3d6c76715ef50",
+      "size_bytes": 20872,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "XiaomiMiMo",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=XiaomiMiMo&sort=createdAt&direction=-1&limit=30",
+      "archive_url": null,
+      "filename": "XiaomiMiMo.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "e8cafb1c901539267ff7451a8ca8dcfb86039ed71a6ec0c2abee9c30c93f8219",
+      "size_bytes": 13300,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "google",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=30",
+      "archive_url": null,
+      "filename": "google.json",
+      "description": "Official public model inventory; mutable snapshot inspected 2026-12-29; not a complete historical inventory",
+      "sha256": "833e5b5fed3e1225b2bee2db2c8eb91a00ad44451764c01abba0df616d11badd",
+      "size_bytes": 14706,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}

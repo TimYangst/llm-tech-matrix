@@ -13,7 +13,8 @@
     "training.alignment.tool_call_protocol.format",
     "architecture.auxiliary_modules[].purpose",
     "architecture.attention.cross_layer_sharing[].kind",
-    "architecture.memory_modules[].kind"
+    "architecture.memory_modules[].kind",
+    "architecture.backbone.recurrence.kind"
   ],
   "taxonomy": {
     "_doc": "Structural classifiers with no glossary entry — a shape, not a named technique.",
@@ -33,7 +34,9 @@
     ],
     "training.quantization.weight_format": [
       "FP8 (e4m3)",
-      "fp4+fp8 mixed"
+      "fp4+fp8 mixed",
+      "mxfp8",
+      "fp8"
     ],
     "multimodal.fusion": [
       "native_early",
@@ -251,6 +254,37 @@
       "title": "MiniMax Sparse Attention (MSA)",
       "aliases": [
         "msa"
+      ]
+    },
+    "loop-transformer": {
+      "title": "Loop Transformer",
+      "aliases": [
+        "loop_transformer"
+      ]
+    },
+    "gdp": {
+      "title": "GDP linear attention",
+      "aliases": [
+        "gdp"
+      ]
+    },
+    "mqa": {
+      "title": "Multi-Query Attention (MQA)",
+      "aliases": [
+        "mqa",
+        "sparse_mqa"
+      ]
+    },
+    "mamba2": {
+      "title": "Mamba2 state-space blocks",
+      "aliases": [
+        "mamba2"
+      ]
+    },
+    "wide-residual": {
+      "title": "Wide residual streams",
+      "aliases": [
+        "wide-residual"
       ]
     }
   },

@@ -47,6 +47,10 @@
 
 - [因果编码器-解码器（CED）+ SWA 有界重放](./causal-encoder-decoder.zh.md)
 
+- [GDP 线性注意力](./gdp.zh.md)
+
+- [多查询注意力（MQA）](./mqa.zh.md)
+
 ### FFN / MoE
 
 - [DeepSeekMoE（细粒度 + 共享专家）](./deepseekmoe.zh.md)
@@ -98,3 +102,9 @@
 - [Manifold-Constrained Hyper-Connections (mHC)](./mhc.zh.md)
 - [Attention Residuals (AttnRes)](./attnres.zh.md)
 - [门控残差（Gated Residual, GR）](./gated-residual.zh.md)
+
+### 骨干网络结构
+
+- [循环 Transformer](./loop-transformer.zh.md)
+- [Mamba2 状态空间块](./mamba2.zh.md)
+- [多路残差流](./wide-residual.zh.md)

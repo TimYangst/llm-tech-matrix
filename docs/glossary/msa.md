@@ -8,9 +8,10 @@ MSA adds a lightweight index branch to grouped-query attention. The indexer rank
 
 ## Used by
 
-| Model      | Variation / details                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| MiniMax-M3 | Sparse GQA; deployed configuration and research-model measurements are recorded separately. |
+| Model              | Variation / details                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| MiniMax-M3         | Sparse GQA; deployed configuration and research-model measurements are recorded separately. |
+| MiniMax-M3.1-Flash | Weights released; 60 layers all sparse; mixed NVFP4/MXFP8 QAT; DSpark draft.                |
 
 ## Reference materials
 

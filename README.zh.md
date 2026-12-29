@@ -6,13 +6,22 @@
 
 ## 当前状态
 
-**M1 进行中，新增公开加速器资料分支。** 已有 **35 个 LLM/VL 记录，覆盖 5 家厂商**（DeepSeek、Qwen、Kimi、智谱、MiniMax），使用 LLM schema v8；另有 **3 个媒体生成记录**（H3、Music3、Speech 2.8），使用独立 media schema v1。6 个引擎快照保持独立。技术索引、覆盖报告和引擎支持矩阵已生成；解释性的趋势报告仍待完成。
+**M1 进行中；46 个 LLM/VL 记录，覆盖 8 家厂商**，统一使用 LLM schema v10。
+[十二月更新](tasks/projects/december-model-refresh.md)补入 GLM-5.3/5.4、Qwen4、
+Kimi K3.1 Pro、DeepSeek-V4.1-Flash-1214、已发布权重的 MiniMax-M3.1-Flash、
+Mistral Large 4/NemoChonk、NVIDIA Cascade-3 和 Xiaomi MiMo。GLM-5.4 的循环权重复用、
+GLM-5.3 沿用基座的后训练更新，以及独立的 Flash 架构分别记录。
 
-最新补录 DeepSeek-V4.1-Flash-1017、V4-Pro-0813、Flash-Vision-Exp，以及 MiniMax 从 Text-01/VL-01、M1 到 M3 的主线。音视频记录明确区分开放权重和托管服务；M3.1 Flash 尚未发布权重，不计入已抽取记录。
+从[模型索引](data/extracted/README.md)、[技术矩阵](data/reports/technique-index.md)
+和[本轮发现](tasks/projects/december-model-refresh.md)开始。未披露的信息保持 UNKNOWN；
+厂商公开的评测成绩没有作为独立复现实测结果。
 
-浏览 [LLM 模型索引](data/extracted/README.md)、[媒体生成索引](data/extracted/media/README.zh.md)与[媒体 schema](docs/media/schema.md)。本轮任务、review 和交接见[协调状态](tasks/projects/deepseek-minimax-refresh.md)；完整排期见 [tasks/ROADMAP.md](tasks/ROADMAP.md)。
+[推理执行规则](data/reports/inference-optimizations.zh.md)和
+[推测解码官方指导](data/reports/speculative-decoding.zh.md)分别记录 Q/KV 范围、
+原生/外置草稿、引擎算法与默认启用条件。可按阶段、行范围或草稿方法查询 JSON。
 
-[硬件目录](data/extracted/hardware/README.zh.md)新增 **10 个代表性加速器**，覆盖 NVIDIA、AMD、Google、AWS、Intel，使用独立 hardware schema v1。配置、架构与峰值参数保留公开来源、具体型号、单位和性能口径；不收录内部实测。入口见[硬件流程](docs/hardware/overview.md)和[当前协调状态](tasks/projects/public-hardware-catalog.md)。
+独立轨道保留[3 个媒体模型](data/extracted/media/README.zh.md)、6 个引擎快照和
+[10 个公开加速器记录](data/extracted/hardware/README.zh.md)，各自的 schema 与证据契约独立。
 
 ## 文档导航
 

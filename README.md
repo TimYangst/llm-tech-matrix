@@ -6,13 +6,24 @@ A structured, continuously updatable knowledge base that tracks and decomposes t
 
 ## Status
 
-**M1 in progress; public accelerator catalog added.** **35 LLM/VL records across 5 vendors** (DeepSeek, Qwen, Kimi, Z.AI, MiniMax) validate against LLM schema v8. **3 media records** (H3, Music3, Speech 2.8) use independent media schema v1; 6 engine snapshots remain separate. Generated technique/coverage and engine-support reports exist; an interpretive trend report is still outstanding.
+**M1 in progress; 46 LLM/VL records across 8 vendors** validate against LLM schema v10.
+The [December refresh](tasks/projects/december-model-refresh.md) adds GLM-5.3/5.4,
+Qwen4, Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214, released MiniMax-M3.1-Flash weights,
+Mistral Large 4/NemoChonk, NVIDIA Cascade-3 and Xiaomi MiMo. GLM-5.4's loop weight
+sharing is distinct from GLM-5.3's unchanged base and the separate Flash backbone.
 
-Newest additions cover DeepSeek-V4.1-Flash-1017, V4-Pro-0813, Flash-Vision-Exp, and MiniMax's Text-01/VL-01 and M1–M3 lineage. Media records distinguish released weights from hosted services. M3.1 Flash is sourced but has no released weights and is not counted as extracted.
+Browse the [LLM index](data/extracted/README.md), [technique matrix](data/reports/technique-index.md)
+and [refresh findings](tasks/projects/december-model-refresh.md). Unknown disclosure remains explicit;
+vendor benchmark claims are not independently reproduced measurements.
 
-Browse the [LLM index](data/extracted/README.md), [media index](data/extracted/media/README.md), and [media schema](docs/media/schema.md). This refresh's tasks, review and handoff live in the [coordination state](tasks/projects/deepseek-minimax-refresh.md); the full model inventory is in [tasks/ROADMAP.md](tasks/ROADMAP.md).
+Source-backed [inference execution rules](data/reports/inference-optimizations.md)
+and [speculative-decoding guidance](data/reports/speculative-decoding.md) distinguish
+query/KV scope, native/external drafts and engine-specific defaults. Query canonical
+rules with `uv run python -m llm_tech_matrix.synthesis.inference --phase prefill --query-rows tail`.
 
-The [hardware catalog](data/extracted/hardware/README.md) adds **10 representative accelerators** across NVIDIA, AMD, Google, AWS and Intel, using independent hardware schema v1. Public specifications carry source links, exact variants, units and peak-performance qualifications. Internal measurements are excluded. Start with the [hardware procedure](docs/hardware/overview.md) or [active coordination state](tasks/projects/public-hardware-catalog.md).
+The independent tracks contain [3 media records](data/extracted/media/README.md),
+6 engine snapshots and [10 public accelerator records](data/extracted/hardware/README.md).
+Their schemas and evidence contracts remain independent of LLM schema v10.
 
 ## Where to find things
 
