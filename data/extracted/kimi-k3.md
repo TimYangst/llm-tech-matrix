@@ -2,7 +2,7 @@
 
 > 中文版：[kimi-k3.zh.md](./kimi-k3.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

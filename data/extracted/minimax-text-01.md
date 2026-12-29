@@ -2,7 +2,7 @@
 
 > 中文版：[minimax-text-01.zh.md](./minimax-text-01.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

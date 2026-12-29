@@ -2,7 +2,7 @@
 
 > 中文版：[qwen3-235b-a22b.zh.md](./qwen3-235b-a22b.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

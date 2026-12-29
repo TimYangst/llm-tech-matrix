@@ -187,3 +187,15 @@ Update `tasks/hardware/<slug>.md` with page/table locators, unknowns and source 
 
 See `tasks/ROADMAP.md` "Current focus" for the one-line summary, and `git log --oneline`
 for the change history. Don't re-derive from this doc — it'll go stale.
+
+## Query inference execution and draft guidance
+
+```bash
+uv run python -m llm_tech_matrix.synthesis.inference --phase prefill --query-rows tail
+uv run python -m llm_tech_matrix.synthesis.inference --speculative-method dspark --engine vllm
+```
+
+These commands return JSON by default; use `--format markdown --lang zh` for a
+filtered readable view. Execution-row filters and draft-method filters are separate
+query modes. Inspect source/implementation scope and recipe conditions before using
+any setting in an engine.

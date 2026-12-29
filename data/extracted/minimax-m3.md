@@ -2,7 +2,7 @@
 
 > 中文版：[minimax-m3.zh.md](./minimax-m3.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

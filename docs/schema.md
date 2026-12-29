@@ -1,4 +1,4 @@
-# Extraction Schema (v8)
+# Extraction Schema (v10)
 
 This schema is the **contract** between the extraction layer and the synthesis layer.
 LLM/VL records in `data/extracted/*.json` conform to this contract. Engine
@@ -43,6 +43,14 @@ This rule is load-bearing. Half the project's value is being able to trust the d
 
 - `layers` — int
 - `hidden_dim` — int
+- `recurrence` — optional object (v9), null when no backbone layer recurrence is
+  disclosed. `kind` names the technique (e.g. `loop_transformer`);
+  `prelude_layers`, `recurrent_layers`, `coda_layers` and `cycles` are integers or
+  UNKNOWN; `notes` records weight sharing and any computed execution depth.
+  `layers` counts unique backbone layers, not repeated evaluations. For GLM-5.4,
+  26 + 28 + 24 = 78 unique layers, while two cycles execute
+  26 + 28 × 2 + 24 = 106 layer evaluations. This is distinct from cross-layer
+  attention-state sharing, MTP heads and autoregressive decoding.
 - `context_window` — int (canonical user-facing max, e.g. 131072 for "128K")
 - `context_window_notes` — string (free-text for paper-vs-config discrepancies, extension
   method, or caveats; empty `""` if none)
@@ -211,6 +219,77 @@ when both apply.
 - `parallelism_notes` — string describing any architectural hooks for sequence parallelism,
   expert parallelism, pipeline parallelism (e.g. DeepSeek-V3's DualPipe, MLA's KV
   compression for SP)
+
+#### Inference execution and cache behavior
+
+Top-level `inference` (v10) records source-disclosed execution and deployment rules.
+It is independent of `architecture`: layer shapes, shared weights and attention-state
+sharing do not establish which token rows a serving engine computes. `null` means
+not assessed, not unsupported.
+
+| Field                  | Contract                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `assessment`           | `documented`, `not_found`, or `not_assessed`; documented needs rules, not-found needs inspected sources.        |
+| `reviewed_sources`     | URLs present in metadata and the committed source manifest; every assessed source needs a SHA256 and byte size. |
+| `optimizations[]`      | Phase/layer/row/state rules described below.                                                                    |
+| `speculative_decoding` | Independent draft-method and official-recipe guidance; null when not assessed.                                  |
+| `notes`                | Limits of the inspection, inheritance and implementation scope.                                                 |
+
+Each `optimizations[]` entry contains:
+
+| Field                                       | Contract                                                                                                                                                                                       |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `name`, `kind`                        | Stable per-record ID, display name and execution category: prefill execution, bounded replay, index reuse/execution, dual-bank attention, KV cache, speculation, routing or kernel selection.  |
+| `phases`                                    | Nonempty subset of `prefill`, `decode`, `prefix_cache_replay`, `speculative_decode`.                                                                                                           |
+| `layers`, `cycle`                           | Zero-indexed physical layer IDs or a source-described pattern; optional zero-indexed recurrent cycle. Physical IDs must fit the backbone. Auxiliary draft modules can use an empty layer list. |
+| `operations`                                | Operations affected by this rule; skipping an indexer does not imply skipping main attention.                                                                                                  |
+| `query_rows`                                | Execution-row selector, separate from KV retention. Null when not modeled/applicable.                                                                                                          |
+| `states[]`                                  | Named states with actions, token-row scope, optional cycle, precision, storage and notes.                                                                                                      |
+| `requires`                                  | IDs of other rules in the same record; missing/self references are rejected.                                                                                                                   |
+| `approximation`                             | `exact`, `approximate`, or UNKNOWN. Do not promote an unverified source claim into equivalence.                                                                                                |
+| `training_adaptation`                       | Boolean or UNKNOWN: whether training explicitly simulated this deployment rule.                                                                                                                |
+| `provenance_scope`                          | `release`, `family` or `engine`; family/report context is not a new checkpoint measurement.                                                                                                    |
+| `implementation_status`                     | `reported_only`, `code_verified`, `not_in_inspected_reference`, or UNKNOWN. Code verification means source inspection, not a device benchmark.                                                 |
+| `engine`, `hardware`, `conditions`, `flags` | Scope and source-provided settings. A recipe for one platform/workload is not a universal default.                                                                                             |
+| `effect`, `notes`                           | Qualified source-reported effect and remaining limits.                                                                                                                                         |
+| `evidence[]`                                | Registered source URL, locator and quotation for each rule.                                                                                                                                    |
+
+Query and state row selections use the same object, but describe independent axes:
+`selector` is `all`, `tail`, `window`, `compressed`, `current`, `none`, or UNKNOWN;
+`max_tokens` caps a tail/window, and `compression_ratio` describes pooled keys.
+`position_basis` names prompt, cached prefix, uncached suffix, current step or replay
+segment. `all`/`none` cannot carry a token cap. Missing applicable limits are UNKNOWN.
+
+DeepSeek-V4.1-Flash's decoder replay has `query_rows.selector=tail`, `max_tokens=128`
+and prompt scope, while its global KV state has `selector=all`. Encoder prefix
+replay is a cached-prefix tail **plus an arbitrary uncached suffix**, so its combined
+query work is not capped at 128. The record marks bounded replay approximate and
+separates the reported policy from the minimal full-stack reference.
+
+GLM-5.4's inspected engine recipe describes Cycle 0 full-context KV and Cycle 1
+windowed KV (`max_tokens=128`), plus Top-K reuse. Its query-row selector remains
+UNKNOWN: a KV window alone does not prove a 128-query tail or encoder-only prefill.
+
+#### Speculative decoding guidance
+
+`inference.speculative_decoding` contains an independent `assessment`,
+`default_enabled` (boolean or UNKNOWN), `options[]` and notes. Each option names
+`method` (`mtp`, `dspark`, `dflash`, `eagle`, or UNKNOWN), `weight_delivery`
+(`in_checkpoint`, `separate_checkpoint`, `not_released`, or UNKNOWN), `draft_model`,
+`recipe_ids` and source evidence. Recipe IDs must refer to speculative-decoding rules.
+
+Those rules separately record `speculative_algorithm` (the engine's exact name),
+`draft_tokens`, its exact `token_count_parameter`, and `recipe_default_enabled`, alongside flags and conditions. Thus
+SGLang `EAGLE` can run a native MTP head, a DSpark option can require external
+weights, and a high-throughput recipe can turn speculation off. Physical module
+count, training MTP depth, drafted-token count and bonus-token accounting are
+separate; do not copy one number into another field.
+
+The generated [execution matrix](../data/reports/inference-optimizations.md) and
+[speculative-decoding guide](../data/reports/speculative-decoding.md) read only
+canonical JSON. Inspect model cards, reports and pinned code separately. These
+records are queryable knowledge, not an automatically executable serving plan;
+conditions, source version and implementation status remain part of every rule.
 
 ### 3. Training & optimization
 

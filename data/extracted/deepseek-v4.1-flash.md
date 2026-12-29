@@ -2,7 +2,7 @@
 
 > 中文版：[deepseek-v4.1-flash.zh.md](./deepseek-v4.1-flash.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

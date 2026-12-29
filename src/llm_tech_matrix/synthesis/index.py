@@ -21,6 +21,7 @@ from __future__ import annotations
 import re
 
 from . import engines as engines_mod
+from . import inference as inference_mod
 from .registry import (
     EXTRACTED_DIR,
     REPO_ROOT,
@@ -129,6 +130,10 @@ def render_model_index(extractions: dict[str, dict], edges: dict[str, set[str]])
             "[`data/reports/technique-index.md`](../reports/technique-index.md) for the full",
             "matrix and [`docs/glossary/registry.json`](../../docs/glossary/registry.json) for",
             "the vocabulary that maps field values to glossary entries.",
+            "",
+            "Source-backed [inference execution rules](../reports/inference-optimizations.md) and",
+            "[speculative-decoding guidance](../reports/speculative-decoding.md) distinguish",
+            "query/KV work, native/external drafts, source scope and recipe defaults.",
             "",
             "| Model | Family | Released | Params | Openness | Techniques (structured) |",
             "| --- | --- | --- | --- | --- | --- |",
@@ -324,6 +329,16 @@ def expected_outputs() -> tuple[dict, dict[str, set[str]], list[tuple[str, str, 
         EXTRACTED_DIR / "README.md": render_model_index(extractions, edges),
         REPORTS_DIR / "technique-index.md": render_technique_index(extractions, edges, registry),
         REPORTS_DIR / "coverage.md": render_coverage(extractions, edges, unregistered, registry),
+        REPORTS_DIR / "inference-optimizations.md": inference_mod.render_report(extractions),
+        REPORTS_DIR / "inference-optimizations.zh.md": inference_mod.render_report(
+            extractions, lang="zh"
+        ),
+        REPORTS_DIR / "speculative-decoding.md": inference_mod.render_speculative_report(
+            extractions
+        ),
+        REPORTS_DIR / "speculative-decoding.zh.md": inference_mod.render_speculative_report(
+            extractions, lang="zh"
+        ),
         REPORTS_DIR / "engine-support-matrix.md": engines_mod.render_support_matrix(
             extractions, engines, edges, registry
         ),

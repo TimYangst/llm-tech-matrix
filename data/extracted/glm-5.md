@@ -2,7 +2,7 @@
 
 > 中文版：[glm-5.zh.md](./glm-5.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

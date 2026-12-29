@@ -73,6 +73,11 @@ LABELS: dict[str, dict[str, str]] = {
         "context_window": "Context window",
         "context_notes": "Context notes",
         "context_extension": "Context extension",
+        "recurrence": "Layer recurrence",
+        "prelude_layers": "Prelude layers",
+        "recurrent_layers": "Recurrent layers",
+        "coda_layers": "Coda layers",
+        "cycles": "Cycles",
         "method": "Method",
         "trained_max": "Trained max",
         "extended_max": "Extended max",
@@ -258,6 +263,11 @@ LABELS: dict[str, dict[str, str]] = {
         "context_window": "上下文窗口",
         "context_notes": "上下文说明",
         "context_extension": "上下文扩展",
+        "recurrence": "骨干层循环",
+        "prelude_layers": "前段层数",
+        "recurrent_layers": "循环段层数",
+        "coda_layers": "后段层数",
+        "cycles": "循环次数",
         "method": "方法",
         "trained_max": "训练最大长度",
         "extended_max": "扩展最大长度",
@@ -543,6 +553,25 @@ def render(model: ExtractedModel, lang: str = "en", slug: str | None = None) -> 
             ]
         )
     )
+    if bb.recurrence is not None:
+        recurrence = bb.recurrence
+        parts.append("")
+        parts.append(f"**{labels['recurrence']}:**")
+        parts.append("")
+        parts.append(
+            _table(
+                [
+                    (labels["method"], recurrence.kind),
+                    (labels["prelude_layers"], recurrence.prelude_layers),
+                    (labels["recurrent_layers"], recurrence.recurrent_layers),
+                    (labels["coda_layers"], recurrence.coda_layers),
+                    (labels["cycles"], recurrence.cycles),
+                ]
+            )
+        )
+        if recurrence.notes:
+            parts.append("")
+            parts.append(recurrence.notes)
     if bb.context_window_notes:
         parts.append("")
         parts.append(
@@ -1251,6 +1280,207 @@ def render(model: ExtractedModel, lang: str = "en", slug: str | None = None) -> 
                 )
             parts.append("")
 
+    # ---- Inference execution ----
+    if model.inference is not None:
+        inference = model.inference
+        guidance = inference.speculative_decoding
+        if guidance is not None:
+            parts.extend(
+                [
+                    "## "
+                    + (
+                        "推测解码：官方指导"
+                        if lang == "zh"
+                        else "Speculative decoding: official guidance"
+                    ),
+                    "",
+                ]
+            )
+            parts.extend(
+                [
+                    _table(
+                        [
+                            (("评估状态" if lang == "zh" else "Assessment"), guidance.assessment),
+                            (
+                                (
+                                    "模型是否默认开启"
+                                    if lang == "zh"
+                                    else "Model-wide default enabled"
+                                ),
+                                guidance.default_enabled,
+                            ),
+                        ]
+                    ),
+                    "",
+                ]
+            )
+            if guidance.notes:
+                parts.extend([guidance.notes, ""])
+            for option in guidance.options:
+                parts.extend(
+                    [
+                        f"### {option.method}",
+                        "",
+                        _table(
+                            [
+                                (
+                                    ("草稿权重来源" if lang == "zh" else "Draft weights"),
+                                    option.weight_delivery,
+                                ),
+                                (
+                                    ("草稿模型" if lang == "zh" else "Draft model"),
+                                    option.draft_model,
+                                ),
+                                (
+                                    ("配方 ID" if lang == "zh" else "Recipe IDs"),
+                                    ", ".join(option.recipe_ids) or "—",
+                                ),
+                            ]
+                        ),
+                        "",
+                    ]
+                )
+                if option.notes:
+                    parts.extend([option.notes, ""])
+                for ev in option.evidence:
+                    parts.append(f"- [{ev.locator}]({ev.source}): {ev.quote}")
+                parts.append("")
+            for recipe in inference.optimizations:
+                if recipe.kind != "speculative_decoding":
+                    continue
+                parts.extend(
+                    [
+                        f"**{recipe.id}:** {recipe.name}",
+                        "",
+                        _table(
+                            [
+                                (
+                                    ("引擎算法" if lang == "zh" else "Engine algorithm"),
+                                    recipe.speculative_algorithm,
+                                ),
+                                (
+                                    ("草稿 token 数" if lang == "zh" else "Draft tokens"),
+                                    recipe.draft_tokens,
+                                ),
+                                (
+                                    ("token 计数参数" if lang == "zh" else "Token-count parameter"),
+                                    recipe.token_count_parameter,
+                                ),
+                                (
+                                    ("配方默认开启" if lang == "zh" else "Recipe default enabled"),
+                                    recipe.recipe_default_enabled,
+                                ),
+                                (("引擎" if lang == "zh" else "Engine"), recipe.engine),
+                                (
+                                    ("适用条件" if lang == "zh" else "Conditions"),
+                                    "; ".join(recipe.conditions) or "—",
+                                ),
+                            ]
+                        ),
+                        "",
+                    ]
+                )
+                if recipe.flags:
+                    parts.extend([_table(list(recipe.flags.items())), ""])
+        parts.append("## " + ("推理执行规则" if lang == "zh" else "Inference execution"))
+        parts.append("")
+        parts.append(("评估状态：" if lang == "zh" else "Assessment: ") + inference.assessment)
+        parts.append("")
+        if inference.notes:
+            parts.extend([inference.notes, ""])
+        for rule in inference.optimizations:
+            parts.extend([f"### {rule.name} (`{rule.id}`)", ""])
+            query = rule.query_rows
+            query_text = "—" if query is None else query.selector
+            if query is not None:
+                if query.max_tokens is not None:
+                    query_text += f" ≤ {query.max_tokens}"
+                query_text += f" ({query.position_basis})"
+            names = (
+                [
+                    "类型",
+                    "阶段",
+                    "物理层",
+                    "Cycle",
+                    "操作",
+                    "Query 行",
+                    "近似性",
+                    "训练适配",
+                    "来源范围",
+                    "实现状态",
+                ]
+                if lang == "zh"
+                else [
+                    "Kind",
+                    "Phases",
+                    "Physical layers",
+                    "Cycle",
+                    "Operations",
+                    "Query rows",
+                    "Approximation",
+                    "Training adaptation",
+                    "Provenance scope",
+                    "Implementation status",
+                ]
+            )
+            values = [
+                rule.kind,
+                ", ".join(rule.phases),
+                rule.layers or "—",
+                rule.cycle if rule.cycle is not None else "—",
+                ", ".join(rule.operations),
+                query_text,
+                rule.approximation,
+                rule.training_adaptation,
+                rule.provenance_scope,
+                rule.implementation_status,
+            ]
+            parts.extend([_table(list(zip(names, values, strict=True))), ""])
+            if query is not None and query.notes:
+                parts.extend([query.notes, ""])
+            for state in rule.states:
+                selection = state.rows.selector
+                if state.rows.max_tokens is not None:
+                    selection += f" ≤ {state.rows.max_tokens}"
+                if state.rows.compression_ratio is not None:
+                    selection += f" / {state.rows.compression_ratio}:1"
+                parts.extend(
+                    [
+                        f"**{state.name}:** " + ", ".join(state.actions),
+                        "",
+                        _table(
+                            [
+                                (labels["variant"], selection + f" ({state.rows.position_basis})"),
+                                ("Cycle", state.cycle if state.cycle is not None else "—"),
+                                (("精度" if lang == "zh" else "Precision"), state.precision),
+                                (("存储位置" if lang == "zh" else "Storage"), state.storage),
+                            ]
+                        ),
+                        "",
+                    ]
+                )
+                if state.notes:
+                    parts.extend([state.notes, ""])
+            if rule.engine != UNKNOWN:
+                parts.extend(
+                    [f"Engine: {rule.engine}; hardware: {', '.join(rule.hardware) or UNKNOWN}", ""]
+                )
+            if rule.flags:
+                parts.extend([_table(list(rule.flags.items())), ""])
+            if rule.conditions:
+                parts.extend(["Conditions: " + "; ".join(rule.conditions), ""])
+            if rule.requires:
+                parts.extend(["Requires: " + ", ".join(f"`{item}`" for item in rule.requires), ""])
+            if rule.effect != UNKNOWN:
+                parts.extend([rule.effect, ""])
+            if rule.notes:
+                parts.extend([rule.notes, ""])
+            parts.append("**" + ("证据" if lang == "zh" else "Evidence") + ":**")
+            parts.append("")
+            for evidence in rule.evidence:
+                parts.append(f"- [{evidence.locator}]({evidence.source}): {evidence.quote}")
+            parts.append("")
+
     # ---- Inferred fields & open questions ----
     if model.inferred_fields:
         parts.append(f"## {labels['inferred_fields']}")
@@ -1273,7 +1503,7 @@ def render(model: ExtractedModel, lang: str = "en", slug: str | None = None) -> 
     parts.append(labels["footer_template"].format(slug=slug))
     parts.append("")
 
-    return "\n".join(parts)
+    return "\n".join(line.rstrip() for line in "\n".join(parts).splitlines()) + "\n"
 
 
 def render_slug(slug: str) -> list[Path]:

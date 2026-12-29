@@ -234,6 +234,27 @@ def validate_hardware() -> tuple[int, list[str]]:
     return len(files), failures
 
 
+def validate_inference_manifest(model: ExtractedModel, path: Path) -> None:
+    """Require committed source provenance for every assessed inference record."""
+    if model.inference is None:
+        return
+    draft = model.inference.speculative_decoding
+    if model.inference.assessment == "not_assessed" and (
+        draft is None or draft.assessment == "not_assessed"
+    ):
+        return
+    manifest = SourceManifest.model_validate_json(path.read_text())
+    assets = {asset.url: asset for asset in manifest.assets}
+    for source in model.inference.reviewed_sources:
+        asset = assets.get(source)
+        if (
+            asset is None
+            or not re.fullmatch(r"[0-9a-f]{64}", asset.sha256 or "")
+            or asset.size_bytes is None
+        ):
+            raise ValueError(f"Inference source has no registered hash/size: {source}")
+
+
 def main() -> int:
     files = sorted(EXTRACTED_DIR.glob("*.json"))
     failures: list[str] = []
@@ -258,8 +279,11 @@ def main() -> int:
             continue
 
         try:
-            ExtractedModel.model_validate(data)
-        except ValidationError as err:
+            model = ExtractedModel.model_validate(data)
+            validate_inference_manifest(
+                model, REPO_ROOT / "data" / "sources" / path.stem / "manifest.json"
+            )
+        except (ValidationError, ValueError, OSError) as err:
             failures.append(f"{rel}:\n{err}")
         else:
             print(f"  OK  {path.name}")
