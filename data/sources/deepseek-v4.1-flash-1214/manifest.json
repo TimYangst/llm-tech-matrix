@@ -1,0 +1,137 @@
+{
+  "slug": "deepseek-v4.1-flash-1214",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "deepseek-ai/DeepSeek-V4.1-Flash-1214 README.md, pinned at 1589ebaad349c28fa53ee02584ff0b48c1728522; inspected 2026-12-29",
+      "sha256": "7bbd2351cfab0b658fa449b00d7a8c6b776484cf4dcd7cafc08924a972945263",
+      "size_bytes": 5784,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "deepseek-ai/DeepSeek-V4.1-Flash-1214 config.json, pinned at 1589ebaad349c28fa53ee02584ff0b48c1728522; inspected 2026-12-29",
+      "sha256": "8be45ce0476004a3f529fd896115a4a2e800a129ad2d3ec05b16050f52e21879",
+      "size_bytes": 3311,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "chat_template",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "deepseek-ai/DeepSeek-V4.1-Flash-1214 chat_template.jinja, pinned at 1589ebaad349c28fa53ee02584ff0b48c1728522; inspected 2026-12-29",
+      "sha256": "fdcec095c496ddd4f7bf5272d906814a2f59c781a9a5075feefa6eae337b9910",
+      "size_bytes": 17077,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "deepseek-ai/DeepSeek-V4.1-Flash-1214 tokenizer_config.json, pinned at 1589ebaad349c28fa53ee02584ff0b48c1728522; inspected 2026-12-29",
+      "sha256": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547",
+      "size_bytes": 801,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "deepseek-ai/DeepSeek-V4.1-Flash-1214 LICENSE, pinned at 1589ebaad349c28fa53ee02584ff0b48c1728522; inspected 2026-12-29",
+      "sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "size_bytes": 1084,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "encoding-README_md",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/encoding/README.md",
+      "archive_url": null,
+      "filename": "encoding-README.md",
+      "description": "Official encoding/README.md, pinned to 1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "sha256": "f1d7b98f9968bccf38f8c97237eec4c10a3a8f9ad2592063b8db14cd6e26e4ed",
+      "size_bytes": 12901,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "encoding-encoding_py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/encoding/encoding.py",
+      "archive_url": null,
+      "filename": "encoding-encoding.py",
+      "description": "Official encoding/encoding.py, pinned to 1589ebaad349c28fa53ee02584ff0b48c1728522",
+      "sha256": "bd194ea0bb5f65f0ceb16d9c7264edcc78e7abfee39b3722d943813626c5487f",
+      "size_bytes": 43858,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "af0f082acf4205e28a6ca18e8af9dead4a1769d0e946cce69f0606864377f6af",
+      "size_bytes": 24599,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference-model_py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/inference/model.py",
+      "archive_url": null,
+      "filename": "inference-model.py",
+      "description": "December release reference implementation at the pinned commit",
+      "sha256": "e5decd76fe70fd56ef2f10124d245c6f64fb6a0003cc9068a1d3182a168b8d2d",
+      "size_bytes": 61669,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference-engram_py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/inference/engram.py",
+      "archive_url": null,
+      "filename": "inference-engram.py",
+      "description": "December release reference implementation at the pinned commit",
+      "sha256": "11f35ecbead8150c35aa002b3d180ef290b05a25afe883a11884f94d476d3897",
+      "size_bytes": 8138,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference-vision_py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/1589ebaad349c28fa53ee02584ff0b48c1728522/inference/vision.py",
+      "archive_url": null,
+      "filename": "inference-vision.py",
+      "description": "December release reference implementation at the pinned commit",
+      "sha256": "5d49edc196a4ef22384abe76d35a40098cbe1e74b586c8f66a2edff4f076b26c",
+      "size_bytes": 4457,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "predecessor_report",
+      "kind": "tech_report",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+      "archive_url": null,
+      "filename": "predecessor_report.pdf",
+      "description": "Earlier family report linked by current model card; architecture background only, not evidence of current update training recipe",
+      "sha256": "ba68e2e40408125ae6d2f63a9a241b61c73910691c74ec1a2a7023c851eac08d",
+      "size_bytes": 1809802,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}
