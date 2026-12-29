@@ -1,0 +1,319 @@
+{
+  "schema_version": 10,
+  "metadata": {
+    "name": "NemoChonk-Flash-422B-A24B-Preview",
+    "family": "Mistral",
+    "release_date": "2026-12",
+    "openness": "open_weights",
+    "params_total": "422.1B",
+    "params_active": "24.1B",
+    "sources": [
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/README.md",
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/params.json",
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/LICENSE.md",
+      "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    ],
+    "variant_policy": "Public weights inspected at 5941d164b2d55751022d52304750b9878eafac29; repository-creation month is used when no release date is stated in the model card. Official product name is Mistral 5 Flash Preview; HF name is NemoChonk. Jointly pretrained with NVIDIA through the Nemotron Coalition. Mistral 5 Ecosystem Open-Weight License requires an agreement for Model-as-a-Service business or organizations above USD 1B annual revenue."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 92,
+      "hidden_dim": 5632,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null,
+      "recurrence": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 32,
+      "num_kv_heads": 1,
+      "head_dim": 256,
+      "rope": {
+        "type": "none",
+        "base": "[Unknown/Not Disclosed]",
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "gdp",
+          "family": "linear_attention",
+          "num_query_heads": 40,
+          "num_kv_heads": 40,
+          "head_dim": 128,
+          "rope": "",
+          "notes": "GDP: 40 V heads × 64; num_householder=3; conv kernel=4; Mamba2-style output gate."
+        },
+        {
+          "name": "sparse_mqa",
+          "family": "mqa",
+          "num_query_heads": 32,
+          "num_kv_heads": 1,
+          "head_dim": 256,
+          "rope": "NoPE",
+          "notes": "Sparse MQA, not MLA; kv_lora_rank and q_lora_rank are null."
+        }
+      ],
+      "layer_pattern": "Raw Megatron sublayer pattern: M-M-M*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEM-M-",
+      "sparse_attention": {
+        "kind": "dsa",
+        "selection": "Sparse-MQA indexer, top-2048; full DSA layers selected by the params sharing string.",
+        "top_k": 2048,
+        "indexer_heads": 8,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "[Unknown/Not Disclosed]",
+        "training_recipe": "",
+        "notes": "fp8_indexer=true and fp8_kv_cache=true; sharing string retained in task notes, without inventing source/consumer-layer mappings."
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
+    },
+    "ffn": {
+      "ffn_type": "moe",
+      "dense_intermediate_size": null,
+      "moe": {
+        "num_experts": 512,
+        "num_active_experts": 10,
+        "shared_experts": 1,
+        "expert_intermediate_size": 7168,
+        "latent_dim": 1536,
+        "routing": "Config: renorm_strategy=NORMALIZED_SIGMOID, use_load_balancing_bias=True, router_bias_space=logit"
+      },
+      "layer_partition": ""
+    },
+    "components": {
+      "activation": "Squared ReLU, tanh clamp scale 16",
+      "normalization": "[Unknown/Not Disclosed]",
+      "embedding_notes": "vocab_size=262144; tie_word_embeddings=False."
+    },
+    "residual_connections": {
+      "kind": "wide-residual",
+      "expansion_factor": 3,
+      "constraint": "[Unknown/Not Disclosed]",
+      "iterations": "[Unknown/Not Disclosed]",
+      "dynamic_parameterization": "[Unknown/Not Disclosed]",
+      "notes": "num_residuals=3; write_init_scale=0.01; retention init=0.999, max_forget=0.1. No Sinkhorn/mHC claim is made."
+    },
+    "auxiliary_modules": [
+      {
+        "name": "MTP speculative decoder",
+        "purpose": "multi_token_prediction",
+        "architecture": "1 layer, depth=3 (params); 3-token speculative decoding (card).",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": ""
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "Muon; AdamW for GDP router (card Model Provenance).",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "From scratch; two-phase 70/30 data curriculum.",
+    "objectives": {
+      "multi_token_prediction": {
+        "depth": 3,
+        "loss_weight_schedule": "[Unknown/Not Disclosed]",
+        "shared_modules": "[Unknown/Not Disclosed]"
+      },
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [
+        {
+          "name": "reasoning_effort=low",
+          "trigger": "Pass reasoning_effort='low'.",
+          "description": "Reasoning level low.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=high",
+          "trigger": "Default (card).",
+          "description": "Reasoning level high.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=max",
+          "trigger": "Pass reasoning_effort='max'.",
+          "description": "Reasoning level max.",
+          "kwargs": {
+            "reasoning_effort": "max"
+          },
+          "sampling_recommended": {}
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "other",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "[Unknown/Not Disclosed]",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "[Unknown/Not Disclosed]",
+            "is_default": true,
+            "notes": ""
+          },
+          {
+            "name": "max",
+            "numeric_value": null,
+            "rendering": "[Unknown/Not Disclosed]",
+            "is_default": false,
+            "notes": ""
+          }
+        ],
+        "applies_when": "Per-request levels; set explicitly as recommended by the card.",
+        "invalid_value_behavior": "[Unknown/Not Disclosed]",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": ""
+      },
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "MXFP8 pretraining (card); routed experts packaged in MXFP4."
+    },
+    "quantization": {
+      "weight_format": "mxfp4",
+      "activation_format": "[Unknown/Not Disclosed]",
+      "method": "qat",
+      "scope": "Routed experts: experts_fake_quant=mxfp4 and PackMxfp4RoutedExperts=true (params).",
+      "granularity": "[Unknown/Not Disclosed]",
+      "stage": "",
+      "notes": "Attention/indexer uses FP8 flags; Nano also specifies 1×32 MXFP8 projection blocks. Method QAT is supported by experts_fake_quant; exact training-stage placement remains undisclosed."
+    },
+    "stability_notes": ""
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/README.md"
+    ],
+    "optimizations": [
+      {
+        "id": "mtp-vllm-fork",
+        "name": "Mistral-maintained vLLM MTP recipe",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "vllm",
+        "hardware": [],
+        "conditions": [],
+        "flags": {
+          "--speculative-config": "{\"method\": \"mtp\", \"num_speculative_tokens\": 3}"
+        },
+        "speculative_algorithm": "mtp",
+        "draft_tokens": 3,
+        "token_count_parameter": "--speculative-config:num_speculative_tokens",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Requires the Mistral-maintained Mistral5-NemoChonk-Preview fork in the card; this is not a current general-upstream support claim.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/README.md",
+            "locator": "Serve the model",
+            "quote": "Both checkpoints include 3-token MTP speculative decoding."
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "mtp",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "mtp-vllm-fork"
+          ],
+          "notes": "",
+          "evidence": [
+            {
+              "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/README.md",
+              "locator": "Serve the model",
+              "quote": "Both checkpoints include 3-token MTP speculative decoding."
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Only source-documented inference guidance is asserted."
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Vision encoder and patch_merge projector shipped in params; native image/text model (card).",
+    "vision_encoder": {
+      "architecture": "Pixtral-style vision encoder; exact training origin not disclosed in these preview sources.",
+      "depth": 30,
+      "hidden_size": 2048,
+      "intermediate_size": 6144,
+      "num_heads": 16,
+      "patch_size": 14,
+      "in_channels": 3,
+      "output_dim": "[Unknown/Not Disclosed]",
+      "spatial_merge_size": 2,
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": "Config: image_size=1540, mm_projector_id=patch_merge"
+    },
+    "vision_token_anchors": {
+      "image_token_id": 10,
+      "video_token_id": "[Unknown/Not Disclosed]",
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": 13
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The release-specific pretraining token count, learning-rate schedule and full post-training recipe are not disclosed in the registered sources.",
+    "The GDP linear-attention name and Householder count are disclosed, but its mathematical update is not specified by params.json alone.",
+    "The wide-residual configuration is not sufficient to classify it as mHC or Qwen Gated Residual. It remains a separate named entry.",
+    "params.n_layers counts Megatron sublayers; the hybrid pattern is retained verbatim. No Transformer-block count is inferred.",
+    "No authoritative prompt template is shipped in these Mistral-format repositories; exact effort control tokens remain UNKNOWN; the card states high as default."
+  ]
+}

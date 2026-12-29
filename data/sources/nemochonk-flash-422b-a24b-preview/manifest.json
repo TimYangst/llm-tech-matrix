@@ -1,0 +1,49 @@
+{
+  "slug": "nemochonk-flash-422b-a24b-preview",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "mistralai/NemoChonk-Flash-422B-A24B-Preview README.md, pinned at 5941d164b2d55751022d52304750b9878eafac29; inspected 2026-12-29",
+      "sha256": "04377b75aa3724b3ba83a16d51cf731c521ab82e86e7a84c9e10e48e0b2e3cee",
+      "size_bytes": 14471,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "params",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/params.json",
+      "archive_url": null,
+      "filename": "params.json",
+      "description": "mistralai/NemoChonk-Flash-422B-A24B-Preview params.json, pinned at 5941d164b2d55751022d52304750b9878eafac29; inspected 2026-12-29",
+      "sha256": "3221b7d58b504dac6e2761ea38259f5373edddf5edf35be4f7c6245cc1b7fc65",
+      "size_bytes": 3619,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "LICENSE_md",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/5941d164b2d55751022d52304750b9878eafac29/LICENSE.md",
+      "archive_url": null,
+      "filename": "LICENSE.md",
+      "description": "Official LICENSE.md, pinned to 5941d164b2d55751022d52304750b9878eafac29",
+      "sha256": "6fe2ba6703c7530629e338d7e6cbb5e31a3bce8140872798fd75f21f2f70d38b",
+      "size_bytes": 3010,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "b49a1a0d8d127ab7c4db66b06c7453066b5354c609f7479a21f73fb8e36d5364",
+      "size_bytes": 2608,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}
