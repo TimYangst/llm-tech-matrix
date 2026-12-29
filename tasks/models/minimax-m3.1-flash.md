@@ -1,26 +1,23 @@
-# MiniMax M3.1 Flash
+# MiniMax-M3.1-Flash
 
 Slug: `minimax-m3.1-flash`
-Family: `minimax-m3`
-Status: `sourced; extraction blocked by schema`
-Snapshot: `2026-10-22`
+Family: `MiniMax`
+Status: `extracted`
 
 ## Sources
 
-Authoritative fetched bytes and SHA256 are registered in `data/sources/minimax-m3.1-flash/manifest.json`.
+The authoritative source list is [the manifest](../../data/sources/minimax-m3.1-flash/manifest.json). Model files are pinned to the inspected HF commit; API metadata is a mutable snapshot from 2026-12-29. No weight payloads were downloaded.
 
-- [Official launch announcement, October 19, 2026](https://www.minimax.io/blog/minimax-m31f).
+- [Official architecture configuration](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/config.json)
+- [Canonical JSON](../../data/extracted/minimax-m3.1-flash.json)
+- [English summary](../../data/extracted/minimax-m3.1-flash.md) / [中文摘要](../../data/extracted/minimax-m3.1-flash.zh.md)
 
-## Findings
+## Resolved
 
-The dated vendor announcement says M3.1 Flash is available through the API, M Plan and MiniMax Code; model weights will be released later. It is therefore **closed/API-only at this evidence snapshot**, not an open-weight successor. The vendor reports more aggressive sparsity, faster inference and stronger agent/coding/computer-use/cybersecurity capabilities. None of these claims discloses a parameter count, FFN architecture, optimizer or training-token budget. Do not inherit M3 dimensions or MSA settings.
+- Weights released; 60 layers all sparse; mixed NVFP4/MXFP8 QAT; DSpark draft.
 
-## Extraction blocker
+## Open questions
 
-Schema v8 requires `architecture.ffn.ffn_type` to be `dense`, `moe` or `hybrid` and cannot encode `[Unknown/Not Disclosed]` for that enum. The announcement does not disclose this architecture. An honest canonical record needs a separate schema decision allowing unknown FFN type, or future primary architectural evidence. No fabricated extraction is added.
+See `open_questions` in the canonical JSON. Unknown parameter counts and missing training recipes remain UNKNOWN. Published benchmark claims are vendor evidence, not independently reproduced measurements.
 
-## Follow-up
-
-- [ ] Check for an actual official weights release and pin a checkpoint only after it exists.
-- [ ] Resolve unknown architecture representation before attempting a closed canonical extraction.
-- [ ] Keep preview/API aliases and eventual open checkpoint identities separate until official evidence identifies their relation.
+The earlier hosted-only manifest assets remain intact. New `*_weights_release` assets record the later public weights/config release; the old source hashes were not replaced.

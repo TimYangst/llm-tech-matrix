@@ -11,6 +11,94 @@
       "sha256": "8669a569630ba9a8e63c735342b6dba03870401c71e68135a375b075025b3f22",
       "size_bytes": 80666,
       "fetched_at": "2026-10-22"
+    },
+    {
+      "name": "readme_weights_release",
+      "kind": "model_card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/README.md",
+      "archive_url": null,
+      "filename": "weights-README.md",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash README.md, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "c49a7cca92321066bc20e25ce720260242dcb112baf1d09c7c213899e39d2151",
+      "size_bytes": 23757,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config_weights_release",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "archive_url": null,
+      "filename": "weights-config.json",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash config.json, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "df6a3668e2de5b8dc0e883e3767495ad17af7e4d69fabe9683088be015fda9ab",
+      "size_bytes": 9122,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "chat_template_weights_release",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/chat_template.jinja",
+      "archive_url": null,
+      "filename": "weights-chat_template.jinja",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash chat_template.jinja, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "961e3f96b2c08d26555efdfeb3b384d5e81181bf0cfc04edbadc31c6e507b431",
+      "size_bytes": 11633,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config_weights_release",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "weights-tokenizer_config.json",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash tokenizer_config.json, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "15caca9f74fbce9b86dc014e9324cbefa56703d81ccd6d56020faa1c41d2eae5",
+      "size_bytes": 11288,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config_weights_release",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/generation_config.json",
+      "archive_url": null,
+      "filename": "weights-generation_config.json",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash generation_config.json, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "272d19efac5060ff8c9f76c7ed67909a5da1be466284ee4f1f1bd2a810c6fad2",
+      "size_bytes": 150,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license_weights_release",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/LICENSE",
+      "archive_url": null,
+      "filename": "weights-LICENSE",
+      "description": "MiniMaxAI/MiniMax-M3.1-Flash LICENSE, pinned at ce7f4df87d2e05262f5775f373dac4772f134041; inspected 2026-12-29",
+      "sha256": "8c4978e3e0fe0349ff929cc8450463cba3039c4c9fc144d8bd5382ab00df247a",
+      "size_bytes": 3363,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "6d7a42086fe3855c2f21c4a225bd80dbf7bda7b99b074e73238b770ba166ab39",
+      "size_bytes": 18234,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "speculative_sglang",
+      "kind": "other",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md",
+      "archive_url": null,
+      "filename": "speculative_sglang.md",
+      "description": "Public engine recipe linked by the vendor model card; mutable snapshot inspected 2026-12-29",
+      "sha256": "5676524ff5bb8addb157bf6f87beeff82a7d532f135f7a2f497619699b0f1ffc",
+      "size_bytes": 29454,
+      "fetched_at": "2026-12-29"
     }
   ]
 }
