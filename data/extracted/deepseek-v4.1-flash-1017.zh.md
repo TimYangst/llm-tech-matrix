@@ -119,7 +119,8 @@ _说明：_ Shapes and sharing topology from current config and reference code; 
 | `csa2` | `topk_indices` | [2, 8, 14, 20, 24, 28, 32, 36] | The other 30 global-attention layers reuse the most recent index-source top-k. |
 
 - **`ced`** (kv_from_encoder_output)
-    - _说明：_ Linked family report: decoder global KV is projected from final encoder output; under CSA2, Full layer 20 materializes it for decoder reuse. The minimal current reference runs the full stack and does not implement the optimized encoder-only prefill schedule.
+    - **效果：** Family report: full-prompt computation is limited to the 20-layer encoder plus global-KV projection; decoder forward/replay is limited to the last 128 prompt tokens. This is a reported recipe, not a measured saving for this dated checkpoint.
+    - _说明：_ Linked family report: decoder global KV is projected from final encoder output; under CSA2, Full layer 20 materializes it for decoder reuse. The minimal current reference runs the full stack and does not implement the optimized encoder-only prefill schedule. Query-tail execution and approximate SWA replay are detailed in inference.optimizations; full-context global KV remains available.
 - **`csa2`** (kv, indexer_keys)
     - _说明：_ Current config kv_source_layer_ids and reference SharedAttentionRuntime.
 - **`csa2`** (topk_indices)
@@ -195,7 +196,7 @@ _说明：_ Forward-pass memory, separate from the DSpark draft. This entry does
 
 ### 并行 / 基础设施
 
-Only inference topology is documented here; current-checkpoint training parallelism is undisclosed. Reference inference supports tensor-parallel torchrun and checkpoint conversion.
+Only inference topology is documented here; current-checkpoint training parallelism is undisclosed. Reference inference supports tensor-parallel torchrun and checkpoint conversion. See inference.optimizations for row selection and prefix-cache replay policy.
 
 ## 训练
 
@@ -336,6 +337,258 @@ _说明：_ max image tokens=1024; min pixels=295936; max width/height ratio=Non
 | video_token_id | [Unknown/Not Disclosed] |
 | vision_start_token_id | [Unknown/Not Disclosed] |
 | vision_end_token_id | [Unknown/Not Disclosed] |
+
+## 推测解码：官方指导
+
+| | |
+|---|---|
+| 评估状态 | documented |
+| 模型是否默认开启 | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### dspark
+
+| | |
+|---|---|
+| 草稿权重来源 | in_checkpoint |
+| 草稿模型 | [Unknown/Not Disclosed] |
+| 配方 ID | dspark-draft |
+
+DSpark replaces a backbone MTP objective in this family; release-specific runtime activation still requires engine instructions.
+
+- [DSpark draft training / backbone pretraining](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): We omit the MTP module during backbone pre-training and use DSpark
+
+**dspark-draft:** Released DSpark drafter
+
+| | |
+|---|---|
+| 引擎算法 | DSpark |
+| 草稿 token 数 | [Unknown/Not Disclosed] |
+| token 计数参数 | [Unknown/Not Disclosed] |
+| 配方默认开启 | [Unknown/Not Disclosed] |
+| 引擎 | [Unknown/Not Disclosed] |
+| 适用条件 | — |
+
+## 推理执行规则
+
+评估状态：documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Full-length encoder prefill (`encoder-prefill`)
+
+| | |
+|---|---|
+| 类型 | prefill_execution |
+| 阶段 | prefill |
+| 物理层 | [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] |
+| Cycle | — |
+| 操作 | backbone |
+| Query 行 | all (prompt) |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+Conditions: full prompt prefill without prefix-cache reuse
+
+Family report: 8B active per prompt token versus 16B per generated token.
+
+Zero-indexed layers 0–19. Global KV projection and decoder-tail replay remain separate work.
+
+**证据:**
+
+- [§2.2 Causal Encoder-Decoder](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): This design allows CED to compute only the first half of the layers during the prefill phase, acquiring the upper-layer global KV cache with minimal computational cost.
+
+### Project decoder global KV from encoder output (`decoder-global-kv`)
+
+| | |
+|---|---|
+| 类型 | prefill_execution |
+| 阶段 | prefill |
+| 物理层 | [20] |
+| Cycle | — |
+| 操作 | kv_projection |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+**decoder_global_kv:** project, write
+
+| | |
+|---|---|
+| 变体 | all (prompt) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+The complete causally visible encoder-output context remains available; CSA2 Full layer 20 materializes the shared decoder bank.
+
+Requires: `encoder-prefill`
+
+**证据:**
+
+- [§2.2 / §2.3.2](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): For the upper half layers (i.e., the decoder, l > L/2), the KV entries are not derived from their respective hidden states.
+
+### Decoder SWA bounded replay (`decoder-bounded-replay`)
+
+| | |
+|---|---|
+| 类型 | bounded_replay |
+| 阶段 | prefill |
+| 物理层 | [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] |
+| Cycle | — |
+| 操作 | attention, indexer, ffn, state_reconstruction |
+| Query 行 | tail ≤ 128 (prompt) |
+| 近似性 | approximate |
+| 训练适配 | True |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+Also bounds Full/Reindex indexer query rows; Reuse layers perform no indexer scoring. This does not cap global KV or the sparse top-k budget.
+
+**decoder_global_kv:** read, reuse
+
+| | |
+|---|---|
+| 变体 | all (prompt) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+**decoder_swa_kv:** write, read
+
+| | |
+|---|---|
+| 变体 | window ≤ 128 (replay_segment) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Local keys cannot precede the replay start. Used for decoding, not persisted as prefix-cache state.
+
+Requires: `decoder-global-kv`
+
+The report explicitly says reconstructed decoder SWA is not mathematically equivalent to a full decoder forward; it simulates the same replay during post-training.
+
+**证据:**
+
+- [§3.2.2 Decoder SWA Bounded Replay](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): At every prefill, we replay the last nwin tokens of the prompt, feed their encoder outputs through the decoder layers under the same SWA truncation.
+
+### Reconstruct missing encoder SWA after a prefix-cache hit (`encoder-cache-replay`)
+
+| | |
+|---|---|
+| 类型 | bounded_replay |
+| 阶段 | prefix_cache_replay |
+| 物理层 | [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] |
+| Cycle | — |
+| 操作 | state_reconstruction |
+| Query 行 | — |
+| 近似性 | approximate |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+**replayed_prefix_swa:** recompute
+
+| | |
+|---|---|
+| 变体 | tail ≤ 128 (cached_prefix) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+**cached_global_kv:** read, reuse
+
+| | |
+|---|---|
+| 变体 | all (cached_prefix) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Replayed prefix global KV is not recomputed or overwritten.
+
+**suffix_global_and_swa_kv:** write
+
+| | |
+|---|---|
+| 变体 | all (uncached_suffix) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Conditions: prefix-cache hit with missing encoder SWA KV
+
+Query work is the replay tail plus an arbitrary-length uncached suffix, so query_rows is not falsely capped at 128. Cache values can depend on the hit boundary.
+
+**证据:**
+
+- [§3.2.2 Encoder SWA Bounded Replay](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): When the encoder SWA KV is missing, we replay the last nwin tokens of the cached prefix and process them together with the uncached suffix.
+
+### Skip indexer work in CSA2 Reuse layers (`csa2-index-reuse`)
+
+| | |
+|---|---|
+| 类型 | index_reuse |
+| 阶段 | prefill, decode |
+| 物理层 | [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39] |
+| Cycle | — |
+| 操作 | indexer |
+| Query 行 | none (current_step) |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+**main_kv:** reuse, read
+
+| | |
+|---|---|
+| 变体 | all (prompt) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+**topk_indices:** reuse, read
+
+| | |
+|---|---|
+| 变体 | current (current_step) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Only indexer-Q projection/scoring is skipped here; each layer still computes its own attention query and layer-local SWA KV.
+
+**证据:**
+
+- [§2.3.2 Reuse Mode](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): Both main KV entries and Top-K indices are shared with the previous layer.
+
+### Released DSpark drafter (`dspark-draft`)
+
+| | |
+|---|---|
+| 类型 | speculative_decoding |
+| 阶段 | speculative_decode |
+| 物理层 | — |
+| Cycle | — |
+| 操作 | speculative_draft, target_verification |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+Family-reported DSpark draft. Three draft blocks and dspark_block_size=5 are architecture/config facts, not a universal engine draft-token setting. No default-on runtime instruction is inferred from shipped weights.
+
+**证据:**
+
+- [DSpark draft training / backbone pretraining](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf): We omit the MTP module during backbone pre-training and use DSpark
 
 ## 待解问题（open_questions）
 

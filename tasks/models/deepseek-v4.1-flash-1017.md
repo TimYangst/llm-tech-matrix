@@ -80,3 +80,7 @@ Existing glossary adoption edges: CSA2, CED, n-gram embedding/Engram, mHC,
 DeepSeekMoE, auxiliary-loss-free routing, reasoning effort, hybrid thinking,
 YaRN and speculative decoding. Do not add current-update GRPO, Muon, OPD or
 FP4-QAT training edges merely from the predecessor report.
+
+## Inference execution coverage
+
+The family report (§2.2, §3.2.2) describes full-prompt encoder work in layers 0–19, full-context decoder global-KV projection and approximate 128-token decoder SWA replay. Full/Reindex indexer query rows are limited to the replay tail; global keys retain full-context scope. The minimal reference does not implement this optimized row-selection schedule. Schema v10 records these rules in `inference.optimizations`, with separate query and KV/state scope, approximation and evidence. The speculative-decoding section separately records DSpark guidance.
