@@ -1,0 +1,176 @@
+{
+  "schema_version": 10,
+  "metadata": {
+    "name": "Nemotron-Labs-Cascade-3-30B-A3B",
+    "family": "NVIDIA",
+    "release_date": "2026-12",
+    "openness": "open_weights",
+    "params_total": "30B",
+    "params_active": "3B",
+    "sources": [
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/README.md",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/config.json",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/chat_template.jinja",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/tokenizer_config.json",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/generation_config.json",
+      "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    ],
+    "variant_policy": "Public weights inspected at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; repository-creation month is used when no release date is stated in the model card. Post-trained from NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16; OpenMDW-1.1. This is an NVIDIA Labs research release."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 52,
+      "hidden_dim": 2688,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null,
+      "recurrence": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 32,
+      "num_kv_heads": 2,
+      "head_dim": 128,
+      "rope": {
+        "type": "standard",
+        "base": 10000,
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "mamba2",
+          "family": "other",
+          "num_query_heads": 64,
+          "num_kv_heads": "[Unknown/Not Disclosed]",
+          "head_dim": 64,
+          "rope": "",
+          "notes": "State-space path: ssm_state_size=128, conv kernel=4."
+        },
+        {
+          "name": "gqa",
+          "family": "gqa",
+          "num_query_heads": 32,
+          "num_kv_heads": 2,
+          "head_dim": 128,
+          "rope": "",
+          "notes": ""
+        }
+      ],
+      "layer_pattern": "Raw hybrid_override_pattern: MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME",
+      "sparse_attention": null,
+      "cross_layer_sharing": [],
+      "notes": "Mamba2 state-space blocks are kept distinct from attention; num_hidden_layers=52 counts heterogeneous sublayers."
+    },
+    "ffn": {
+      "ffn_type": "moe",
+      "dense_intermediate_size": null,
+      "moe": {
+        "num_experts": 128,
+        "num_active_experts": 6,
+        "shared_experts": 1,
+        "expert_intermediate_size": 1856,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Config: topk_group=1, n_group=1, routed_scaling_factor=2.5, norm_topk_prob=True"
+      },
+      "layer_partition": ""
+    },
+    "components": {
+      "activation": "Squared ReLU FFN (mlp_hidden_act=relu2); SiLU Mamba path.",
+      "normalization": "[Unknown/Not Disclosed]",
+      "embedding_notes": "vocab_size=131072; tie_word_embeddings=False."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "[Unknown/Not Disclosed]",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "Cascade RL + multi-domain on-policy distillation (MOPD).",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [
+        {
+          "name": "Cascade-3 post-training",
+          "method": "Cascade RL + MOPD",
+          "description": "Nearly 1M environments/tasks across SWE, terminal, frontend, cybersecurity and 3D creation (card)."
+        }
+      ],
+      "inference_modes": [
+        {
+          "name": "thinking",
+          "trigger": "enable_thinking=true",
+          "description": "Generation prefix ends with <think>.",
+          "kwargs": {
+            "enable_thinking": "true"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "instruct",
+          "trigger": "enable_thinking=false",
+          "description": "Generation prefix ends with <think></think>.",
+          "kwargs": {
+            "enable_thinking": "false"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "history reasoning truncation",
+          "trigger": "truncate_history_thinking=true",
+          "description": "Removes reasoning before latest user message; reasoning retained by default.",
+          "kwargs": {
+            "truncate_history_thinking": "true"
+          },
+          "sampling_recommended": {}
+        }
+      ],
+      "reasoning_effort": null,
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "<tool_call>",
+        "end_token": "</tool_call>",
+        "arguments_schema": "Nested <function=NAME> and <parameter=NAME> blocks (pinned template).",
+        "parser_flags": {},
+        "notes": ""
+      }
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": null,
+    "stability_notes": ""
+  },
+  "inference": {
+    "assessment": "not_assessed",
+    "reviewed_sources": [
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/README.md",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/config.json"
+    ],
+    "optimizations": [],
+    "speculative_decoding": {
+      "assessment": "not_found",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [],
+      "notes": "No draft architecture or speculative-decoding instruction was identified in the inspected card/config. This is a scoped absence, not a claim of unsupported inference."
+    },
+    "notes": "Only speculative-decoding guidance was inspected in this follow-up."
+  },
+  "multimodal": null,
+  "inferred_fields": [],
+  "open_questions": [
+    "The release-specific pretraining token count, learning-rate schedule and full post-training recipe are not disclosed in the registered sources."
+  ]
+}

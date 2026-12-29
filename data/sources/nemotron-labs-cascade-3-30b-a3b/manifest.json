@@ -1,0 +1,71 @@
+{
+  "slug": "nemotron-labs-cascade-3-30b-a3b",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B README.md, pinned at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; inspected 2026-12-29",
+      "sha256": "14d7eb68ad7e524a0a10151ae0022aa77c7b35f1bf03569889edd4a3d3d70c78",
+      "size_bytes": 12531,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B config.json, pinned at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; inspected 2026-12-29",
+      "sha256": "10c3e105be3d121978b3b2b573d92c81ccc2f4a0486a354418e3ae9cbde94d31",
+      "size_bytes": 1803,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "chat_template",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B chat_template.jinja, pinned at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; inspected 2026-12-29",
+      "sha256": "4b82ee810198cef6707e07968e8c892b6083a65928246d6e8bf7d487134809ba",
+      "size_bytes": 10667,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B tokenizer_config.json, pinned at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; inspected 2026-12-29",
+      "sha256": "bb6da1cb8c18f3dded495d0eb62a5f2f5c773de2a6b660e1f4c9a7d3f5b95864",
+      "size_bytes": 177210,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/raw/382ac0c782af4bf77e1648df08cbfd219b99dcf1/generation_config.json",
+      "archive_url": null,
+      "filename": "generation_config.json",
+      "description": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B generation_config.json, pinned at 382ac0c782af4bf77e1648df08cbfd219b99dcf1; inspected 2026-12-29",
+      "sha256": "f34aa5ef920a9d84280283fc14bfa0c60d1dd74cdbcc3c148813dd20576326a4",
+      "size_bytes": 138,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "82803163c368cbff6fed2b7f3dec59b62a7d69c6f16900a33dca7d2141cf0aa3",
+      "size_bytes": 15184,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}
