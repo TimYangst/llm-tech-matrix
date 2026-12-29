@@ -2,7 +2,7 @@
 
 > English: [glm-5.2.md](./glm-5.2.md)
 
-*Schema 版本: 8*
+*Schema 版本: 10*
 
 _章节标题、字段名与样板文字译为中文；字段取值保留源材料原文（多为英文），以避免翻译引入偏差。术语解释见 [docs/glossary/](../../docs/glossary/)。_
 
@@ -27,6 +27,11 @@ _章节标题、字段名与样板文字译为中文；字段取值保留源材�
 - <https://arxiv.org/pdf/2602.15763>
 - <https://arxiv.org/pdf/2603.12201>
 - <https://z.ai/blog/glm-5.2>
+- <https://cookbook.sglang.io/autoregressive/GLM/GLM-5.2>
+- <https://recipes.vllm.ai/zai-org/GLM-5.2>
+- <https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md>
+- <https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py>
+- <https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json>
 
 ## 架构
 
@@ -74,7 +79,7 @@ _章节标题、字段名与样板文字译为中文；字段取值保留源材�
 
 **选择规则：** Top-k by lightning-indexer score (DeepSeek-V3.2-Exp mechanism), but **only 21 of 78 layers compute their own selection**. Layers are partitioned into `Full` layers that run their own indexer and `Shared` layers that reuse the nearest preceding Full layer's top-k indices — the technique the model card calls **IndexShare** and its paper calls **IndexCache** (arXiv 2603.12201). config.indexer_types is the per-layer assignment: 21 `full` / 57 `shared`. Layers 0-2 (the dense-FFN layers) are Full; from layer 3 the pattern is period-4 with a Full layer every fourth (`index_topk_freq=4`, `index_skip_topk_offset=3`).
 
-**训练配方：** The IndexShare paper offers two routes and GLM-5.2 ships the **training-aware** one: a multi-layer distillation loss trains each retained indexer against the *averaged* attention distributions of all the layers it serves, which the paper shows lets even a simple uniform interleaved pattern match full-indexer accuracy. (The training-free alternative — a greedy search that picks which layers keep indexers by directly minimizing LM loss on a calibration set, no weight updates — is what the paper recommends when retraining is not an option.) The underlying DSA indexer itself is inherited from GLM-5's Continued Pre-Training recipe.
+**训练配方：** The paper offers training-aware distillation and training-free layer selection. Z.AI does not disclose which route produced this release; a regular layer pattern is not proof of the training route.
 
 _说明：_ **The motivation is that DSA's indexer is the residual $`O(L^2)`$ cost.** DSA reduces core attention from $`O(L^2)`$ to $`O(Lk)`$, but the lightning indexer still runs independently at every layer at $`O(L^2)`$ — even though consecutive layers' top-k selections are highly similar. IndexShare exploits exactly that redundancy. Reported effect: **2.9× fewer per-token FLOPs at 1M context** (model card); the paper measures 75% of indexer computation removed with negligible quality loss on a 30B DSA model (1.82× prefill / 1.48× decode speedup), and ~1.2× end-to-end on production-scale GLM-5 at 50% removal. `index_share_for_mtp_iteration=true` extends the reuse into the MTP module's speculative-decoding iterations. **Cross-vendor note:** this is the same technique Qwen's Qwen3.8-Flash-Next report benchmarks against by name (cited there as 'training-aware IndexShare (Bai et al., 2026)') before choosing within-layer micro-block compression instead — Qwen's argument being that cross-layer index sharing is weakened in hybrid stacks where full-attention layers are separated by linear-attention layers. GLM-5.2 is a pure-MLA stack, where the cross-layer similarity IndexShare depends on is strongest. See [qsa](../../docs/glossary/qsa.md) for the other side of that argument.
 
@@ -86,7 +91,7 @@ _说明：_ **The motivation is that DSA's indexer is the residual $`O(L^2)`$ co
 
 - **`indexshare`** (topk_indices)
     - **效果：** 2.9× fewer per-token FLOPs at 1M context (model card). Paper: 75% of indexer computation removed with negligible quality loss on a 30B DSA model (1.82× prefill / 1.48× decode), ~1.2× end-to-end on production-scale GLM-5 at 50% removal.
-    - **训练配方：** Training-aware route of IndexShare/IndexCache (arXiv 2603.12201): a multi-layer distillation loss trains each retained indexer against the averaged attention distributions of all the layers it serves. Inferred from the fixed period-4 pattern; Z.AI does not state which variant shipped.
+    - **训练配方：** [Unknown/Not Disclosed]
     - _说明：_ Only indexer selections are shared — main KV stays per-layer. index_share_for_mtp_iteration=true extends the reuse into MTP speculative-decoding iterations.
 
 ### FFN（hybrid）
@@ -214,11 +219,138 @@ _说明：_ The README links per-framework cookbooks (SGLang, vLLM, Transformers
 
 ### 进阶
 
-**自蒸馏：** IndexShare's training-aware route is a distillation *within* the model: each retained indexer is trained against the averaged attention distributions of the layers it serves. This is a second-order version of the self-distillation DSA already used (indexer trained by KL against the model's own attention) — here the target is an average over several layers rather than one.
+**自蒸馏：** [Unknown/Not Disclosed]
 
 **混合精度：** [Unknown/Not Disclosed] for training. The released checkpoint is bf16 (`dtype: bfloat16`) with an FP8 sibling (`GLM-5.2-FP8`); `moe_router_dtype='float32'` pins the router to fp32 at inference.
 
 **稳定性 trick：** `moe_router_dtype='float32'` is new in 5.2 and is the only numerical guard visible in the config diff. The GLM-5 family report's stability measures (deterministic `torch.topk` in the DSA indexer for RL stability, Muon Split obviating QK-Clip) are not restated for 5.2.
+
+## 推测解码：官方指导
+
+| | |
+|---|---|
+| 评估状态 | documented |
+| 模型是否默认开启 | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### mtp
+
+| | |
+|---|---|
+| 草稿权重来源 | in_checkpoint |
+| 草稿模型 | [Unknown/Not Disclosed] |
+| 配方 ID | mtp-acceptance |
+
+Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.
+
+- [Model highlights](https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md): We also improve GLM-5.2’s MTP layer for speculative decoding, increasing the acceptance length by up to 20%
+
+**mtp-acceptance:** Improved MTP speculative decoding
+
+| | |
+|---|---|
+| 引擎算法 | [Unknown/Not Disclosed] |
+| 草稿 token 数 | [Unknown/Not Disclosed] |
+| token 计数参数 | [Unknown/Not Disclosed] |
+| 配方默认开启 | [Unknown/Not Disclosed] |
+| 引擎 | [Unknown/Not Disclosed] |
+| 适用条件 | — |
+
+## 推理执行规则
+
+评估状态：documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Reuse Full-layer Top-K in Shared layers (`indexshare`)
+
+| | |
+|---|---|
+| 类型 | index_reuse |
+| 阶段 | prefill, decode |
+| 物理层 | [3, 4, 5, 7, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25, 27, 28, 29, 31, 32, 33, 35, 36, 37, 39, 40, 41, 43, 44, 45, 47, 48, 49, 51, 52, 53, 55, 56, 57, 59, 60, 61, 63, 64, 65, 67, 68, 69, 71, 72, 73, 75, 76, 77] |
+| Cycle | — |
+| 操作 | indexer |
+| Query 行 | none (current_step) |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | release |
+| 实现状态 | code_verified |
+
+**topk_indices:** reuse, read
+
+| | |
+|---|---|
+| 变体 | current (current_step) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+**main_kv:** write, read
+
+| | |
+|---|---|
+| 变体 | all (prompt) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Main KV stays layer-local; only selections are reused.
+
+Engine: transformers; hardware: [Unknown/Not Disclosed]
+
+Vendor card: 2.9× reduction in per-token FLOPs at 1M context.
+
+Config-derived counts: 21 Full indexers and 57 Shared layers. Shared layers still execute main attention queries; this is not encoder-only prefill.
+
+**证据:**
+
+- [indexer_types / index_topk_freq](https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json): "index_topk_freq": 4
+- [GlmMoeDsaAttention.__init__ / forward](https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py): self.indexer = None if self.skip_topk else GlmMoeDsaIndexer(config, layer_idx)
+- [Improved Architecture](https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md): IndexShare ... reuses the same indexer across every four sparse attention layers
+
+### Share index selections across MTP iterations (`mtp-indexshare`)
+
+| | |
+|---|---|
+| 类型 | index_reuse |
+| 阶段 | speculative_decode |
+| 物理层 | — |
+| Cycle | — |
+| 操作 | indexer |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | release |
+| 实现状态 | reported_only |
+
+Config declares MTP index sharing. The exact engine activation and iteration schedule are not established by the config flag alone.
+
+**证据:**
+
+- [index_share_for_mtp_iteration](https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json): "index_share_for_mtp_iteration": true
+
+### Improved MTP speculative decoding (`mtp-acceptance`)
+
+| | |
+|---|---|
+| 类型 | speculative_decoding |
+| 阶段 | speculative_decode |
+| 物理层 | — |
+| Cycle | — |
+| 操作 | speculative_draft |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | release |
+| 实现状态 | reported_only |
+
+Vendor card: acceptance length improved by up to 20%; not an independently reproduced measurement.
+
+**证据:**
+
+- [Model highlights](https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md): We also improve GLM-5.2’s MTP layer for speculative decoding, increasing the acceptance length by up to 20%
 
 ## 待解问题（open_questions）
 

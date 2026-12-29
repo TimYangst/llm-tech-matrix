@@ -1,4 +1,4 @@
-"""Pydantic models for the extraction schema (v8).
+"""Pydantic models for the extraction schema (v10).
 
 This is the executable version of docs/schema.md. If the two diverge, this file wins
 and docs/schema.md must be updated.
@@ -11,9 +11,9 @@ Schema changelog: see docs/conventions.md.
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, PositiveInt, model_validator
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 10
 UNKNOWN = "[Unknown/Not Disclosed]"
 
 Openness = Literal["open_source", "open_weights", "closed"]
@@ -314,6 +314,17 @@ class ContextExtension(_Strict):
     notes: str = ""
 
 
+class LayerRecurrence(_Strict):
+    """Reuse of backbone layer weights across recurrent passes, not decoding steps."""
+
+    kind: str
+    prelude_layers: int | str = UNKNOWN
+    recurrent_layers: int | str = UNKNOWN
+    coda_layers: int | str = UNKNOWN
+    cycles: int | str = UNKNOWN
+    notes: str = ""
+
+
 class Backbone(_Strict):
     layers: int | str = UNKNOWN
     hidden_dim: int | str = UNKNOWN
@@ -329,6 +340,14 @@ class Backbone(_Strict):
         description=(
             "Structured extension record. None when the model uses its trained length "
             "directly without scaling tricks."
+        ),
+    )
+    recurrence: LayerRecurrence | None = Field(
+        default=None,
+        description=(
+            "Layer-weight reuse across passes (e.g. Loop Transformer). Layers counts unique "
+            "backbone layers; recurrence records how often its recurrent block executes. "
+            "None when no backbone recurrence is disclosed."
         ),
     )
 
@@ -963,6 +982,163 @@ class InferredField(_Strict):
     confidence: Confidence
 
 
+InferencePhase = Literal["prefill", "decode", "prefix_cache_replay", "speculative_decode"]
+UnknownValue = Literal["[Unknown/Not Disclosed]"]
+
+
+class ExecutionRows(_Strict):
+    """Token-position selection; query work and retained KV use separate objects."""
+
+    selector: Literal[
+        "all", "tail", "window", "compressed", "current", "none", "[Unknown/Not Disclosed]"
+    ]
+    max_tokens: PositiveInt | UnknownValue | None = None
+    compression_ratio: PositiveInt | UnknownValue | None = None
+    position_basis: Literal[
+        "prompt",
+        "cached_prefix",
+        "uncached_suffix",
+        "current_step",
+        "replay_segment",
+        "[Unknown/Not Disclosed]",
+    ] = UNKNOWN
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def check_limit(self):
+        if self.selector in {"tail", "window"} and self.max_tokens is None:
+            raise ValueError("tail/window selection needs a positive max_tokens or UNKNOWN")
+        if self.selector in {"all", "none"} and self.max_tokens is not None:
+            raise ValueError("all/none selection must not carry a token cap")
+        if self.selector == "compressed" and self.compression_ratio is None:
+            raise ValueError("compressed selection needs a compression ratio or UNKNOWN")
+        return self
+
+
+class InferenceEvidence(_Strict):
+    source: str
+    locator: str = Field(min_length=1)
+    quote: str = Field(min_length=1)
+
+
+class InferenceState(_Strict):
+    name: str
+    actions: list[
+        Literal["project", "read", "write", "reuse", "recompute", "offload", "transfer", "drop"]
+    ] = Field(min_length=1)
+    rows: ExecutionRows
+    cycle: NonNegativeInt | UnknownValue | None = None
+    precision: str = UNKNOWN
+    storage: str = UNKNOWN
+    notes: str = ""
+
+
+class InferenceOptimization(_Strict):
+    """One sourced execution rule, with explicit phase, row and implementation scope."""
+
+    id: str = Field(min_length=1)
+    name: str
+    kind: Literal[
+        "prefill_execution",
+        "bounded_replay",
+        "index_reuse",
+        "indexer_execution",
+        "dual_bank_attention",
+        "kv_cache",
+        "speculative_decoding",
+        "routing",
+        "kernel_selection",
+    ]
+    phases: list[InferencePhase] = Field(min_length=1)
+    layers: list[NonNegativeInt] | str = UNKNOWN
+    cycle: NonNegativeInt | UnknownValue | None = None
+    operations: list[str] = Field(min_length=1)
+    query_rows: ExecutionRows | None = None
+    states: list[InferenceState] = Field(default_factory=list)
+    requires: list[str] = Field(default_factory=list)
+    approximation: Literal["exact", "approximate", "[Unknown/Not Disclosed]"] = UNKNOWN
+    training_adaptation: bool | UnknownValue = UNKNOWN
+    provenance_scope: Literal["release", "family", "engine"]
+    implementation_status: Literal[
+        "reported_only",
+        "code_verified",
+        "not_in_inspected_reference",
+        "[Unknown/Not Disclosed]",
+    ] = "reported_only"
+    engine: str = UNKNOWN
+    hardware: list[str] = Field(default_factory=list)
+    conditions: list[str] = Field(default_factory=list)
+    flags: dict[str, str] = Field(default_factory=dict)
+    speculative_algorithm: str = UNKNOWN
+    draft_tokens: PositiveInt | UnknownValue | None = None
+    token_count_parameter: str = ""
+    recipe_default_enabled: bool | UnknownValue = UNKNOWN
+    effect: str = UNKNOWN
+    notes: str = ""
+    evidence: list[InferenceEvidence] = Field(min_length=1)
+
+
+class SpeculativeDraftOption(_Strict):
+    method: Literal["dspark", "mtp", "dflash", "eagle", "[Unknown/Not Disclosed]"]
+    weight_delivery: Literal[
+        "in_checkpoint", "separate_checkpoint", "not_released", "[Unknown/Not Disclosed]"
+    ] = UNKNOWN
+    draft_model: str = UNKNOWN
+    recipe_ids: list[str] = Field(default_factory=list)
+    notes: str = ""
+    evidence: list[InferenceEvidence] = Field(min_length=1)
+
+
+class SpeculativeDecodingGuidance(_Strict):
+    assessment: Literal["documented", "not_found", "not_assessed"] = "not_assessed"
+    default_enabled: bool | UnknownValue = UNKNOWN
+    options: list[SpeculativeDraftOption] = Field(default_factory=list)
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def check_options(self):
+        if (self.assessment == "documented") != bool(self.options):
+            raise ValueError(
+                "documented speculative guidance needs options; other states must not assert them"
+            )
+        return self
+
+
+class Inference(_Strict):
+    assessment: Literal["documented", "not_found", "not_assessed"] = "not_assessed"
+    reviewed_sources: list[str] = Field(default_factory=list)
+    optimizations: list[InferenceOptimization] = Field(default_factory=list)
+    speculative_decoding: SpeculativeDecodingGuidance | None = None
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def check_assessment(self):
+        if self.assessment == "documented" and not self.optimizations:
+            raise ValueError("documented inference needs at least one optimization")
+        if self.assessment != "documented" and self.optimizations:
+            raise ValueError("unassessed/not-found inference must not assert optimizations")
+        if self.assessment != "not_assessed" and not self.reviewed_sources:
+            raise ValueError("an inference assessment needs reviewed sources")
+        ids = {item.id for item in self.optimizations}
+        if len(ids) != len(self.optimizations):
+            raise ValueError("inference optimization IDs must be unique")
+        for item in self.optimizations:
+            if item.id in item.requires or set(item.requires) - ids:
+                raise ValueError(f"{item.id}: dependencies must name other rules in this record")
+            if any(ev.source not in self.reviewed_sources for ev in item.evidence):
+                raise ValueError(f"{item.id}: evidence must name a reviewed source")
+        if self.speculative_decoding is not None:
+            speculative_ids = {
+                item.id for item in self.optimizations if item.kind == "speculative_decoding"
+            }
+            for option in self.speculative_decoding.options:
+                if set(option.recipe_ids) - speculative_ids:
+                    raise ValueError("draft recipe_ids must refer to speculative-decoding rules")
+                if any(ev.source not in self.reviewed_sources for ev in option.evidence):
+                    raise ValueError("draft-option evidence must name a reviewed source")
+        return self
+
+
 class ExtractedModel(_Strict):
     """Top-level schema. One file per model: data/extracted/<slug>.json validates against this."""
 
@@ -970,8 +1146,25 @@ class ExtractedModel(_Strict):
     metadata: ModelMetadata
     architecture: Architecture
     training: Training
+    inference: Inference | None = Field(
+        default=None,
+        description="Source-backed inference execution rules. None means not assessed, not unsupported.",
+    )
     multimodal: Multimodal | None = Field(
         default=None, description="Required for multimodal models, None otherwise"
     )
     inferred_fields: list[InferredField] = Field(default_factory=list)
     open_questions: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_inference_scope(self):
+        if self.inference is None:
+            return self
+        if set(self.inference.reviewed_sources) - set(self.metadata.sources):
+            raise ValueError("inference reviewed_sources must be registered in metadata.sources")
+        depth = self.architecture.backbone.layers
+        if isinstance(depth, int):
+            for item in self.inference.optimizations:
+                if isinstance(item.layers, list) and any(layer >= depth for layer in item.layers):
+                    raise ValueError(f"{item.id}: physical layer is outside the backbone")
+        return self

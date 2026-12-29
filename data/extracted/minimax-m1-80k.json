@@ -1,5 +1,5 @@
 {
-  "schema_version": 8,
+  "schema_version": 10,
   "metadata": {
     "name": "MiniMax-M1-80k",
     "family": "minimax-m1",

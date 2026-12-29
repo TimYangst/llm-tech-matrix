@@ -77,6 +77,61 @@
       "sha256": "a9e8c2b6f34717d69e3a0aa26bb117256a4d8c95bd299910c2a693000ee88fe8",
       "size_bytes": 598,
       "fetched_at": "2026-08-27"
+    },
+    {
+      "name": "sglang_recipe_snapshot",
+      "kind": "other",
+      "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.2",
+      "archive_url": null,
+      "filename": "sglang_recipe_snapshot.html",
+      "description": "Public engine recipe; mutable snapshot inspected 2026-12-29",
+      "sha256": "6abe69f36e4763e707d13c06734d5eaf509a86eae20d46017db20a0e2882c5b6",
+      "size_bytes": 1110363,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "vllm_recipe_snapshot",
+      "kind": "other",
+      "url": "https://recipes.vllm.ai/zai-org/GLM-5.2",
+      "archive_url": null,
+      "filename": "vllm_recipe_snapshot.html",
+      "description": "Public engine recipe; mutable snapshot inspected 2026-12-29",
+      "sha256": "c173e8aeffa60acd6a396ac90bf7a7b11bdf783b1a0ea0654000009e235a9c1e",
+      "size_bytes": 419437,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "readme_december",
+      "kind": "model_card",
+      "url": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+      "archive_url": null,
+      "filename": "README-december.md",
+      "description": "New pinned model-card revision; historical README hash retained",
+      "sha256": "7ba22185651d8f69fbf6227ee718eb680fd834ec8e79ba78df6fa54896614b3d",
+      "size_bytes": 10939,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "transformers_modeling_glm_moe_dsa",
+      "kind": "repo_file",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+      "archive_url": null,
+      "filename": "transformers-modeling_glm_moe_dsa.py",
+      "description": "Official Transformers source/docs pinned to 312d00aad03056da5ae56c1302b5db594b92e711; inspected 2026-12-29",
+      "sha256": "36715d0693299fddc046d4946502dc6d691d128843a4d51f7fe9e7671a840602",
+      "size_bytes": 41259,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference_config_pinned",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json",
+      "archive_url": null,
+      "filename": "inference-config-pinned.json",
+      "description": "Pinned current IndexShare execution config; historical source preserved",
+      "sha256": "185f93ee6d12548e16a847e279dc0c3c90b1524c970b0866b42fb545747d859a",
+      "size_bytes": 3732,
+      "fetched_at": "2026-12-29"
     }
   ]
 }

@@ -87,6 +87,14 @@ history preserved by default**. Both of the latter two mirror moves Qwen made in
 month (Qwen3.8-2.4T-A95B removing non-thinking; Qwen3.8 flipping `preserve_thinking` to
 default-ON), arrived at independently through an inverse-polarity kwarg.
 
-**No full-size GLM-5.3 exists** — only Flash. Whether `glm5_next` will carry a flagship, and
-whether this release functions as a public architecture preview the way Qwen3.8-Flash-Next
-does for Qwen4, is not stated.
+**Full-size [GLM-5.3](glm-5.3.md) is a separate release using the GLM-5.2 base.**
+It does not use this Flash model's `glm5_next` backbone. GLM-5.4 introduces the flagship
+Loop Transformer separately; naming does not imply shared architecture.
+
+## Inference and speculative guidance
+
+Schema v10 records inspected instructions in `inference.optimizations` and
+`inference.speculative_decoding`; see the generated model sections and comparison
+reports. Native MTP, external DSpark/DFlash, framework names and workload-specific
+defaults are separate. Model-card-linked engine recipes are engine-scoped snapshots,
+not independent device measurements or universal model defaults.

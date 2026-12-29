@@ -78,3 +78,15 @@ substantial unpublished post-training behind this release.
 
 **New runtime axis**: `reasoning_effort` ∈ {high, max}, emitted as a `<|system|>Reasoning Effort: Max` prompt prefix — the same mechanism family as DeepSeek-V4's prefix approach.
 Unknown values silently fall back to `max` (the *most* expensive level), where Qwen3.8 raises.
+
+## Inference and speculative guidance
+
+Schema v10 records inspected instructions in `inference.optimizations` and
+`inference.speculative_decoding`; see the generated model sections and comparison
+reports. Native MTP, external DSpark/DFlash, framework names and workload-specific
+defaults are separate. Model-card-linked engine recipes are engine-scoped snapshots,
+not independent device measurements or universal model defaults.
+
+The historical mutable README hash drifted. A new pinned `readme_december` asset
+was registered without changing the historical hash. The shipped IndexShare
+training route remains undisclosed; a regular layer pattern does not prove it.

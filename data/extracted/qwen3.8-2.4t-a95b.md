@@ -2,7 +2,7 @@
 
 > 中文版：[qwen3.8-2.4t-a95b.zh.md](./qwen3.8-2.4t-a95b.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

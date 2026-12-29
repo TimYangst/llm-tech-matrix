@@ -1,0 +1,126 @@
+{
+  "slug": "mistral-large-4-1t-a52b",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "mistralai/Mistral-Large-4-1T-A52B README.md, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "498bf4121e75f5582ee276f8ad6c6d96eea78885c878819dd1551c2dd84dc92c",
+      "size_bytes": 19174,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "mistralai/Mistral-Large-4-1T-A52B config.json, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "3081fb94f5001f34a21e08437df710bb0b6423beada9184b566a8f5b1ee46277",
+      "size_bytes": 8220,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "params",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/params.json",
+      "archive_url": null,
+      "filename": "params.json",
+      "description": "mistralai/Mistral-Large-4-1T-A52B params.json, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "dc6617d800bacc9d3caa41570f885467f733a7cee25f8eef3a60e01c1ff98343",
+      "size_bytes": 2954,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "chat_template",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/chat_template.jinja",
+      "archive_url": null,
+      "filename": "chat_template.jinja",
+      "description": "mistralai/Mistral-Large-4-1T-A52B chat_template.jinja, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "4d0bc924e5fce8da66601e50d9e5489647345782e96728cccc8c3ed2dc806a26",
+      "size_bytes": 15891,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "mistralai/Mistral-Large-4-1T-A52B tokenizer_config.json, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "a59f7d3adae11a22b54697829a32e2b7935c498b70e598cbffcb2de18a55cb35",
+      "size_bytes": 1097,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "processor_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/processor_config.json",
+      "archive_url": null,
+      "filename": "processor_config.json",
+      "description": "mistralai/Mistral-Large-4-1T-A52B processor_config.json, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "081317e6e7302b20549d1f24cc87551bbe7779de5785ceaeba495e3685fbdab5",
+      "size_bytes": 680,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/generation_config.json",
+      "archive_url": null,
+      "filename": "generation_config.json",
+      "description": "mistralai/Mistral-Large-4-1T-A52B generation_config.json, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "a148d24a7d4a88a3f85a000c9c805e4903598b07144e61aef9bb1ab1bc27c85c",
+      "size_bytes": 193,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "mistralai/Mistral-Large-4-1T-A52B LICENSE, pinned at 6c0166e17ab8a3d504ff1553804abec9fb0993dc; inspected 2026-12-29",
+      "sha256": "d242ebedb53ffd7e26c220e3305665ca47e4e5267fa62ff4cdeb3953b8353c78",
+      "size_bytes": 2632,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "assets-technical_report_pdf",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf",
+      "archive_url": null,
+      "filename": "assets-technical_report.pdf",
+      "description": "Git LFS pointer to the official technical report; resolved PDF registered separately",
+      "sha256": "fdc2e9ba41c375a9d8001532632114f98fa9130c2d1207605614bc0209023d50",
+      "size_bytes": 132,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "technical_report_resolved",
+      "kind": "tech_report",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/6c0166e17ab8a3d504ff1553804abec9fb0993dc/assets/technical_report.pdf",
+      "archive_url": null,
+      "filename": "technical_report.pdf",
+      "description": "Resolved official technical report at pinned release commit",
+      "sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+      "size_bytes": 5519198,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/mistralai/Mistral-Large-4-1T-A52B",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "2db74329794549ba7996691e75e4779853a0b3492469a57ac04cd0027b5245dc",
+      "size_bytes": 22379,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}

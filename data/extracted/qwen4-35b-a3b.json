@@ -1,0 +1,352 @@
+{
+  "schema_version": 10,
+  "metadata": {
+    "name": "Qwen4-35B-A3B",
+    "family": "Qwen",
+    "release_date": "2026-12",
+    "openness": "open_weights",
+    "params_total": "35B (LM) + 20B n-gram embeddings + 2B MTP",
+    "params_active": "3B (LM)",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer_config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/processor_config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/generation_config.json",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README-tokenizer.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/encoding_qwen4.py",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer-compat/chat_template.jinja",
+      "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
+    ],
+    "variant_policy": "Public weights inspected at c93e56b88723044caa5fb44d752795e41f7a0cc8; repository-creation month is used when no release date is stated in the model card. Apache-2.0 open multimodal checkpoint; Qwen4-Max is a separately hosted product. December 7 changes the MTP module while leaving main weights unchanged (card)."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 40,
+      "hidden_dim": 2048,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null,
+      "recurrence": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 16,
+      "num_kv_heads": 2,
+      "head_dim": 256,
+      "rope": {
+        "type": "mrope",
+        "base": 10000000,
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [
+        {
+          "name": "gated_deltanet",
+          "family": "linear_attention",
+          "num_query_heads": 16,
+          "num_kv_heads": 16,
+          "head_dim": 128,
+          "rope": "",
+          "notes": "32 value heads; conv kernel 4."
+        },
+        {
+          "name": "qwen_sparse_attention",
+          "family": "gqa",
+          "num_query_heads": 16,
+          "num_kv_heads": 2,
+          "head_dim": 256,
+          "rope": "",
+          "notes": "64 rotary dimensions; output gate sigmoid."
+        }
+      ],
+      "layer_pattern": "(3 Gated DeltaNet + 1 Qwen Sparse Attention) × 10.",
+      "sparse_attention": {
+        "kind": "qsa",
+        "selection": "512 micro-blocks / 2048 tokens; indexer has 4 Q heads and 1 shared K head.",
+        "top_k": 2048,
+        "indexer_heads": 4,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "4 (indexer key pooling)",
+        "training_recipe": "",
+        "notes": "indexer_budget=2048; indexer_compress_ratio=4."
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
+    },
+    "ffn": {
+      "ffn_type": "moe",
+      "dense_intermediate_size": null,
+      "moe": {
+        "num_experts": 256,
+        "num_active_experts": 8,
+        "shared_experts": 1,
+        "expert_intermediate_size": 512,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Config: router_aux_loss_coef=0.001"
+      },
+      "layer_partition": ""
+    },
+    "components": {
+      "activation": "SwiGLU (silu config; MoE)",
+      "normalization": "RMSNorm (`rms_norm_eps=1e-06`)",
+      "embedding_notes": "vocab_size=248320; tie_word_embeddings=False."
+    },
+    "residual_connections": {
+      "kind": "gated-residual",
+      "expansion_factor": 4,
+      "constraint": "[Unknown/Not Disclosed]",
+      "iterations": "[Unknown/Not Disclosed]",
+      "dynamic_parameterization": "[Unknown/Not Disclosed]",
+      "notes": "hc_count=4, hc_lowrank=256; the card names Gated Residual."
+    },
+    "auxiliary_modules": [
+      {
+        "name": "MTP module",
+        "purpose": "multi_token_prediction",
+        "architecture": "1 layer; 2B parameters; multi-step training.",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "Updated December 7 without changing main model weights."
+      }
+    ],
+    "memory_modules": [
+      {
+        "name": "N-gram embedding",
+        "kind": "ngram_embedding",
+        "params": "20B",
+        "layers": [
+          2
+        ],
+        "addressing": "Bigrams/trigrams (card); heads_per_ngram=8, ngram_size=3.",
+        "table_config": "ngram_vocab_size_base=10000000; ple_embed_dim=2048; split_ngram_parts=128; conv kernel=4.",
+        "storage": "[Unknown/Not Disclosed]",
+        "optimizer": "[Unknown/Not Disclosed]",
+        "notes": "Parameter accounting is separate from the 35B LM and 2B MTP. The card states no extra accelerator-memory overhead but does not disclose the exact storage implementation."
+      }
+    ],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "[Unknown/Not Disclosed]",
+    "objectives": {
+      "multi_token_prediction": {
+        "depth": "[Unknown/Not Disclosed]",
+        "loss_weight_schedule": "[Unknown/Not Disclosed]",
+        "shared_modules": "mtp_use_dedicated_embeddings=false"
+      },
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [
+        {
+          "name": "reasoning_effort=xhigh",
+          "trigger": "Pass reasoning_effort=\"xhigh\".",
+          "description": "Reasoning level xhigh.",
+          "kwargs": {
+            "reasoning_effort": "xhigh"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=high",
+          "trigger": "Default.",
+          "description": "Reasoning level high.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=low",
+          "trigger": "Pass reasoning_effort=\"low\".",
+          "description": "Reasoning level low.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=off",
+          "trigger": "Pass reasoning_effort=\"off\".",
+          "description": "Off disables thinking.",
+          "kwargs": {
+            "reasoning_effort": "off"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "preserved thinking",
+          "trigger": "preserve_thinking defaults to enabled (card).",
+          "description": "Retains reasoning across turns.",
+          "kwargs": {
+            "preserve_thinking": "true"
+          },
+          "sampling_recommended": {}
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "system_message_instruction",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "xhigh",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to xhigh.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to high.",
+            "is_default": true,
+            "notes": ""
+          },
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to low.",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "off",
+            "numeric_value": null,
+            "rendering": "Reasoning effort is set to off.",
+            "is_default": false,
+            "notes": ""
+          }
+        ],
+        "applies_when": "",
+        "invalid_value_behavior": "The reference encoder raises ValueError for unsupported values and conflicting enable_thinking/reasoning_effort settings.",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": ""
+      },
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": null,
+    "stability_notes": ""
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
+    ],
+    "optimizations": [
+      {
+        "id": "native-mtp",
+        "name": "Shipped Qwen4 MTP module",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Card: one physical MTP layer trained with multiple steps; updated December 7 without changing main weights. No activation algorithm/default is inferred from the module.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+            "locator": "Model Overview / MTP",
+            "quote": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP"
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "mtp",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "native-mtp"
+          ],
+          "notes": "",
+          "evidence": [
+            {
+              "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+              "locator": "Model Overview / MTP",
+              "quote": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP"
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Only source-documented inference guidance is asserted."
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Vision encoder and language backbone are shipped together in the conditional-generation checkpoint; projector shape comes from the config.",
+    "vision_encoder": {
+      "architecture": "qwen4_moe_vision",
+      "depth": 27,
+      "hidden_size": 1152,
+      "intermediate_size": 4304,
+      "num_heads": 16,
+      "patch_size": 16,
+      "in_channels": 3,
+      "output_dim": 2048,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "notes": "Config: "
+    },
+    "vision_token_anchors": {
+      "image_token_id": 248056,
+      "video_token_id": 248057,
+      "vision_start_token_id": 248053,
+      "vision_end_token_id": 248054
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The release-specific pretraining token count, learning-rate schedule and full post-training recipe are not disclosed in the registered sources.",
+    "The tokenizer reference distinguishes control-token IDs from ordinary text. The compatibility Jinja template can yield different IDs for the same formatted text; the reference encoder takes precedence."
+  ]
+}

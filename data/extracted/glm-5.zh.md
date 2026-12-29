@@ -2,7 +2,7 @@
 
 > English: [glm-5.md](./glm-5.md)
 
-*Schema 版本: 8*
+*Schema 版本: 10*
 
 _章节标题、字段名与样板文字译为中文；字段取值保留源材料原文（多为英文），以避免翻译引入偏差。术语解释见 [docs/glossary/](../../docs/glossary/)。_
 
@@ -22,10 +22,10 @@ _章节标题、字段名与样板文字译为中文；字段取值保留源材�
 
 - <https://huggingface.co/zai-org/GLM-5/raw/main/config.json>
 - <https://huggingface.co/zai-org/GLM-5/raw/main/tokenizer_config.json>
-- <https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja>
 - <https://huggingface.co/zai-org/GLM-5/raw/main/README.md>
 - <https://arxiv.org/pdf/2602.15763>
 - <https://z.ai/blog/glm-5>
+- <https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja>
 
 ## 架构
 
@@ -196,6 +196,120 @@ _说明：_ Wire format and parser names are inherited from GLM-4.7 (the reasoni
 _说明：_ A separate GLM-5-FP8 deployment sibling is POST-training quantized for single-node deployment — a different recipe from this INT4 QAT path.
 
 **稳定性 trick：** Muon Split (paper §2.1) — splitting the up-projection matrices per-head and orthogonalizing each independently keeps attention-logit scale stable during GLM-5 pre-training without QK-Clip (which the K2 family requires when using MuonClip on large transformers). Token-level clipping in the asynchronous Agentic RL $`[1-\epsilon_\ell, 1+\epsilon_h]`$ with full token masking outside the trust region (paper §3.3, §4.1.2) — explicitly described as a stability mechanism for long-horizon multi-step rollouts. Drop off-policy samples whose oldest rollout policy version lags the current by more than $`\tau`$. Deterministic top-k operator (torch.topk) in the DSA Indexer during RL — non-deterministic CUDA top-k implementations caused drastic RL degradation with sharp entropy drops within a few steps. Indexer parameters frozen by default during RL to prevent unstable indexer learning.
+
+## 推测解码：官方指导
+
+| | |
+|---|---|
+| 评估状态 | documented |
+| 模型是否默认开启 | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### mtp
+
+| | |
+|---|---|
+| 草稿权重来源 | in_checkpoint |
+| 草稿模型 | [Unknown/Not Disclosed] |
+| 配方 ID | mtp-rollouts |
+
+Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+**mtp-rollouts:** Parameter-shared MTP for rollout tail latency
+
+| | |
+|---|---|
+| 引擎算法 | [Unknown/Not Disclosed] |
+| 草稿 token 数 | [Unknown/Not Disclosed] |
+| token 计数参数 | [Unknown/Not Disclosed] |
+| 配方默认开启 | [Unknown/Not Disclosed] |
+| 引擎 | [Unknown/Not Disclosed] |
+| 适用条件 | small-batch RL rollout decoding |
+
+## 推理执行规则
+
+评估状态：documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Parameter-shared MTP for rollout tail latency (`mtp-rollouts`)
+
+| | |
+|---|---|
+| 类型 | speculative_decoding |
+| 阶段 | decode, speculative_decode |
+| 物理层 | — |
+| Cycle | — |
+| 操作 | speculative_draft |
+| Query 行 | current (current_step) |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+Conditions: small-batch RL rollout decoding
+
+The family report combines FP8 rollout inference and MTP. Physical MTP-module count and runtime speculative depth are distinct; no universal engine flags are inferred.
+
+**证据:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+### Separate long-prefix prefill and decode resources (`rollout-pd`)
+
+| | |
+|---|---|
+| 类型 | prefill_execution |
+| 阶段 | prefill, decode |
+| 物理层 | all physical layers |
+| Cycle | — |
+| 操作 | request_scheduling |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+Conditions: multi-turn agentic RL rollout serving
+
+**证据:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): By running prefills and decodes on dedicated resources, decodes remain stable and uninterrupted.
+
+### Keep a rollout on one DP rank for KV locality (`dp-cache-locality`)
+
+| | |
+|---|---|
+| 类型 | routing |
+| 阶段 | prefill, decode |
+| 物理层 | all physical layers |
+| Cycle | — |
+| 操作 | request_routing |
+| Query 行 | — |
+| 近似性 | [Unknown/Not Disclosed] |
+| 训练适配 | [Unknown/Not Disclosed] |
+| 来源范围 | family |
+| 实现状态 | reported_only |
+
+**prefix_kv:** reuse, read
+
+| | |
+|---|---|
+| 变体 | all (cached_prefix) |
+| Cycle | — |
+| 精度 | [Unknown/Not Disclosed] |
+| 存储位置 | [Unknown/Not Disclosed] |
+
+Conditions: data-parallel multi-turn rollout inference
+
+Report: rollout-ID consistent hashing with dynamic load rebalancing; avoids KV synchronization across DP ranks.
+
+**证据:**
+
+- [§4 DP-aware routing for acceleration](https://arxiv.org/pdf/2602.15763): All requests belonging to a given agent instance are routed to the same DP rank.
 
 ## 待解问题（open_questions）
 

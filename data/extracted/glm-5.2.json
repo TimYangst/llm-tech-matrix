@@ -1,5 +1,5 @@
 {
-  "schema_version": 8,
+  "schema_version": 10,
   "metadata": {
     "name": "GLM-5.2",
     "family": "GLM-5",
@@ -14,7 +14,12 @@
       "https://huggingface.co/zai-org/GLM-5.2/raw/main/README.md",
       "https://arxiv.org/pdf/2602.15763",
       "https://arxiv.org/pdf/2603.12201",
-      "https://z.ai/blog/glm-5.2"
+      "https://z.ai/blog/glm-5.2",
+      "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.2",
+      "https://recipes.vllm.ai/zai-org/GLM-5.2",
+      "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+      "https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+      "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json"
     ],
     "variant_policy": "Unlike GLM-5.1 (a post-training-only refresh whose config was byte-identical to GLM-5), **GLM-5.2 is an architecture change**: same `GlmMoeDsaForCausalLM` class and same 78L / 6144-hidden / 256-expert topology, but three substantive config deltas — IndexShare indexer sharing, a 5.2× larger position window (202,752 → 1,048,576), and rope_theta 1e6 → 8e6. Ships as bf16 + FP8 checkpoint pair, matching the GLM-5 / GLM-5.1 pattern. Runtime modes gain a **reasoning-effort axis**: `reasoning_effort` ∈ {high, max} (max default) alongside the existing `enable_thinking` and `clear_thinking` kwargs. Z.AI foregrounds the licence as a product decision — README highlight 'Pure Open: An MIT open-source license — no regional limits, technical access without borders', a pointed contrast with the custom licences Qwen attached to two of its three August checkpoints."
   },
@@ -24,7 +29,8 @@
       "hidden_dim": 6144,
       "context_window": 1048576,
       "context_window_notes": "**1,048,576 — a 5.2× jump from GLM-5 / GLM-5.1's 202,752**, and the headline claim of the release ('a solid 1M-token context that stably sustains long-horizon work'). `rope_theta` was raised 1,000,000 → 8,000,000 to support it. The vendor's framing is that the 1M window is *usable*, not merely declared: several reported benchmarks (FrontierSWE, PostTrainBench, SWE-Marathon) were run by third parties at 1M context with max effort. No YaRN or other scaling block is documented — the window is native.",
-      "context_extension": null
+      "context_extension": null,
+      "recurrence": null
     },
     "attention": {
       "variant": "MLA",
@@ -43,6 +49,8 @@
         "qk_rope_head_dim": 64,
         "v_head_dim": 256
       },
+      "variants": [],
+      "layer_pattern": "",
       "sparse_attention": {
         "kind": "dsa",
         "selection": "Top-k by lightning-indexer score (DeepSeek-V3.2-Exp mechanism), but **only 21 of 78 layers compute their own selection**. Layers are partitioned into `Full` layers that run their own indexer and `Shared` layers that reuse the nearest preceding Full layer's top-k indices — the technique the model card calls **IndexShare** and its paper calls **IndexCache** (arXiv 2603.12201). config.indexer_types is the per-layer assignment: 21 `full` / 57 `shared`. Layers 0-2 (the dense-FFN layers) are Full; from layer 3 the pattern is period-4 with a Full layer every fourth (`index_topk_freq=4`, `index_skip_topk_offset=3`).",
@@ -50,10 +58,9 @@
         "indexer_heads": 32,
         "indexer_head_dim": 128,
         "kv_compression_ratio": "[Unknown/Not Disclosed]",
-        "training_recipe": "The IndexShare paper offers two routes and GLM-5.2 ships the **training-aware** one: a multi-layer distillation loss trains each retained indexer against the *averaged* attention distributions of all the layers it serves, which the paper shows lets even a simple uniform interleaved pattern match full-indexer accuracy. (The training-free alternative — a greedy search that picks which layers keep indexers by directly minimizing LM loss on a calibration set, no weight updates — is what the paper recommends when retraining is not an option.) The underlying DSA indexer itself is inherited from GLM-5's Continued Pre-Training recipe.",
+        "training_recipe": "The paper offers training-aware distillation and training-free layer selection. Z.AI does not disclose which route produced this release; a regular layer pattern is not proof of the training route.",
         "notes": "**The motivation is that DSA's indexer is the residual $`O(L^2)`$ cost.** DSA reduces core attention from $`O(L^2)`$ to $`O(Lk)`$, but the lightning indexer still runs independently at every layer at $`O(L^2)`$ — even though consecutive layers' top-k selections are highly similar. IndexShare exploits exactly that redundancy. Reported effect: **2.9× fewer per-token FLOPs at 1M context** (model card); the paper measures 75% of indexer computation removed with negligible quality loss on a 30B DSA model (1.82× prefill / 1.48× decode speedup), and ~1.2× end-to-end on production-scale GLM-5 at 50% removal. `index_share_for_mtp_iteration=true` extends the reuse into the MTP module's speculative-decoding iterations. **Cross-vendor note:** this is the same technique Qwen's Qwen3.8-Flash-Next report benchmarks against by name (cited there as 'training-aware IndexShare (Bai et al., 2026)') before choosing within-layer micro-block compression instead — Qwen's argument being that cross-layer index sharing is weakened in hybrid stacks where full-attention layers are separated by linear-attention layers. GLM-5.2 is a pure-MLA stack, where the cross-layer similarity IndexShare depends on is strongest. See [qsa](../../docs/glossary/qsa.md) for the other side of that argument."
       },
-      "notes": "One config key changed meaning rather than value: top-level `head_dim` went 64 → 192. GLM-5.1 reported the RoPE head dim there while GLM-5.2 reports the NoPE head dim; `qk_head_dim` (256), `qk_nope_head_dim` (192) and `qk_rope_head_dim` (64) are all unchanged, so the attention geometry is identical and this is a config-representation change, not an architecture change.",
       "cross_layer_sharing": [
         {
           "kind": "indexshare",
@@ -63,10 +70,11 @@
           "source_layers": "21 Full layers (config.indexer_types='full'): layers 0-2, then every fourth layer from layer 3 (index_topk_freq=4, index_skip_topk_offset=3)",
           "consumer_layers": "57 Shared layers (config.indexer_types='shared'), each reusing the nearest preceding Full layer's top-k indices",
           "effect": "2.9× fewer per-token FLOPs at 1M context (model card). Paper: 75% of indexer computation removed with negligible quality loss on a 30B DSA model (1.82× prefill / 1.48× decode), ~1.2× end-to-end on production-scale GLM-5 at 50% removal.",
-          "training_recipe": "Training-aware route of IndexShare/IndexCache (arXiv 2603.12201): a multi-layer distillation loss trains each retained indexer against the averaged attention distributions of all the layers it serves. Inferred from the fixed period-4 pattern; Z.AI does not state which variant shipped.",
+          "training_recipe": "[Unknown/Not Disclosed]",
           "notes": "Only indexer selections are shared — main KV stays per-layer. index_share_for_mtp_iteration=true extends the reuse into MTP speculative-decoding iterations."
         }
-      ]
+      ],
+      "notes": "One config key changed meaning rather than value: top-level `head_dim` went 64 → 192. GLM-5.1 reported the RoPE head dim there while GLM-5.2 reports the NoPE head dim; `qk_head_dim` (256), `qk_nope_head_dim` (192) and `qk_rope_head_dim` (64) are all unchanged, so the attention geometry is identical and this is a config-representation change, not an architecture change."
     },
     "ffn": {
       "ffn_type": "hybrid",
@@ -97,6 +105,7 @@
         "notes": "README: 'We also improve GLM-5.2's MTP layer for speculative decoding, increasing the acceptance length by up to 20%.' The training change behind that number is not described. Separately, `index_share_for_mtp_iteration=true` lets the MTP iterations reuse the backbone's IndexShare selections rather than recomputing them — the same index-reuse trick Qwen3.8-Flash-Next later credits to GLM."
       }
     ],
+    "memory_modules": [],
     "parallelism_notes": "[Unknown/Not Disclosed] for GLM-5.2 specifically; the GLM-5 technical report (arXiv 2602.15763) covers the family's training infrastructure and GLM-5.2 does not restate or amend it."
   },
   "training": {
@@ -157,14 +166,6 @@
           "sampling_recommended": {}
         }
       ],
-      "tool_call_protocol": {
-        "format": "xml-like",
-        "start_token": "<tool_call>",
-        "end_token": "</tool_call>",
-        "arguments_schema": "Inherited from the GLM-4.7 / GLM-5 line — per-arg `<arg_key>` / `<arg_value>` blocks inside a `<tool_call>` wrapper, with tool schemas declared as JSON in a `<tools>` system block. GLM-5.1's `tool_reference` content type for MCP-style lazy tool loading carries over.",
-        "parser_flags": {},
-        "notes": "The README links per-framework cookbooks (SGLang, vLLM, Transformers, KTransformers, Unsloth, plus Ascend NPU guidance) rather than printing parser flags, so parser_flags is left empty rather than carried over from the GLM-5 record."
-      },
       "reasoning_effort": {
         "api_parameter": "reasoning_effort",
         "delivery": "prompt_prefix",
@@ -190,14 +191,279 @@
         "invalid_value_behavior": "Strict two-way branch: anything other than exactly 'high' silently falls back to 'max' (no error).",
         "training_method": "[Unknown/Not Disclosed]",
         "notes": "First GLM with an effort axis; GLM-5 / GLM-5.1 had none."
+      },
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "<tool_call>",
+        "end_token": "</tool_call>",
+        "arguments_schema": "Inherited from the GLM-4.7 / GLM-5 line — per-arg `<arg_key>` / `<arg_value>` blocks inside a `<tool_call>` wrapper, with tool schemas declared as JSON in a `<tools>` system block. GLM-5.1's `tool_reference` content type for MCP-style lazy tool loading carries over.",
+        "parser_flags": {},
+        "notes": "The README links per-framework cookbooks (SGLang, vLLM, Transformers, KTransformers, Unsloth, plus Ascend NPU guidance) rather than printing parser flags, so parser_flags is left empty rather than carried over from the GLM-5 record."
       }
     },
     "advanced": {
-      "self_distillation": "IndexShare's training-aware route is a distillation *within* the model: each retained indexer is trained against the averaged attention distributions of the layers it serves. This is a second-order version of the self-distillation DSA already used (indexer trained by KL against the model's own attention) — here the target is an average over several layers rather than one.",
+      "self_distillation": "[Unknown/Not Disclosed]",
       "mixed_precision": "[Unknown/Not Disclosed] for training. The released checkpoint is bf16 (`dtype: bfloat16`) with an FP8 sibling (`GLM-5.2-FP8`); `moe_router_dtype='float32'` pins the router to fp32 at inference."
     },
     "quantization": null,
     "stability_notes": "`moe_router_dtype='float32'` is new in 5.2 and is the only numerical guard visible in the config diff. The GLM-5 family report's stability measures (deterministic `torch.topk` in the DSA indexer for RL stability, Muon Split obviating QK-Clip) are not restated for 5.2."
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+      "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json",
+      "https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py"
+    ],
+    "optimizations": [
+      {
+        "id": "indexshare",
+        "name": "Reuse Full-layer Top-K in Shared layers",
+        "kind": "index_reuse",
+        "phases": [
+          "prefill",
+          "decode"
+        ],
+        "layers": [
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          39,
+          40,
+          41,
+          43,
+          44,
+          45,
+          47,
+          48,
+          49,
+          51,
+          52,
+          53,
+          55,
+          56,
+          57,
+          59,
+          60,
+          61,
+          63,
+          64,
+          65,
+          67,
+          68,
+          69,
+          71,
+          72,
+          73,
+          75,
+          76,
+          77
+        ],
+        "cycle": null,
+        "operations": [
+          "indexer"
+        ],
+        "query_rows": {
+          "selector": "none",
+          "max_tokens": null,
+          "compression_ratio": null,
+          "position_basis": "current_step",
+          "notes": ""
+        },
+        "states": [
+          {
+            "name": "topk_indices",
+            "actions": [
+              "reuse",
+              "read"
+            ],
+            "rows": {
+              "selector": "current",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "current_step",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          },
+          {
+            "name": "main_kv",
+            "actions": [
+              "write",
+              "read"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "prompt",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": "Main KV stays layer-local; only selections are reused."
+          }
+        ],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "release",
+        "implementation_status": "code_verified",
+        "engine": "transformers",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "Vendor card: 2.9× reduction in per-token FLOPs at 1M context.",
+        "notes": "Config-derived counts: 21 Full indexers and 57 Shared layers. Shared layers still execute main attention queries; this is not encoder-only prefill.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json",
+            "locator": "indexer_types / index_topk_freq",
+            "quote": "\"index_topk_freq\": 4"
+          },
+          {
+            "source": "https://raw.githubusercontent.com/huggingface/transformers/312d00aad03056da5ae56c1302b5db594b92e711/src/transformers/models/glm_moe_dsa/modeling_glm_moe_dsa.py",
+            "locator": "GlmMoeDsaAttention.__init__ / forward",
+            "quote": "self.indexer = None if self.skip_topk else GlmMoeDsaIndexer(config, layer_idx)"
+          },
+          {
+            "source": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+            "locator": "Improved Architecture",
+            "quote": "IndexShare ... reuses the same indexer across every four sparse attention layers"
+          }
+        ]
+      },
+      {
+        "id": "mtp-indexshare",
+        "name": "Share index selections across MTP iterations",
+        "kind": "index_reuse",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "indexer"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "release",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Config declares MTP index sharing. The exact engine activation and iteration schedule are not established by the config flag alone.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/config.json",
+            "locator": "index_share_for_mtp_iteration",
+            "quote": "\"index_share_for_mtp_iteration\": true"
+          }
+        ]
+      },
+      {
+        "id": "mtp-acceptance",
+        "name": "Improved MTP speculative decoding",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "release",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "Vendor card: acceptance length improved by up to 20%; not an independently reproduced measurement.",
+        "notes": "",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+            "locator": "Model highlights",
+            "quote": "We also improve GLM-5.2’s MTP layer for speculative decoding, increasing the acceptance length by up to 20%"
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "mtp",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "mtp-acceptance"
+          ],
+          "notes": "Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.",
+          "evidence": [
+            {
+              "source": "https://huggingface.co/zai-org/GLM-5.2/raw/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+              "locator": "Model highlights",
+              "quote": "We also improve GLM-5.2’s MTP layer for speculative decoding, increasing the acceptance length by up to 20%"
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap."
   },
   "multimodal": null,
   "inferred_fields": [],

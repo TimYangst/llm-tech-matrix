@@ -51,6 +51,6 @@ never becomes an inferred architecture. Closed service claims belong to the rele
 service's declared scope, with undisclosed internals left unknown.
 
 The [schema specification](./schema.md) is the field contract. The independent version
-and [changelog](../conventions.md#media-schema-changelog) leave model schema v8 and
+and [changelog](../conventions.md#media-schema-changelog) leave model schema v10 and
 engine schema v3 unchanged. Media records are excluded from existing model/engine
 synthesis joins; the media index consumes only media JSON.

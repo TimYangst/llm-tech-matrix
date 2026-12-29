@@ -1,0 +1,115 @@
+{
+  "slug": "qwen4-35b-a3b",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "Qwen/Qwen4-35B-A3B README.md, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "size_bytes": 16181,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "Qwen/Qwen4-35B-A3B config.json, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "size_bytes": 3831,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "Qwen/Qwen4-35B-A3B tokenizer_config.json, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+      "size_bytes": 7334,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "processor_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/processor_config.json",
+      "archive_url": null,
+      "filename": "processor_config.json",
+      "description": "Qwen/Qwen4-35B-A3B processor_config.json, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+      "size_bytes": 132,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/generation_config.json",
+      "archive_url": null,
+      "filename": "generation_config.json",
+      "description": "Qwen/Qwen4-35B-A3B generation_config.json, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+      "size_bytes": 201,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "Qwen/Qwen4-35B-A3B LICENSE, pinned at c93e56b88723044caa5fb44d752795e41f7a0cc8; inspected 2026-12-29",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size_bytes": 11544,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "README-tokenizer_md",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README-tokenizer.md",
+      "archive_url": null,
+      "filename": "README-tokenizer.md",
+      "description": "Official README-tokenizer.md, pinned to c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "2470b1f6cfb53ba6315270c97cf290e8cd5458a491cc5cd5a47c64709428df75",
+      "size_bytes": 7431,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "encoding_qwen4_py",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/encoding_qwen4.py",
+      "archive_url": null,
+      "filename": "encoding_qwen4.py",
+      "description": "Official encoding_qwen4.py, pinned to c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+      "size_bytes": 32745,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer-compat-chat_template_jinja",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/tokenizer-compat/chat_template.jinja",
+      "archive_url": null,
+      "filename": "tokenizer-compat-chat_template.jinja",
+      "description": "Official tokenizer-compat/chat_template.jinja, pinned to c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0",
+      "size_bytes": 11897,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "ee450978aae1204461c92447c7b3d6066cfa7b3f3a82fe2b4bb93c6ea5883bfb",
+      "size_bytes": 6981,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}

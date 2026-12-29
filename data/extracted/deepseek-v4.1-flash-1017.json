@@ -1,5 +1,5 @@
 {
-  "schema_version": 8,
+  "schema_version": 10,
   "metadata": {
     "name": "DeepSeek-V4.1-Flash-1017",
     "family": "DeepSeek",
@@ -38,7 +38,8 @@
         "factor": 16.0,
         "original_max": 65536,
         "notes": "Config-declared YaRN; this does not establish a current-checkpoint pre-training curriculum."
-      }
+      },
+      "recurrence": null
     },
     "attention": {
       "variant": "hybrid",
@@ -119,9 +120,9 @@
           "consumer_layers": [
             20
           ],
-          "effect": "[Unknown/Not Disclosed]",
+          "effect": "Family report: full-prompt computation is limited to the 20-layer encoder plus global-KV projection; decoder forward/replay is limited to the last 128 prompt tokens. This is a reported recipe, not a measured saving for this dated checkpoint.",
           "training_recipe": "",
-          "notes": "Linked family report: decoder global KV is projected from final encoder output; under CSA2, Full layer 20 materializes it for decoder reuse. The minimal current reference runs the full stack and does not implement the optimized encoder-only prefill schedule."
+          "notes": "Linked family report: decoder global KV is projected from final encoder output; under CSA2, Full layer 20 materializes it for decoder reuse. The minimal current reference runs the full stack and does not implement the optimized encoder-only prefill schedule. Query-tail execution and approximate SWA replay are detailed in inference.optimizations; full-context global KV remains available."
         },
         {
           "kind": "csa2",
@@ -215,7 +216,7 @@
         "notes": "Forward-pass memory, separate from the DSpark draft. This entry does not import September optimizer or learning-rate claims."
       }
     ],
-    "parallelism_notes": "Only inference topology is documented here; current-checkpoint training parallelism is undisclosed. Reference inference supports tensor-parallel torchrun and checkpoint conversion."
+    "parallelism_notes": "Only inference topology is documented here; current-checkpoint training parallelism is undisclosed. Reference inference supports tensor-parallel torchrun and checkpoint conversion. See inference.optimizations for row selection and prefix-cache replay policy."
   },
   "training": {
     "optimizer": "[Unknown/Not Disclosed]",
@@ -345,6 +346,533 @@
       "notes": "Current config uses quant_method=fp8 together with expert_dtype=fp4. The dated checkpoint does not disclose a new quantization training recipe."
     },
     "stability_notes": "Current config/reference Expert clamps SwiGLU activations at 10. The update does not disclose loss-spike handling or a full training-stability recipe."
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf"
+    ],
+    "optimizations": [
+      {
+        "id": "encoder-prefill",
+        "name": "Full-length encoder prefill",
+        "kind": "prefill_execution",
+        "phases": [
+          "prefill"
+        ],
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "cycle": null,
+        "operations": [
+          "backbone"
+        ],
+        "query_rows": {
+          "selector": "all",
+          "max_tokens": null,
+          "compression_ratio": null,
+          "position_basis": "prompt",
+          "notes": ""
+        },
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [
+          "full prompt prefill without prefix-cache reuse"
+        ],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "Family report: 8B active per prompt token versus 16B per generated token.",
+        "notes": "Zero-indexed layers 0–19. Global KV projection and decoder-tail replay remain separate work.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "§2.2 Causal Encoder-Decoder",
+            "quote": "This design allows CED to compute only the first half of the layers during the prefill phase, acquiring the upper-layer global KV cache with minimal computational cost."
+          }
+        ]
+      },
+      {
+        "id": "decoder-global-kv",
+        "name": "Project decoder global KV from encoder output",
+        "kind": "prefill_execution",
+        "phases": [
+          "prefill"
+        ],
+        "layers": [
+          20
+        ],
+        "cycle": null,
+        "operations": [
+          "kv_projection"
+        ],
+        "query_rows": null,
+        "states": [
+          {
+            "name": "decoder_global_kv",
+            "actions": [
+              "project",
+              "write"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "prompt",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": "The complete causally visible encoder-output context remains available; CSA2 Full layer 20 materializes the shared decoder bank."
+          }
+        ],
+        "requires": [
+          "encoder-prefill"
+        ],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "§2.2 / §2.3.2",
+            "quote": "For the upper half layers (i.e., the decoder, l > L/2), the KV entries are not derived from their respective hidden states."
+          }
+        ]
+      },
+      {
+        "id": "decoder-bounded-replay",
+        "name": "Decoder SWA bounded replay",
+        "kind": "bounded_replay",
+        "phases": [
+          "prefill"
+        ],
+        "layers": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "cycle": null,
+        "operations": [
+          "attention",
+          "indexer",
+          "ffn",
+          "state_reconstruction"
+        ],
+        "query_rows": {
+          "selector": "tail",
+          "max_tokens": 128,
+          "compression_ratio": null,
+          "position_basis": "prompt",
+          "notes": "Also bounds Full/Reindex indexer query rows; Reuse layers perform no indexer scoring. This does not cap global KV or the sparse top-k budget."
+        },
+        "states": [
+          {
+            "name": "decoder_global_kv",
+            "actions": [
+              "read",
+              "reuse"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "prompt",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          },
+          {
+            "name": "decoder_swa_kv",
+            "actions": [
+              "write",
+              "read"
+            ],
+            "rows": {
+              "selector": "window",
+              "max_tokens": 128,
+              "compression_ratio": null,
+              "position_basis": "replay_segment",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": "Local keys cannot precede the replay start. Used for decoding, not persisted as prefix-cache state."
+          }
+        ],
+        "requires": [
+          "decoder-global-kv"
+        ],
+        "approximation": "approximate",
+        "training_adaptation": true,
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "The report explicitly says reconstructed decoder SWA is not mathematically equivalent to a full decoder forward; it simulates the same replay during post-training.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "§3.2.2 Decoder SWA Bounded Replay",
+            "quote": "At every prefill, we replay the last nwin tokens of the prompt, feed their encoder outputs through the decoder layers under the same SWA truncation."
+          }
+        ]
+      },
+      {
+        "id": "encoder-cache-replay",
+        "name": "Reconstruct missing encoder SWA after a prefix-cache hit",
+        "kind": "bounded_replay",
+        "phases": [
+          "prefix_cache_replay"
+        ],
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "cycle": null,
+        "operations": [
+          "state_reconstruction"
+        ],
+        "query_rows": null,
+        "states": [
+          {
+            "name": "replayed_prefix_swa",
+            "actions": [
+              "recompute"
+            ],
+            "rows": {
+              "selector": "tail",
+              "max_tokens": 128,
+              "compression_ratio": null,
+              "position_basis": "cached_prefix",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          },
+          {
+            "name": "cached_global_kv",
+            "actions": [
+              "read",
+              "reuse"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "cached_prefix",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": "Replayed prefix global KV is not recomputed or overwritten."
+          },
+          {
+            "name": "suffix_global_and_swa_kv",
+            "actions": [
+              "write"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "uncached_suffix",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          }
+        ],
+        "requires": [],
+        "approximation": "approximate",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [
+          "prefix-cache hit with missing encoder SWA KV"
+        ],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Query work is the replay tail plus an arbitrary-length uncached suffix, so query_rows is not falsely capped at 128. Cache values can depend on the hit boundary.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "§3.2.2 Encoder SWA Bounded Replay",
+            "quote": "When the encoder SWA KV is missing, we replay the last nwin tokens of the cached prefix and process them together with the uncached suffix."
+          }
+        ]
+      },
+      {
+        "id": "csa2-index-reuse",
+        "name": "Skip indexer work in CSA2 Reuse layers",
+        "kind": "index_reuse",
+        "phases": [
+          "prefill",
+          "decode"
+        ],
+        "layers": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          37,
+          38,
+          39
+        ],
+        "cycle": null,
+        "operations": [
+          "indexer"
+        ],
+        "query_rows": {
+          "selector": "none",
+          "max_tokens": null,
+          "compression_ratio": null,
+          "position_basis": "current_step",
+          "notes": ""
+        },
+        "states": [
+          {
+            "name": "main_kv",
+            "actions": [
+              "reuse",
+              "read"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "prompt",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          },
+          {
+            "name": "topk_indices",
+            "actions": [
+              "reuse",
+              "read"
+            ],
+            "rows": {
+              "selector": "current",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "current_step",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          }
+        ],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Only indexer-Q projection/scoring is skipped here; each layer still computes its own attention query and layer-local SWA KV.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "§2.3.2 Reuse Mode",
+            "quote": "Both main KV entries and Top-K indices are shared with the previous layer."
+          }
+        ]
+      },
+      {
+        "id": "dspark-draft",
+        "name": "Released DSpark drafter",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [],
+        "flags": {},
+        "speculative_algorithm": "DSpark",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Family-reported DSpark draft. Three draft blocks and dspark_block_size=5 are architecture/config facts, not a universal engine draft-token setting. No default-on runtime instruction is inferred from shipped weights.",
+        "evidence": [
+          {
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+            "locator": "DSpark draft training / backbone pretraining",
+            "quote": "We omit the MTP module during backbone pre-training and use DSpark"
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "dspark",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "dspark-draft"
+          ],
+          "notes": "DSpark replaces a backbone MTP objective in this family; release-specific runtime activation still requires engine instructions.",
+          "evidence": [
+            {
+              "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/dba1be0a40aa45a94ad051997016db3960a90277/DeepSeek_V41_Tech_Report.pdf",
+              "locator": "DSpark draft training / backbone pretraining",
+              "quote": "We omit the MTP module during backbone pre-training and use DSpark"
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap."
   },
   "multimodal": {
     "modalities": [

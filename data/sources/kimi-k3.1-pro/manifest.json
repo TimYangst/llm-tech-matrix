@@ -1,0 +1,104 @@
+{
+  "slug": "kimi-k3.1-pro",
+  "assets": [
+    {
+      "name": "readme",
+      "kind": "model_card",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
+      "archive_url": null,
+      "filename": "README.md",
+      "description": "moonshotai/Kimi-K3.1-Pro README.md, pinned at c51ef0766d2cef8b78c972f97710245f9866c939; inspected 2026-12-29",
+      "sha256": "5daa13793292c65cf198b2f4997c69a21378a1688c40c8b3dbdf48a27dd15085",
+      "size_bytes": 47653,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/config.json",
+      "archive_url": null,
+      "filename": "config.json",
+      "description": "moonshotai/Kimi-K3.1-Pro config.json, pinned at c51ef0766d2cef8b78c972f97710245f9866c939; inspected 2026-12-29",
+      "sha256": "d95037631e3f23bf527a9f476f25209b231b46853a84877b9c56d5672b8d1202",
+      "size_bytes": 7303,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "tokenizer_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/tokenizer_config.json",
+      "archive_url": null,
+      "filename": "tokenizer_config.json",
+      "description": "moonshotai/Kimi-K3.1-Pro tokenizer_config.json, pinned at c51ef0766d2cef8b78c972f97710245f9866c939; inspected 2026-12-29",
+      "sha256": "9fc322181b8ec44236e148916aea4b6c2467b66ded7bfaff0efe623ad750b852",
+      "size_bytes": 3448,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "generation_config",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/generation_config.json",
+      "archive_url": null,
+      "filename": "generation_config.json",
+      "description": "moonshotai/Kimi-K3.1-Pro generation_config.json, pinned at c51ef0766d2cef8b78c972f97710245f9866c939; inspected 2026-12-29",
+      "sha256": "c6648c25e9705af7fba8847e243840d21b5cc63ddeb6297f750a7ddbb6a02836",
+      "size_bytes": 53,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "license",
+      "kind": "repo_file",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/LICENSE",
+      "archive_url": null,
+      "filename": "LICENSE",
+      "description": "moonshotai/Kimi-K3.1-Pro LICENSE, pinned at c51ef0766d2cef8b78c972f97710245f9866c939; inspected 2026-12-29",
+      "sha256": "da05c356f773d22a0e1c6de390f280304d7cee6eb56fa161aa789d30dedba63b",
+      "size_bytes": 3077,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "blog",
+      "kind": "blog_html",
+      "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "archive_url": null,
+      "filename": "blog.html",
+      "description": "Official release blog; mutable snapshot inspected 2026-12-29",
+      "sha256": "7a85b36ed94e666c90ea30873a8ad2d6d3fdcc9ac0aa178229d2a0a54aebbf24",
+      "size_bytes": 428599,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "release_metadata",
+      "kind": "other",
+      "url": "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+      "archive_url": null,
+      "filename": "model-api.json",
+      "description": "Mutable public release metadata snapshot inspected 2026-12-29; file revision pinned by the other assets",
+      "sha256": "3098e49fc80018bb71b70cfbeef377a1535073d647977b304dcca9db655e576a",
+      "size_bytes": 9457,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "speculative_sglang",
+      "kind": "other",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro.md",
+      "archive_url": null,
+      "filename": "speculative_sglang.md",
+      "description": "Public engine recipe linked by the vendor model card; mutable snapshot inspected 2026-12-29",
+      "sha256": "e32dba92a1f413a031c27f521de76ccd411a2b3e7c33389d7820ba360efc1cfc",
+      "size_bytes": 25281,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "speculative_vllm",
+      "kind": "other",
+      "url": "https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md",
+      "archive_url": null,
+      "filename": "speculative_vllm.md",
+      "description": "Public engine recipe linked by the vendor model card; mutable snapshot inspected 2026-12-29",
+      "sha256": "aa35318f206341fab827b46053ee0ff87ffd04c2db877939b7c4f282677841bb",
+      "size_bytes": 28043,
+      "fetched_at": "2026-12-29"
+    }
+  ]
+}

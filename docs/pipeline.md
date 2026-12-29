@@ -68,7 +68,7 @@ Synthesis reads canonical JSON without fetching sources or rerunning extraction.
 Implemented generators are:
 
 - `synthesis.index`: model index, technique matrix, coverage report, engine support
-  matrix/adoption report, and generated bilingual glossary engine sections.
+  matrix/adoption report, bilingual inference execution/speculative guidance, and generated bilingual glossary engine sections.
 - `synthesis.media`: independent bilingual media index.
 - `synthesis.hardware`: independent bilingual hardware index; no composite performance ranking.
 
@@ -97,3 +97,8 @@ the latter checks controlled vocabulary and generated report freshness.
 [Development checks](development.md#what-ci-runs-on-every-pull-request) also cover
 formatting and media/hardware regression tests. Each track can iterate independently when
 its records and generated outputs satisfy these contracts.
+
+Inference and speculative guidance are canonical model data: sourcing records immutable
+files or explicitly mutable recipe snapshots; extraction records each claim's source
+and scope; synthesis never fetches code or turns prose into execution rules. The query
+CLI is `uv run python -m llm_tech_matrix.synthesis.inference`; use `--phase prefill --query-rows tail` for execution or `--speculative-method dspark` for draft options.

@@ -77,6 +77,72 @@
       "sha256": "cc0004aa6f3773f44bd8c04eaa1a4b6d8f1fefd8c2233588066f391c1b41352f",
       "size_bytes": 604,
       "fetched_at": "2026-08-27"
+    },
+    {
+      "name": "full_size_sibling_card",
+      "kind": "model_card",
+      "url": "https://huggingface.co/zai-org/GLM-5.3/raw/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md",
+      "archive_url": null,
+      "filename": "full-size-sibling-README.md",
+      "description": "Pinned full-size GLM-5.3 card resolves the previous no-sibling question",
+      "sha256": "ed1c0a4563c437a32f8953d637a1db9bd831de1b24bd3062a5ace9e04340b1cf",
+      "size_bytes": 14209,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "sglang_recipe_snapshot",
+      "kind": "other",
+      "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash",
+      "archive_url": null,
+      "filename": "sglang_recipe_snapshot.html",
+      "description": "Public engine recipe; mutable snapshot inspected 2026-12-29",
+      "sha256": "e0a9def29ac923b6bcec52028136206aa5d7ca6c2bc93709febc3c78841f1196",
+      "size_bytes": 1055301,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "vllm_recipe_snapshot",
+      "kind": "other",
+      "url": "https://recipes.vllm.ai/zai-org/GLM-5.3-Flash",
+      "archive_url": null,
+      "filename": "vllm_recipe_snapshot.html",
+      "description": "Public engine recipe; mutable snapshot inspected 2026-12-29",
+      "sha256": "d75ba8d9f2f2e9aa2bbdac358b2b6eb7d00da51d2f83a4a1aca1fe86db56f32e",
+      "size_bytes": 529923,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference_config",
+      "kind": "hf_config",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
+      "archive_url": null,
+      "filename": "inference-config.json",
+      "description": "Pinned current source for inference-policy inspection; historical hashes retained",
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+      "size_bytes": 69416,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "inference_README",
+      "kind": "model_card",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/README.md",
+      "archive_url": null,
+      "filename": "inference-README.md",
+      "description": "Pinned current source for inference-policy inspection; historical hashes retained",
+      "sha256": "e6c5d41400e28f5a89418a0d15b09b9c113314a7553d40d7d4a8a72fcdb87d02",
+      "size_bytes": 8027,
+      "fetched_at": "2026-12-29"
+    },
+    {
+      "name": "sglang_recipe_markdown",
+      "kind": "other",
+      "url": "https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md",
+      "archive_url": null,
+      "filename": "sglang-recipe.md",
+      "description": "Engine recipe snapshot inspected 2026-12-29",
+      "sha256": "6cbc1080c53c285a0e70a6d9c91ed0eea96527df71809fdebcbbeeca486f8e1a",
+      "size_bytes": 45933,
+      "fetched_at": "2026-12-29"
     }
   ]
 }

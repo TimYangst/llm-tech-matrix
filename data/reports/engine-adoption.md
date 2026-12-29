@@ -25,10 +25,21 @@ snapshot's release month minus the model's release month.
 
 | Model | Released | `sglang-v0.5.19` | `vllm-v0.29.0` | `megatron-bridge-v0.6.0` | `megatron-lm-core_v0.19.0` | `veomni-v0.1.12` | `verl-v0.9.0` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`deepseek-v4.1-flash-1214`](../extracted/deepseek-v4.1-flash-1214.md) | 2026-12 | — | — | — | — | — | — |
+| [`glm-5.4`](../extracted/glm-5.4.md) | 2026-12 | — | — | — | — | — | — |
+| [`nemochonk-flash-422b-a24b-preview`](../extracted/nemochonk-flash-422b-a24b-preview.md) | 2026-12 | — | — | — | — | — | — |
+| [`nemochonk-nano-95b-a7b-preview`](../extracted/nemochonk-nano-95b-a7b-preview.md) | 2026-12 | — | — | — | — | — | — |
+| [`nemotron-labs-cascade-3-30b-a3b`](../extracted/nemotron-labs-cascade-3-30b-a3b.md) | 2026-12 | — | — | — | — | — | — |
+| [`qwen4-35b-a3b`](../extracted/qwen4-35b-a3b.md) | 2026-12 | — | — | — | — | — | — |
+| [`kimi-k3.1-pro`](../extracted/kimi-k3.1-pro.md) | 2026-11 | — | — | — | — | — | — |
 | [`deepseek-v4.1-flash-1017`](../extracted/deepseek-v4.1-flash-1017.md) | 2026-10 | — | — | — | — | — | — |
+| [`minimax-m3.1-flash`](../extracted/minimax-m3.1-flash.md) | 2026-10 | — | — | — | — | — | — |
 | [`deepseek-v4.1-flash`](../extracted/deepseek-v4.1-flash.md) | 2026-09 | · same month | · same month | · model newer | ↪ `megatron-bridge-v0.6.0` | · same month | · model newer |
+| [`mimo-v2.6-flash-mopd`](../extracted/mimo-v2.6-flash-mopd.md) | 2026-09 | — | — | — | — | — | — |
+| [`mistral-large-4-1t-a52b`](../extracted/mistral-large-4-1t-a52b.md) | 2026-09 | — | — | — | — | — | — |
 | [`deepseek-v4-flash-vision-exp`](../extracted/deepseek-v4-flash-vision-exp.md) | 2026-08 | — | — | — | — | — | — |
 | [`deepseek-v4-pro-0813`](../extracted/deepseek-v4-pro-0813.md) | 2026-08 | — | — | — | — | — | — |
+| [`glm-5.3`](../extracted/glm-5.3.md) | 2026-08 | — | — | — | — | — | — |
 | [`glm-5.3-flash`](../extracted/glm-5.3-flash.md) | 2026-08 | ✗ missing at +1 mo | ✗ missing at +1 mo | · same month | ↪ `megatron-bridge-v0.6.0` | ✗ missing at +1 mo | · same month |
 | [`qwen3.8-2.4t-a95b`](../extracted/qwen3.8-2.4t-a95b.md) | 2026-08 | 🆕 added, +1 mo | ✅ ≤ +1 mo | ✅ ≤ +0 mo | ↪ `megatron-bridge-v0.6.0` | ✅ ≤ +1 mo | ✅ ≤ +0 mo |
 | [`qwen3.8-27b`](../extracted/qwen3.8-27b.md) | 2026-08 | 🆕 added, +1 mo | ✅ ≤ +1 mo | ✅ ≤ +0 mo | ↪ `megatron-bridge-v0.6.0` | ✅ ≤ +1 mo | ✅ ≤ +0 mo |

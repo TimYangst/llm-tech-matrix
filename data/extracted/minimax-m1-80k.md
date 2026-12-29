@@ -2,7 +2,7 @@
 
 > 中文版：[minimax-m1-80k.zh.md](./minimax-m1-80k.zh.md)
 
-*Schema version: 8*
+*Schema version: 10*
 
 ## Overview
 

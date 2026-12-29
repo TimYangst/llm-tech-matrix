@@ -1,0 +1,309 @@
+{
+  "schema_version": 10,
+  "metadata": {
+    "name": "MiniMax-M3.1-Flash",
+    "family": "MiniMax",
+    "release_date": "2026-10",
+    "openness": "open_weights",
+    "params_total": "~428B",
+    "params_active": "23B",
+    "sources": [
+      "https://www.minimax.io/blog/minimax-m31f",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/README.md",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/chat_template.jinja",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/tokenizer_config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/generation_config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/ce7f4df87d2e05262f5775f373dac4772f134041/LICENSE",
+      "https://huggingface.co/api/models/MiniMaxAI/MiniMax-M3.1-Flash",
+      "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md"
+    ],
+    "variant_policy": "Public weights inspected at ce7f4df87d2e05262f5775f373dac4772f134041; repository-creation month is used when no release date is stated in the model card. Released multimodal weights now present at the pinned revision, superseding the earlier hosted-only source snapshot. MiniMax Community License; precision variants are not separate architectures."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 60,
+      "hidden_dim": 6144,
+      "context_window": 1000000,
+      "context_window_notes": "Card: up to 1,000,000 tokens; config capacity 1,048,576. Serving memory and configuration bound usable context.",
+      "context_extension": null,
+      "recurrence": null
+    },
+    "attention": {
+      "variant": "GQA",
+      "num_heads": 64,
+      "num_kv_heads": 4,
+      "head_dim": 128,
+      "rope": {
+        "type": "standard",
+        "base": 10000000,
+        "scaling": null
+      },
+      "mla": null,
+      "variants": [],
+      "layer_pattern": "",
+      "sparse_attention": {
+        "kind": "msa",
+        "selection": "Top-16 blocks of 128 tokens; max-pooled block scores plus 1 local block.",
+        "top_k": 2048,
+        "indexer_heads": 4,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "None (block selection)",
+        "training_recipe": "",
+        "notes": "All 60 attention layers sparse. The first three full-attention layers of M3 are replaced (card)."
+      },
+      "cross_layer_sharing": [],
+      "notes": "Per-head QK norm; Gemma-style norm; swigluoai, alpha=1.702 and clamp=7.0; partial RoPE factor=0.5."
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 12288,
+      "moe": {
+        "num_experts": 128,
+        "num_active_experts": 4,
+        "shared_experts": 1,
+        "expert_intermediate_size": 3072,
+        "latent_dim": "[Unknown/Not Disclosed]",
+        "routing": "Config: scoring_func=sigmoid, routed_scaling_factor=2.0, use_routing_bias=True"
+      },
+      "layer_partition": "First 3 dense FFNs; remaining 57 MoE (moe_layer_freq)."
+    },
+    "components": {
+      "activation": "swigluoai",
+      "normalization": "RMSNorm (`rms_norm_eps=1e-06`)",
+      "embedding_notes": "vocab_size=200064; tie_word_embeddings=False."
+    },
+    "residual_connections": null,
+    "auxiliary_modules": [
+      {
+        "name": "DSpark draft head",
+        "purpose": "speculative_decoding",
+        "architecture": "[Unknown/Not Disclosed]",
+        "shipped_in_checkpoint": true,
+        "activation": "",
+        "notes": "Card: replaces the earlier EAGLE-like MTP approach. Draft dimensions are not disclosed in this config."
+      }
+    ],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "[Unknown/Not Disclosed]",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "[Unknown/Not Disclosed]",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [],
+      "inference_modes": [],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "typed_option_message",
+        "scale": "[Unknown/Not Disclosed]",
+        "range": "",
+        "levels": [],
+        "applies_when": "When a non-null reasoning_effort is passed.",
+        "invalid_value_behavior": "Template inserts the value without validating levels.",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": "Template emits <effort>VALUE</effort>; no supported level list or default is disclosed."
+      },
+      "tool_call_protocol": {
+        "format": "xml-like",
+        "start_token": "]<]minimax[>[<tool_call>",
+        "end_token": "]<]minimax[>[</tool_call>",
+        "arguments_schema": "Namespaced invoke/parameter XML blocks; exact namespace prefix is taken from the template.",
+        "parser_flags": {},
+        "notes": ""
+      }
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": {
+      "weight_format": "fp4+fp8 mixed",
+      "activation_format": "dynamic MXFP8",
+      "method": "qat",
+      "scope": "Routed MoE experts use NVFP4; attention paths use MXFP8; ignored layers kept separately.",
+      "granularity": "attention 1 × 32 blocks; expert group_size=16",
+      "stage": "",
+      "notes": "Config: quant_method=mxfp8, moe_quant_algo=NVFP4; card explicitly states quantization during training."
+    },
+    "stability_notes": ""
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md"
+    ],
+    "optimizations": [
+      {
+        "id": "dspark-sglang",
+        "name": "Bundled DSpark auto-discovery",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "sglang",
+        "hardware": [],
+        "conditions": [],
+        "flags": {
+          "--speculative-algorithm": "DSPARK"
+        },
+        "speculative_algorithm": "DSPARK",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Without --speculative-draft-model-path the server discovers dspark/ in the model repo/local directory. H200 recipes start speculation off; enable DSpark from Balanced. Blackwell monokernel and PD paths have additional restrictions; no universal default is claimed.",
+        "evidence": [
+          {
+            "source": "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md",
+            "locator": "DSpark draft",
+            "quote": "The checkpoint ships the DSpark draft in its own dspark/ subfolder."
+          }
+        ]
+      },
+      {
+        "id": "dflash2-sglang",
+        "name": "Separate DFlash2 draft",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "sglang",
+        "hardware": [],
+        "conditions": [
+          "Blackwell; no DP-Attention; colocated serving"
+        ],
+        "flags": {
+          "--speculative-algorithm": "DFLASH",
+          "--speculative-draft-model-path": "RadixArk/Minimax-M3.1-Flash-Dflash2",
+          "--speculative-use-block-verification": "true"
+        },
+        "speculative_algorithm": "DFLASH",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": false,
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Block verification accepts sampled draft proposals jointly. Not supported on H200 or the listed TP4 monokernel recipe.",
+        "evidence": [
+          {
+            "source": "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md",
+            "locator": "DFlash2 draft",
+            "quote": "--speculative-algorithm DFLASH --speculative-draft-model-path RadixArk/Minimax-M3.1-Flash-Dflash2"
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "dspark",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "dspark-sglang"
+          ],
+          "notes": "Vendor card explicitly says DSpark replaces the earlier EAGLE-like MTP approach.",
+          "evidence": [
+            {
+              "source": "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md",
+              "locator": "DSpark draft",
+              "quote": "The checkpoint ships the DSpark draft in its own dspark/ subfolder."
+            }
+          ]
+        },
+        {
+          "method": "dflash",
+          "weight_delivery": "separate_checkpoint",
+          "draft_model": "RadixArk/Minimax-M3.1-Flash-Dflash2",
+          "recipe_ids": [
+            "dflash2-sglang"
+          ],
+          "notes": "",
+          "evidence": [
+            {
+              "source": "https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1.md",
+              "locator": "DFlash2 draft",
+              "quote": "--speculative-algorithm DFLASH --speculative-draft-model-path RadixArk/Minimax-M3.1-Flash-Dflash2"
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Only source-documented inference guidance is asserted."
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Vision encoder and language backbone are shipped together in the conditional-generation checkpoint; projector shape comes from the config.",
+    "vision_encoder": {
+      "architecture": "clip_vision_model",
+      "depth": 32,
+      "hidden_size": 1280,
+      "intermediate_size": 5120,
+      "num_heads": 16,
+      "patch_size": 14,
+      "in_channels": 3,
+      "output_dim": 6144,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "notes": "Config: image_size=672"
+    },
+    "vision_token_anchors": {
+      "image_token_id": 200025,
+      "video_token_id": 200026,
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": "[Unknown/Not Disclosed]"
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The release-specific pretraining token count, learning-rate schedule and full post-training recipe are not disclosed in the registered sources.",
+    "The advertised 1,000,000-token context differs from max_position_embeddings=1,048,576. Canonical context uses the advertised 1,000,000 tokens; the larger config capacity is recorded as a note."
+  ]
+}

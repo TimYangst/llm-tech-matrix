@@ -82,3 +82,4 @@ extraction gaps. Tracked so the index's silence is legible.
 | Model | Slot |
 | --- | --- |
 | `qwen3.8-2.4t-a95b` | `architecture.backbone.context_extension.method` |
+| `glm-5.4` | `multimodal.fusion` |
