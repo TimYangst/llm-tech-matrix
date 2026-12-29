@@ -14,7 +14,7 @@
 | Total parameters | 320B |
 | Active parameters | 18B |
 
-**Variant policy:** **A new architecture line, not a 5.2 refresh.** HF class is `Glm5NextForConditionalGeneration` (model_type `glm5_next`) versus `GlmMoeDsaForCausalLM` for GLM-5 / 5.1 / 5.2 — the 'Next' naming mirrors Qwen's `qwen4_exp` move of shipping a next-generation architecture under a current version number. README: 'GLM-5.3-Flash starts from a newly trained base model, with its architecture and training recipe redesigned around capability and efficiency.' It is also **the first natively multimodal model in the GLM-5 series**. Distribution differs from every prior GLM record: the primary `GLM-5.3-Flash` repo ships **FP8-quantized weights** (`quantization_config`: e4m3, dynamic activation scaling) with a separate `GLM-5.3-Flash-BF16` repo for the unquantized checkpoint — the reverse of the GLM-5 / 5.1 / 5.2 pattern where bf16 was primary and FP8 the sibling. MIT licence, as with 5.2. Runtime modes: `reasoning_effort` ∈ {low, high, max} (max default) — the low level is new — and **`enable_thinking` is gone**: the template always opens a `<think>` block, so there is no non-thinking mode. `clear_thinking` now defaults to false, i.e. **full reasoning history is preserved by default**.
+**Variant policy:** **A new architecture line, not a 5.2 refresh.** HF class is `Glm5NextForConditionalGeneration` (model_type `glm5_next`) versus `GlmMoeDsaForCausalLM` for GLM-5 / 5.1 / 5.2 — the 'Next' naming mirrors Qwen's `qwen4_exp` move of shipping a next-generation architecture under a current version number. README: 'GLM-5.3-Flash starts from a newly trained base model, with its architecture and training recipe redesigned around capability and efficiency.' It is also **the first natively multimodal model in the GLM-5 series**. Distribution differs from every prior GLM record: the primary `GLM-5.3-Flash` repo ships **FP8-quantized weights** (`quantization_config`: e4m3, dynamic activation scaling) with a separate `GLM-5.3-Flash-BF16` repo for the unquantized checkpoint — the reverse of the GLM-5 / 5.1 / 5.2 pattern where bf16 was primary and FP8 the sibling. MIT licence, as with 5.2. Runtime modes: `reasoning_effort` ∈ {low, high, max} (max default) — the low level is new — and **`enable_thinking` is gone**: the template always opens a `<think>` block, so there is no non-thinking mode. `clear_thinking` now defaults to false, i.e. **full reasoning history is preserved by default**. Full-size GLM-5.3 is a separate GLM-5.2-base post-training release, not the 320B glm5_next Flash backbone; see the GLM-5.3 record.
 
 ## Sources
 
@@ -23,7 +23,14 @@
 - <https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/tokenizer_config.json>
 - <https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/README.md>
 - <https://arxiv.org/pdf/2602.15763>
+- <https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/processor_config.json>
 - <https://z.ai/blog/glm-5.3-flash>
+- <https://huggingface.co/zai-org/GLM-5.3/raw/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md>
+- <https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash>
+- <https://recipes.vllm.ai/zai-org/GLM-5.3-Flash>
+- <https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json>
+- <https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/README.md>
+- <https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md>
 
 ## Architecture
 
@@ -278,6 +285,235 @@ _Notes:_ `hidden_act=silu`, `rms_norm_eps=1e-05`, `projection_intermediate_size=
 | vision_start_token_id | 154830 |
 | vision_end_token_id | 154831 |
 
+## Speculative decoding: official guidance
+
+| | |
+|---|---|
+| Assessment | documented |
+| Model-wide default enabled | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### mtp
+
+| | |
+|---|---|
+| Draft weights | in_checkpoint |
+| Draft model | [Unknown/Not Disclosed] |
+| Recipe IDs | mtp-sglang-low-latency |
+
+Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.
+
+- [num_nextn_predict_layers](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json): "num_nextn_predict_layers": 1
+
+### dflash
+
+| | |
+|---|---|
+| Draft weights | separate_checkpoint |
+| Draft model | incoai/GLM-5.3-Flash-DFlash2 |
+| Recipe IDs | dflash2-sglang |
+
+- [Change the speculative algorithm](https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md): DFlash2 swaps the in-checkpoint MTP head for the trained block-diffusion draft in incoai/GLM-5.3-Flash-DFlash2
+
+**mtp-sglang-low-latency:** SGLang low-latency MTP
+
+| | |
+|---|---|
+| Engine algorithm | EAGLE |
+| Draft tokens | 6 |
+| Token-count parameter | --speculative-num-draft-tokens |
+| Recipe default enabled | True |
+| Engine | sglang |
+| Conditions | Low Latency; excluding MI355X concurrency 1–8; without DP-Attention |
+
+| | |
+|---|---|
+| --speculative-algorithm | EAGLE |
+| --speculative-num-steps | 5 |
+| --speculative-eagle-topk | 1 |
+| --speculative-num-draft-tokens | 6 |
+
+**dflash2-sglang:** External DFlash2 option
+
+| | |
+|---|---|
+| Engine algorithm | DFLASH |
+| Draft tokens | [Unknown/Not Disclosed] |
+| Token-count parameter | [Unknown/Not Disclosed] |
+| Recipe default enabled | False |
+| Engine | sglang |
+| Conditions | colocated serving without DP-Attention; not MI355X |
+
+| | |
+|---|---|
+| --speculative-draft-model-path | incoai/GLM-5.3-Flash-DFlash2 |
+
+## Inference execution
+
+Assessment: documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Pool indexer keys before DSA scoring (`indexer-key-pooling`)
+
+| | |
+|---|---|
+| Kind | indexer_execution |
+| Phases | prefill, decode |
+| Physical layers | 11 DSA/MLA layers in the hybrid backbone |
+| Cycle | — |
+| Operations | indexer |
+| Query rows | [Unknown/Not Disclosed] (prompt) |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | release |
+| Implementation status | reported_only |
+
+Pooling reduces the key sequence; no last-128 query instruction is disclosed.
+
+**indexer_keys:** project, read
+
+| | |
+|---|---|
+| Variant | compressed / 4:1 (prompt) |
+| Cycle | — |
+| Precision | [Unknown/Not Disclosed] |
+| Storage | [Unknown/Not Disclosed] |
+
+index_kpool_compress=true; the trailing incomplete block is always selected by config.
+
+**Evidence:**
+
+- [index_kpool / index_kpool_compress](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json): "index_kpool": 4
+
+### Share DSA selections into MTP iterations (`mtp-indexshare`)
+
+| | |
+|---|---|
+| Kind | index_reuse |
+| Phases | speculative_decode |
+| Physical layers | — |
+| Cycle | — |
+| Operations | indexer |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | release |
+| Implementation status | reported_only |
+
+Config declaration; per-layer IndexShare is absent from this hybrid stack.
+
+**Evidence:**
+
+- [index_share_for_mtp_iteration](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json): "index_share_for_mtp_iteration": true
+
+### Size KDA recurrent-state and attention-KV pools separately (`hybrid-cache-pools`)
+
+| | |
+|---|---|
+| Kind | kv_cache |
+| Phases | prefill, decode, prefix_cache_replay |
+| Physical layers | hybrid KDA and sparse-attention layers |
+| Cycle | — |
+| Operations | state_caching |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | engine |
+| Implementation status | reported_only |
+
+**attention_kv:** write, read
+
+| | |
+|---|---|
+| Variant | all (prompt) |
+| Cycle | — |
+| Precision | [Unknown/Not Disclosed] |
+| Storage | GPU KV pool |
+
+**kda_recurrent_state:** write, read, reuse
+
+| | |
+|---|---|
+| Variant | current (current_step) |
+| Cycle | — |
+| Precision | [Unknown/Not Disclosed] |
+| Storage | KDA state pool |
+
+Engine: sglang; hardware: [Unknown/Not Disclosed]
+
+| | |
+|---|---|
+| --mamba-radix-cache-strategy | extra_buffer_lazy |
+
+The default ratio 0.25 favors KV capacity; listed high-throughput GPU recipes pin 0.9 when recurrent-state slots cap concurrency. These are memory-pool ratios, not token-window sizes. The recipe says to tune from request length and printed pool capacities.
+
+**Evidence:**
+
+- [Change the speculative algorithm / Size both memory pools](https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md): GLM-5.3-Flash defaults to --mamba-full-memory-ratio 0.25 with --mamba-radix-cache-strategy extra_buffer_lazy
+
+### SGLang low-latency MTP (`mtp-sglang-low-latency`)
+
+| | |
+|---|---|
+| Kind | speculative_decoding |
+| Phases | speculative_decode |
+| Physical layers | — |
+| Cycle | — |
+| Operations | speculative_draft, target_verification |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | engine |
+| Implementation status | reported_only |
+
+Engine: sglang; hardware: [Unknown/Not Disclosed]
+
+| | |
+|---|---|
+| --speculative-algorithm | EAGLE |
+| --speculative-num-steps | 5 |
+| --speculative-eagle-topk | 1 |
+| --speculative-num-draft-tokens | 6 |
+
+Conditions: Low Latency; excluding MI355X concurrency 1–8; without DP-Attention
+
+High Throughput starts speculation off. MI355X at concurrency 1–8 uses 3/1/4; the listed 5/1/6 is not universal.
+
+**Evidence:**
+
+- [Change the speculative algorithm](https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md): SGLang serves MTP through --speculative-algorithm EAGLE
+
+### External DFlash2 option (`dflash2-sglang`)
+
+| | |
+|---|---|
+| Kind | speculative_decoding |
+| Phases | speculative_decode |
+| Physical layers | — |
+| Cycle | — |
+| Operations | speculative_draft, target_verification |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | engine |
+| Implementation status | reported_only |
+
+Engine: sglang; hardware: [Unknown/Not Disclosed]
+
+| | |
+|---|---|
+| --speculative-draft-model-path | incoai/GLM-5.3-Flash-DFlash2 |
+
+Conditions: colocated serving without DP-Attention; not MI355X
+
+Draft checkpoint is access-gated; block size comes from that checkpoint. The cookbook marks this combination unmeasured; no access or weight download was attempted.
+
+**Evidence:**
+
+- [Change the speculative algorithm](https://cookbook.sglang.io/autoregressive/GLM/GLM-5.3-Flash.md): DFlash2 swaps the in-checkpoint MTP head for the trained block-diffusion draft in incoai/GLM-5.3-Flash-DFlash2
+
 ## Open questions
 
 - **No numeric benchmark table is published in the model card** — results ship only as a rendered image (`bench_53.png`), so no GLM-5.3-Flash vs GLM-5.2 deltas are recorded in this extraction. The card's prose claims are: outperforms GLM-5.2 across benchmarks and real-world workloads at one-tenth the price, and approaches Claude Opus 4.8 on coding and agentic benchmarks. If Z.AI publishes a text table (as it did for 5.2), re-extract.
@@ -288,7 +524,6 @@ _Notes:_ `hidden_act=silu`, `rms_norm_eps=1e-05`, `projection_intermediate_size=
 - mHC's read/write operators may be static or data-dependent; the config exposes only `mhc`, `hc_mult`, `hc_sinkhorn_iters` and `hc_eps`, so `dynamic_parameterization` is UNKNOWN. DeepSeek-V4's own records would predict dynamic, but that is a cross-model prior, not evidence.
 - The 30T-token corpus is described as multimodal but no text/image/video split is given, and it is not stated how it relates to the corpus behind GLM-5 / 5.2.
 - HF `pipeline_tag` is `text-generation` while the model is natively multimodal with a processor config. Treated as vendor metadata lag; worth re-checking if downstream tooling routes on the tag.
-- GLM-5.3-Flash is a **Flash-tier model with no full-size sibling released** — there is no GLM-5.3. Whether the `glm5_next` architecture will carry a flagship, and whether this Flash release is functioning as a public preview the way Qwen3.8-Flash-Next does for Qwen4, is not stated.
 - Cached blog.html at z.ai/blog/glm-5.3-flash is a client-side-rendered SPA shell (0 characters of extractable text), so blog content was unavailable at extraction time.
 
 ---
