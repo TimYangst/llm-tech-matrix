@@ -20,10 +20,10 @@
 
 - <https://huggingface.co/zai-org/GLM-5/raw/main/config.json>
 - <https://huggingface.co/zai-org/GLM-5/raw/main/tokenizer_config.json>
-- <https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja>
 - <https://huggingface.co/zai-org/GLM-5/raw/main/README.md>
 - <https://arxiv.org/pdf/2602.15763>
 - <https://z.ai/blog/glm-5>
+- <https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja>
 
 ## Architecture
 
@@ -194,6 +194,120 @@ _Notes:_ Wire format and parser names are inherited from GLM-4.7 (the reasoning 
 _Notes:_ A separate GLM-5-FP8 deployment sibling is POST-training quantized for single-node deployment — a different recipe from this INT4 QAT path.
 
 **Stability tricks:** Muon Split (paper §2.1) — splitting the up-projection matrices per-head and orthogonalizing each independently keeps attention-logit scale stable during GLM-5 pre-training without QK-Clip (which the K2 family requires when using MuonClip on large transformers). Token-level clipping in the asynchronous Agentic RL $`[1-\epsilon_\ell, 1+\epsilon_h]`$ with full token masking outside the trust region (paper §3.3, §4.1.2) — explicitly described as a stability mechanism for long-horizon multi-step rollouts. Drop off-policy samples whose oldest rollout policy version lags the current by more than $`\tau`$. Deterministic top-k operator (torch.topk) in the DSA Indexer during RL — non-deterministic CUDA top-k implementations caused drastic RL degradation with sharp entropy drops within a few steps. Indexer parameters frozen by default during RL to prevent unstable indexer learning.
+
+## Speculative decoding: official guidance
+
+| | |
+|---|---|
+| Assessment | documented |
+| Model-wide default enabled | [Unknown/Not Disclosed] |
+
+Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation.
+
+### mtp
+
+| | |
+|---|---|
+| Draft weights | in_checkpoint |
+| Draft model | [Unknown/Not Disclosed] |
+| Recipe IDs | mtp-rollouts |
+
+Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+**mtp-rollouts:** Parameter-shared MTP for rollout tail latency
+
+| | |
+|---|---|
+| Engine algorithm | [Unknown/Not Disclosed] |
+| Draft tokens | [Unknown/Not Disclosed] |
+| Token-count parameter | [Unknown/Not Disclosed] |
+| Recipe default enabled | [Unknown/Not Disclosed] |
+| Engine | [Unknown/Not Disclosed] |
+| Conditions | small-batch RL rollout decoding |
+
+## Inference execution
+
+Assessment: documented
+
+Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap.
+
+### Parameter-shared MTP for rollout tail latency (`mtp-rollouts`)
+
+| | |
+|---|---|
+| Kind | speculative_decoding |
+| Phases | decode, speculative_decode |
+| Physical layers | — |
+| Cycle | — |
+| Operations | speculative_draft |
+| Query rows | current (current_step) |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+Conditions: small-batch RL rollout decoding
+
+The family report combines FP8 rollout inference and MTP. Physical MTP-module count and runtime speculative depth are distinct; no universal engine flags are inferred.
+
+**Evidence:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories.
+
+### Separate long-prefix prefill and decode resources (`rollout-pd`)
+
+| | |
+|---|---|
+| Kind | prefill_execution |
+| Phases | prefill, decode |
+| Physical layers | all physical layers |
+| Cycle | — |
+| Operations | request_scheduling |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+Conditions: multi-turn agentic RL rollout serving
+
+**Evidence:**
+
+- [§3.6.2](https://arxiv.org/pdf/2602.15763): By running prefills and decodes on dedicated resources, decodes remain stable and uninterrupted.
+
+### Keep a rollout on one DP rank for KV locality (`dp-cache-locality`)
+
+| | |
+|---|---|
+| Kind | routing |
+| Phases | prefill, decode |
+| Physical layers | all physical layers |
+| Cycle | — |
+| Operations | request_routing |
+| Query rows | — |
+| Approximation | [Unknown/Not Disclosed] |
+| Training adaptation | [Unknown/Not Disclosed] |
+| Provenance scope | family |
+| Implementation status | reported_only |
+
+**prefix_kv:** reuse, read
+
+| | |
+|---|---|
+| Variant | all (cached_prefix) |
+| Cycle | — |
+| Precision | [Unknown/Not Disclosed] |
+| Storage | [Unknown/Not Disclosed] |
+
+Conditions: data-parallel multi-turn rollout inference
+
+Report: rollout-ID consistent hashing with dynamic load rebalancing; avoids KV synchronization across DP ranks.
+
+**Evidence:**
+
+- [§4 DP-aware routing for acceleration](https://arxiv.org/pdf/2602.15763): All requests belonging to a given agent instance are routed to the same DP rank.
 
 ## Open questions
 

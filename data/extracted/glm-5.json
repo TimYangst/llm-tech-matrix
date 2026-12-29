@@ -10,10 +10,10 @@
     "sources": [
       "https://huggingface.co/zai-org/GLM-5/raw/main/config.json",
       "https://huggingface.co/zai-org/GLM-5/raw/main/tokenizer_config.json",
-      "https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja",
       "https://huggingface.co/zai-org/GLM-5/raw/main/README.md",
       "https://arxiv.org/pdf/2602.15763",
-      "https://z.ai/blog/glm-5"
+      "https://z.ai/blog/glm-5",
+      "https://huggingface.co/zai-org/GLM-5/raw/main/chat_template.jinja"
     ],
     "variant_policy": "Z.AI ships GLM-5 as two checkpoints under one weight family — GLM-5 (bf16) and GLM-5-FP8 (post-training INT8/FP8 quantized for single-node deployment). The post-training-only refresh of GLM-5 is shipped as a separate generation tag (GLM-5.1, also with a GLM-5.1-FP8 sibling) rather than as a runtime mode on the same weights — distinct from the Qwen3.5/3.6 and K2.5/K2.6 'unified weights with chat-template kwargs' pattern. Within a single GLM-5 checkpoint, runtime behavior is controlled by chat-template kwargs `enable_thinking` (boolean toggle for the `<think>` reasoning block) and `clear_thinking` (boolean toggle for whether prior assistant turns retain their `<think>` blocks), giving three behaviors: interleaved thinking (default), turn-level thinking (per-turn enable_thinking control), and preserved thinking (clear_thinking=false carries past `<think>` blocks across multi-turn coding-agent sessions). No separate Math/Coder/VL/Thinking siblings exist for the GLM-5 generation."
   },
@@ -23,7 +23,8 @@
       "hidden_dim": 6144,
       "context_window": 202752,
       "context_window_notes": "config.json max_position_embeddings=202752 (~200K). Paper §2.3 describes mid-training as a 3-stage progressive context extension: 32K (1T tokens), 128K (500B tokens), 200K (50B tokens) — the model is therefore trained out to the productized length without YaRN/NTK at deployment. Paper §2.1 separately reports 'reduces its layer count to 80' which conflicts with config.json's num_hidden_layers=78 (see open_questions). num_nextn_predict_layers=1 (single MTP module shared by 3 speculative steps via parameter sharing per paper §2.1).",
-      "context_extension": null
+      "context_extension": null,
+      "recurrence": null
     },
     "attention": {
       "variant": "MLA",
@@ -42,6 +43,8 @@
         "qk_rope_head_dim": 64,
         "v_head_dim": 256
       },
+      "variants": [],
+      "layer_pattern": "",
       "sparse_attention": {
         "kind": "dsa",
         "selection": "Top-k by lightning-indexer score, per the DeepSeek-V3.2-Exp mechanism.",
@@ -51,7 +54,9 @@
         "kv_compression_ratio": "[Unknown/Not Disclosed]",
         "training_recipe": "Continued Pre-Training (paper §2.1.1): indexer-only warm-up for 1000 steps x 14 sequences x 202752 tokens at max LR 5e-3 (~2.84B tokens), then sparse adaptation on 20B tokens — two orders of magnitude cheaper than DeepSeek-V3.2-Exp's 943.7B and still sufficient to recover dense-baseline quality.",
         "notes": "First non-DeepSeek adoption of DSA. config.indexer_rope_interleave=true. Paper §2.1.2 ablates DSA against SWA, search-based-pattern SWA, GDN and SimpleGDN and concludes DSA is the only one lossless by construction, since the indexer adapts to content instead of committing to a fixed sparsity pattern. RL-stability requirement (§3.2): the top-k operator must be deterministic — non-deterministic CUDA top-k caused sharp entropy collapse within a few steps, so GLM-5 uses torch.topk and freezes indexer parameters during RL by default."
-      }
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
     },
     "ffn": {
       "ffn_type": "hybrid",
@@ -61,6 +66,7 @@
         "num_active_experts": 8,
         "shared_experts": 1,
         "expert_intermediate_size": 2048,
+        "latent_dim": "[Unknown/Not Disclosed]",
         "routing": "Auxiliary-loss-free routing (config.topk_method='noaux_tc', following DeepSeek-V3) with sigmoid affinity scoring (scoring_func='sigmoid'), routed_scaling_factor=2.5, norm_topk_prob=true. n_group=1 / topk_group=1 (no node-limited grouped routing). Sparsity 32 (256 routed / 8 active per token)."
       },
       "layer_partition": "First 3 of 78 layers are dense FFN (intermediate_size=12288); remaining 75 layers are MoE (per-expert intermediate_size=2048, 1 shared expert at 2048). config.first_k_dense_replace=3, moe_layer_freq=1."
@@ -71,6 +77,8 @@
       "embedding_notes": "tie_word_embeddings=false (separate output head). Vocabulary 154880. eos_token_id=[154820, 154827, 154829] (multiple EOS for chat-role-end tokens including <|user|> / <|assistant|> / <|observation|>); pad_token_id=154820. attention_bias=false. The chat template opens with `[gMASK]<sop>` (legacy GLM ChatGLM-style sentence-piece-prefix), then uses `<|user|>` / `<|assistant|>` / `<|system|>` / `<|observation|>` role tokens and `<think>`...`</think>` for reasoning blocks. Tool-call wrappers `<tool_call>` / `</tool_call>` and per-arg `<arg_key>` / `<arg_value>` are emitted as plain text inside the assistant turn (XML-like, not single-token wrappers)."
     },
     "residual_connections": null,
+    "auxiliary_modules": [],
+    "memory_modules": [],
     "parallelism_notes": "Paper §2.4: pipeline parallelism with flexible MTP placement (MTP output co-located with main output on the final stage for parameter sharing; embedding+transformer placed on the preceding stage to balance per-stage memory). Pipeline ZeRO2 gradient sharding (1/dp fraction per stage with 2-stage rolling double-buffered accumulation). Zero-redundant communication for the Muon distributed optimizer (all-gather restricted to per-rank parameter shards, overlap with local compute). Pipeline activation offloading (layer-granularity host-memory offload during PP warmup). Sequence-chunked output projection for memory. Workload-aware sequence reordering + dynamic redistribution of attention compute + flexible context-parallel partitioning + hierarchical all-to-all for QKV. Inference deployment uses multi-node EP64+DP64 over 8 nodes for KV-cache headroom; FP8 rollouts and MTP for tail-latency reduction; PD (Prefill-Decode) disaggregation to prevent prefill-decode interference; DP-aware routing for KV-cache locality across multi-turn agent rollouts."
   },
   "training": {
@@ -152,6 +160,7 @@
           "sampling_recommended": {}
         }
       ],
+      "reasoning_effort": null,
       "tool_call_protocol": {
         "format": "xml-like",
         "start_token": "<tool_call>",
@@ -168,7 +177,6 @@
       "self_distillation": "Yes — On-Policy Cross-Stage Distillation is the final post-training stage (paper §3.5). The final checkpoints from each preceding stage (SFT, Reasoning RL, General RL) serve as teachers within a single model lineage; training prompts sampled from each teacher's RL training set and mixed in proportion. Distillation loss replaces GRPO's advantage with the teacher-vs-student log-ratio (stop-gradient on teacher).",
       "mixed_precision": "BF16 master parameters (config.dtype='bfloat16'). FP8 rollouts during RL (paper §3.6.2 'Tail-latency reduction with FP8 rollouts and MTP'). INT4 QAT applied during SFT (paper §2.4.3) — a quantization kernel ensures bitwise-identical behavior between training and inference and is used both at training time and offline weight quantization. The FP8 GLM-5-FP8 deployment sibling is post-training quantized for single-node deployment. Pre-training mixed-precision (numerical format used during the 28.5T base run) is not separately disclosed."
     },
-    "stability_notes": "Muon Split (paper §2.1) — splitting the up-projection matrices per-head and orthogonalizing each independently keeps attention-logit scale stable during GLM-5 pre-training without QK-Clip (which the K2 family requires when using MuonClip on large transformers). Token-level clipping in the asynchronous Agentic RL $`[1-\\epsilon_\\ell, 1+\\epsilon_h]`$ with full token masking outside the trust region (paper §3.3, §4.1.2) — explicitly described as a stability mechanism for long-horizon multi-step rollouts. Drop off-policy samples whose oldest rollout policy version lags the current by more than $`\\tau`$. Deterministic top-k operator (torch.topk) in the DSA Indexer during RL — non-deterministic CUDA top-k implementations caused drastic RL degradation with sharp entropy drops within a few steps. Indexer parameters frozen by default during RL to prevent unstable indexer learning.",
     "quantization": {
       "weight_format": "int4",
       "activation_format": "[Unknown/Not Disclosed]",
@@ -177,7 +185,185 @@
       "granularity": "[Unknown/Not Disclosed]",
       "stage": "QAT applied during SFT (paper §2.4.3), with a quantization kernel that guarantees bitwise-identical behaviour between training and inference and is used both at training time and for offline weight quantization.",
       "notes": "A separate GLM-5-FP8 deployment sibling is POST-training quantized for single-node deployment — a different recipe from this INT4 QAT path."
-    }
+    },
+    "stability_notes": "Muon Split (paper §2.1) — splitting the up-projection matrices per-head and orthogonalizing each independently keeps attention-logit scale stable during GLM-5 pre-training without QK-Clip (which the K2 family requires when using MuonClip on large transformers). Token-level clipping in the asynchronous Agentic RL $`[1-\\epsilon_\\ell, 1+\\epsilon_h]`$ with full token masking outside the trust region (paper §3.3, §4.1.2) — explicitly described as a stability mechanism for long-horizon multi-step rollouts. Drop off-policy samples whose oldest rollout policy version lags the current by more than $`\\tau`$. Deterministic top-k operator (torch.topk) in the DSA Indexer during RL — non-deterministic CUDA top-k implementations caused drastic RL degradation with sharp entropy drops within a few steps. Indexer parameters frozen by default during RL to prevent unstable indexer learning."
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://arxiv.org/pdf/2602.15763"
+    ],
+    "optimizations": [
+      {
+        "id": "mtp-rollouts",
+        "name": "Parameter-shared MTP for rollout tail latency",
+        "kind": "speculative_decoding",
+        "phases": [
+          "decode",
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft"
+        ],
+        "query_rows": {
+          "selector": "current",
+          "max_tokens": null,
+          "compression_ratio": null,
+          "position_basis": "current_step",
+          "notes": ""
+        },
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [
+          "small-batch RL rollout decoding"
+        ],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "The family report combines FP8 rollout inference and MTP. Physical MTP-module count and runtime speculative depth are distinct; no universal engine flags are inferred.",
+        "evidence": [
+          {
+            "source": "https://arxiv.org/pdf/2602.15763",
+            "locator": "§3.6.2",
+            "quote": "GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories."
+          }
+        ]
+      },
+      {
+        "id": "rollout-pd",
+        "name": "Separate long-prefix prefill and decode resources",
+        "kind": "prefill_execution",
+        "phases": [
+          "prefill",
+          "decode"
+        ],
+        "layers": "all physical layers",
+        "cycle": null,
+        "operations": [
+          "request_scheduling"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [
+          "multi-turn agentic RL rollout serving"
+        ],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "",
+        "evidence": [
+          {
+            "source": "https://arxiv.org/pdf/2602.15763",
+            "locator": "§3.6.2",
+            "quote": "By running prefills and decodes on dedicated resources, decodes remain stable and uninterrupted."
+          }
+        ]
+      },
+      {
+        "id": "dp-cache-locality",
+        "name": "Keep a rollout on one DP rank for KV locality",
+        "kind": "routing",
+        "phases": [
+          "prefill",
+          "decode"
+        ],
+        "layers": "all physical layers",
+        "cycle": null,
+        "operations": [
+          "request_routing"
+        ],
+        "query_rows": null,
+        "states": [
+          {
+            "name": "prefix_kv",
+            "actions": [
+              "reuse",
+              "read"
+            ],
+            "rows": {
+              "selector": "all",
+              "max_tokens": null,
+              "compression_ratio": null,
+              "position_basis": "cached_prefix",
+              "notes": ""
+            },
+            "cycle": null,
+            "precision": "[Unknown/Not Disclosed]",
+            "storage": "[Unknown/Not Disclosed]",
+            "notes": ""
+          }
+        ],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "family",
+        "implementation_status": "reported_only",
+        "engine": "[Unknown/Not Disclosed]",
+        "hardware": [],
+        "conditions": [
+          "data-parallel multi-turn rollout inference"
+        ],
+        "flags": {},
+        "speculative_algorithm": "[Unknown/Not Disclosed]",
+        "draft_tokens": null,
+        "token_count_parameter": "",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Report: rollout-ID consistent hashing with dynamic load rebalancing; avoids KV synchronization across DP ranks.",
+        "evidence": [
+          {
+            "source": "https://arxiv.org/pdf/2602.15763",
+            "locator": "§4 DP-aware routing for acceleration",
+            "quote": "All requests belonging to a given agent instance are routed to the same DP rank."
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "mtp",
+          "weight_delivery": "in_checkpoint",
+          "draft_model": "[Unknown/Not Disclosed]",
+          "recipe_ids": [
+            "mtp-rollouts"
+          ],
+          "notes": "Native parameter-shared NextN/MTP head. SGLang may expose it under EAGLE; that interface name is not the draft architecture.",
+          "evidence": [
+            {
+              "source": "https://arxiv.org/pdf/2602.15763",
+              "locator": "§3.6.2",
+              "quote": "GLM-5 uses FP8 for rollout inference to reduce per-token latency and shorten the completion time of long trajectories."
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Each rule preserves source/version/engine scope. Reported deployment policy, inspected implementation and independent runtime measurements are distinct. Missing query limits remain UNKNOWN; a KV window is not treated as a query cap."
   },
   "multimodal": null,
   "inferred_fields": [],
