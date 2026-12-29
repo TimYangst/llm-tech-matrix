@@ -1,0 +1,383 @@
+{
+  "schema_version": 10,
+  "metadata": {
+    "name": "Kimi-K3.1-Pro",
+    "family": "Kimi",
+    "release_date": "2026-11",
+    "openness": "open_weights",
+    "params_total": "2.8T",
+    "params_active": "104B",
+    "sources": [
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/tokenizer_config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/generation_config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/LICENSE",
+      "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro",
+      "https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro.md",
+      "https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md"
+    ],
+    "variant_policy": "Public weights inspected at c51ef0766d2cef8b78c972f97710245f9866c939; repository-creation month is used when no release date is stated in the model card. Open release under custom Kimi-K3.1-Pro License. Hosted Highspeed is announced separately with 2–3× speed; no separate Highspeed checkpoint is claimed."
+  },
+  "architecture": {
+    "backbone": {
+      "layers": 93,
+      "hidden_dim": 7168,
+      "context_window": 1048576,
+      "context_window_notes": "",
+      "context_extension": null,
+      "recurrence": null
+    },
+    "attention": {
+      "variant": "hybrid",
+      "num_heads": 96,
+      "num_kv_heads": "[Unknown/Not Disclosed]",
+      "head_dim": "[Unknown/Not Disclosed]",
+      "rope": {
+        "type": "none",
+        "base": "[Unknown/Not Disclosed]",
+        "scaling": null
+      },
+      "mla": {
+        "kv_lora_rank": 512,
+        "q_lora_rank": 1536,
+        "qk_nope_head_dim": 128,
+        "qk_rope_head_dim": 64,
+        "v_head_dim": 128
+      },
+      "variants": [
+        {
+          "name": "kda",
+          "family": "linear_attention",
+          "num_query_heads": 96,
+          "num_kv_heads": 96,
+          "head_dim": 128,
+          "rope": "",
+          "notes": "69 layers; 1-based IDs in linear_attn_config; gate_lower_bound=-5.0."
+        },
+        {
+          "name": "gated_mla",
+          "family": "mla",
+          "num_query_heads": 96,
+          "num_kv_heads": "[Unknown/Not Disclosed]",
+          "head_dim": "[Unknown/Not Disclosed]",
+          "rope": "NoPE",
+          "notes": "24 Gated DSA layers replace K3 Gated MLA; latent KV compression retained."
+        }
+      ],
+      "layer_pattern": "69 KDA + 24 Gated DSA; 1-based Full/DSA IDs: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 93]",
+      "sparse_attention": {
+        "kind": "dsa",
+        "selection": "Top-2048 keys per query; dsa_config indexer has no RoPE.",
+        "top_k": 2048,
+        "indexer_heads": 32,
+        "indexer_head_dim": 128,
+        "kv_compression_ratio": "[Unknown/Not Disclosed]",
+        "training_recipe": "",
+        "notes": "Gated DSA replaces the full-attention Gated MLA layers of Kimi K3; this is an attention change as well as a post-training update."
+      },
+      "cross_layer_sharing": [],
+      "notes": ""
+    },
+    "ffn": {
+      "ffn_type": "hybrid",
+      "dense_intermediate_size": 33792,
+      "moe": {
+        "num_experts": 896,
+        "num_active_experts": 16,
+        "shared_experts": 2,
+        "expert_intermediate_size": 3072,
+        "latent_dim": 3584,
+        "routing": "Config: topk_method=noaux_tc, topk_group=1, routed_scaling_factor=1.0, moe_router_activation_func=sigmoid"
+      },
+      "layer_partition": "First 1 dense layers, remaining layers MoE."
+    },
+    "components": {
+      "activation": "SiTU-GLU (card); activation_situ_beta=4, activation_situ_linear_beta=25.",
+      "normalization": "RMSNorm (`rms_norm_eps=1e-05`)",
+      "embedding_notes": "vocab_size=163840; tie_word_embeddings=False."
+    },
+    "residual_connections": {
+      "kind": "attnres",
+      "expansion_factor": 1,
+      "constraint": "[Unknown/Not Disclosed]",
+      "iterations": "[Unknown/Not Disclosed]",
+      "dynamic_parameterization": "[Unknown/Not Disclosed]",
+      "notes": "attn_res_block_size=12; do not infer the complete operator from this config."
+    },
+    "auxiliary_modules": [],
+    "memory_modules": [],
+    "parallelism_notes": "[Unknown/Not Disclosed]"
+  },
+  "training": {
+    "optimizer": "[Unknown/Not Disclosed]",
+    "lr_schedule": "[Unknown/Not Disclosed]",
+    "data_total_tokens": "[Unknown/Not Disclosed]",
+    "data_mix": {},
+    "data_mix_notes": "[Unknown/Not Disclosed]",
+    "objectives": {
+      "multi_token_prediction": null,
+      "fill_in_middle": null,
+      "other": []
+    },
+    "alignment": {
+      "sft": "[Unknown/Not Disclosed]",
+      "rl_method": "Large-scale joint RL across hundreds of downstream domains; exact objective undisclosed.",
+      "rlaif": "[Unknown/Not Disclosed]",
+      "stages": [
+        {
+          "name": "K3.1 Pro joint RL",
+          "method": "Joint reinforcement learning",
+          "description": "Post-trained from Kimi K3 with substantially more post-training compute. Open-release cyber-related data was removed from both mid-training and RL mixes (official blog)."
+        }
+      ],
+      "inference_modes": [
+        {
+          "name": "reasoning_effort=low",
+          "trigger": "Set top-level reasoning_effort=low",
+          "description": "Card-supported effort level.",
+          "kwargs": {
+            "reasoning_effort": "low"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=high",
+          "trigger": "Set top-level reasoning_effort=high",
+          "description": "Card-supported effort level.",
+          "kwargs": {
+            "reasoning_effort": "high"
+          },
+          "sampling_recommended": {}
+        },
+        {
+          "name": "reasoning_effort=max",
+          "trigger": "Default.",
+          "description": "Card-supported effort level.",
+          "kwargs": {
+            "reasoning_effort": "max"
+          },
+          "sampling_recommended": {}
+        }
+      ],
+      "reasoning_effort": {
+        "api_parameter": "reasoning_effort",
+        "delivery": "other",
+        "scale": "discrete",
+        "range": "",
+        "levels": [
+          {
+            "name": "low",
+            "numeric_value": null,
+            "rendering": "Top-level reasoning_effort request field",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "high",
+            "numeric_value": null,
+            "rendering": "Top-level reasoning_effort request field",
+            "is_default": false,
+            "notes": ""
+          },
+          {
+            "name": "max",
+            "numeric_value": null,
+            "rendering": "Top-level reasoning_effort request field",
+            "is_default": true,
+            "notes": ""
+          }
+        ],
+        "applies_when": "Model Usage in the pinned card; exact token rendering not disclosed.",
+        "invalid_value_behavior": "[Unknown/Not Disclosed]",
+        "training_method": "[Unknown/Not Disclosed]",
+        "notes": ""
+      },
+      "tool_call_protocol": null
+    },
+    "advanced": {
+      "self_distillation": "[Unknown/Not Disclosed]",
+      "mixed_precision": "[Unknown/Not Disclosed]"
+    },
+    "quantization": {
+      "weight_format": "mxfp4",
+      "activation_format": "mxfp8",
+      "method": "qat",
+      "scope": "Routed expert weights; config excludes attention, shared experts, router, LM head, vision and projector.",
+      "granularity": "group_size=32, symmetric floating weights",
+      "stage": "",
+      "notes": ""
+    },
+    "stability_notes": ""
+  },
+  "inference": {
+    "assessment": "documented",
+    "reviewed_sources": [
+      "https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro.md",
+      "https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md"
+    ],
+    "optimizations": [
+      {
+        "id": "dflash2-sglang",
+        "name": "SGLang external DFlash2",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "sglang",
+        "hardware": [],
+        "conditions": [
+          "NVIDIA recipe; explicit request-cap setting required"
+        ],
+        "flags": {
+          "--speculative-algorithm": "DFLASH",
+          "--speculative-draft-model-path": "RadixArk/Kimi-K3.1-Dflash2-Preview",
+          "--enable-linear-replayssm-spec": "true"
+        },
+        "speculative_algorithm": "DFLASH",
+        "draft_tokens": 8,
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Block 8 in the stated recipe, block 6 for high-throughput DCP8 decode; other AMD/TPU recipes differ. Use the same draft-ring setting on both PD roles.",
+        "evidence": [
+          {
+            "source": "https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro.md",
+            "locator": "Spec Decode",
+            "quote": "DFLASH with the Kimi-K3.1-Dflash2-Preview draft."
+          }
+        ]
+      },
+      {
+        "id": "dspark-vllm-ascend",
+        "name": "vLLM-Ascend external DSpark",
+        "kind": "speculative_decoding",
+        "phases": [
+          "speculative_decode"
+        ],
+        "layers": [],
+        "cycle": null,
+        "operations": [
+          "speculative_draft",
+          "target_verification"
+        ],
+        "query_rows": null,
+        "states": [],
+        "requires": [],
+        "approximation": "[Unknown/Not Disclosed]",
+        "training_adaptation": "[Unknown/Not Disclosed]",
+        "provenance_scope": "engine",
+        "implementation_status": "reported_only",
+        "engine": "vllm-ascend",
+        "hardware": [],
+        "conditions": [
+          "Ascend A3 W4A8 or 950DT W4A8 MXFP; platform-specific v0.34.0 image"
+        ],
+        "flags": {
+          "--speculative-config": "{\"method\": \"dspark\", \"model\": \"Inferact/Kimi-K3.1-Pro-DSpark\"}"
+        },
+        "speculative_algorithm": "dspark",
+        "draft_tokens": "[Unknown/Not Disclosed]",
+        "token_count_parameter": "[Unknown/Not Disclosed]",
+        "recipe_default_enabled": "[Unknown/Not Disclosed]",
+        "effect": "[Unknown/Not Disclosed]",
+        "notes": "Resolve target and external draft through ModelScope or identical local mounts. The source also scopes off TPU speculative support; no default-on model claim is made.",
+        "evidence": [
+          {
+            "source": "https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md",
+            "locator": "Kimi K3.1 Pro on Ascend",
+            "quote": "Use the DSpark sliding-window draft on both platforms."
+          }
+        ]
+      }
+    ],
+    "speculative_decoding": {
+      "assessment": "documented",
+      "default_enabled": "[Unknown/Not Disclosed]",
+      "options": [
+        {
+          "method": "dflash",
+          "weight_delivery": "separate_checkpoint",
+          "draft_model": "RadixArk/Kimi-K3.1-Dflash2-Preview",
+          "recipe_ids": [
+            "dflash2-sglang"
+          ],
+          "notes": "",
+          "evidence": [
+            {
+              "source": "https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro.md",
+              "locator": "Spec Decode",
+              "quote": "DFLASH with the Kimi-K3.1-Dflash2-Preview draft."
+            }
+          ]
+        },
+        {
+          "method": "dspark",
+          "weight_delivery": "separate_checkpoint",
+          "draft_model": "Inferact/Kimi-K3.1-Pro-DSpark",
+          "recipe_ids": [
+            "dspark-vllm-ascend"
+          ],
+          "notes": "",
+          "evidence": [
+            {
+              "source": "https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro.md",
+              "locator": "Kimi K3.1 Pro on Ascend",
+              "quote": "Use the DSpark sliding-window draft on both platforms."
+            }
+          ]
+        }
+      ],
+      "notes": "Native draft design, framework algorithm name, physical module count, drafted-token count and recipe default are separate fields. No model-wide default-on behavior is inferred; hardware/workload-specific recipes can enable or disable speculation."
+    },
+    "notes": "Only source-documented inference guidance is asserted."
+  },
+  "multimodal": {
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "fusion": "native_early",
+    "fusion_notes": "Native image/text model (card); 401M vision encoder; patchmergerv2 projector (config).",
+    "vision_encoder": {
+      "architecture": "MoonViT-V2",
+      "depth": 27,
+      "hidden_size": 1024,
+      "intermediate_size": 4096,
+      "num_heads": 12,
+      "patch_size": 14,
+      "in_channels": "[Unknown/Not Disclosed]",
+      "output_dim": 7168,
+      "spatial_merge_size": "[Unknown/Not Disclosed]",
+      "temporal_patch_size": "[Unknown/Not Disclosed]",
+      "notes": "Config: merge_type=sd2_tpool, merge_kernel_size=[2, 2], mm_projector_type=patchmergerv2"
+    },
+    "vision_token_anchors": {
+      "image_token_id": "[Unknown/Not Disclosed]",
+      "video_token_id": "[Unknown/Not Disclosed]",
+      "vision_start_token_id": "[Unknown/Not Disclosed]",
+      "vision_end_token_id": "[Unknown/Not Disclosed]"
+    },
+    "audio_encoder": "[Unknown/Not Disclosed]",
+    "audio_notes": ""
+  },
+  "inferred_fields": [],
+  "open_questions": [
+    "The release-specific pretraining token count, learning-rate schedule and full post-training recipe are not disclosed in the registered sources.",
+    "K3.1 uses 1-based attention layer IDs; canonical notes preserve that convention rather than treating them as zero-based."
+  ]
+}
